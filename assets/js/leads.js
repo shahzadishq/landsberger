@@ -1,6 +1,6 @@
 /* =====================================================================
    Landsberger Medienagentur — Leads page (leads.html)
-   Promo countdown, mobile nav, review marquee and the lead funnel modal.
+   Promo countdown, mobile nav, review marquee and the hero lead funnel.
    Vanilla JS, loaded after main.js.
 
    Sending leads: set data-endpoint="https://..." on #funnelForm
@@ -63,31 +63,22 @@
     });
   });
 
-  /* ---------- Funnel modal ---------- */
-  var modal = document.getElementById("funnelModal");
+  /* ---------- Hero funnel: every [data-open-funnel] button scrolls to it ---------- */
   var form = document.getElementById("funnelForm");
-  if (!modal || !form) return;
-
-  var lastFocus = null;
+  if (!form) return;
+  var funnelBox = document.querySelector(".ld-funnel");
   var paketInput = document.getElementById("ld-paket");
-  function openModal(paket) {
-    lastFocus = document.activeElement;
-    if (paketInput) paketInput.value = paket || "";
-    modal.hidden = false;
-    document.body.classList.add("lp-modal-open");
-    var first = modal.querySelector(".ld-step.is-active input, .ld-success:not([hidden])");
-    if (first) first.focus({ preventScroll: true });
-  }
-  function closeModal() {
-    modal.hidden = true;
-    document.body.classList.remove("lp-modal-open");
-    if (lastFocus) lastFocus.focus({ preventScroll: true });
-  }
   document.querySelectorAll("[data-open-funnel]").forEach(function (b) {
-    b.addEventListener("click", function (e) { e.preventDefault(); openModal(b.getAttribute("data-paket")); });
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (paketInput && b.getAttribute("data-paket")) paketInput.value = b.getAttribute("data-paket");
+      var header = document.getElementById("header");
+      var top = funnelBox.getBoundingClientRect().top + window.pageYOffset - (header ? header.offsetHeight : 0) - 16;
+      window.scrollTo({ top: top, behavior: "smooth" });
+      var first = form.querySelector(".ld-step.is-active input");
+      if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 600);
+    });
   });
-  modal.querySelectorAll("[data-close-funnel]").forEach(function (b) { b.addEventListener("click", closeModal); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
   /* ---------- Funnel steps ---------- */
   var steps = Array.prototype.slice.call(form.querySelectorAll(".ld-step"));

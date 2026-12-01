@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/styles.css?v=20261021b" />
-<link rel="stylesheet" href="assets/css/leads.css?v=20261201c" />
+<link rel="stylesheet" href="assets/css/leads.css?v=20261201d" />
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 </head>
 <body class="page-lp">
@@ -27,7 +27,7 @@
     <span class="lp-promo-pill">Winter-Aktion</span>
     <span class="lp-promo-txt"><b>Startbonus</b> für jedes neue Website-Projekt. Nur für kurze Zeit.</span>
     <span class="lp-promo-timer">Endet in <b data-countdown>--:--:--</b></span>
-    <a href="#pakete" class="lp-promo-btn">Bonus sichern</a>
+    <a href="#anfrage" class="lp-promo-btn">Bonus sichern</a>
     <button class="lp-promo-x" id="lpPromoClose" aria-label="Hinweis schließen">×</button>
   </div>
 </div>
@@ -42,7 +42,6 @@
       <a href="#gruende">Warum</a>
       <a href="#ablauf">So läuft es</a>
       <a href="#beispiele">Beispiele</a>
-      <a href="#pakete">Pakete</a>
       <a href="#fragen">Fragen</a>
     </nav>
     <button class="lp-btn lp-btn--primary lp-header-cta" data-open-funnel>Jetzt starten</button>
@@ -52,54 +51,127 @@
 
 <main id="top">
 
-<!-- ============ HERO ============ -->
-<section class="lp-hero">
-  <div class="lp-wrap">
-    <span class="lp-chip reveal"><i></i>Websites für Selbstständige und Betriebe in der Region</span>
-    <h1 class="lp-hero-h reveal d1">Ihre neue Website.<br /><span class="lp-grad-text">Fertig in 21 Tagen.</span></h1>
+<!-- ============ HERO + FUNNEL ============ -->
+<section class="hero ld-hero" id="anfrage">
+  <div class="container">
+    <div class="ld-hero-grid">
+      <div class="ld-hero-copy">
+        <span class="eyebrow reveal"><span class="dot"></span>Kostenlose Website-Analyse · Landsberg am Lech</span>
+        <h1 class="reveal d1">Ihre Website bringt zu wenig Anfragen? Wir zeigen Ihnen <span class="highlight">warum</span> – kostenlos.</h1>
+        <p class="lead reveal d2">Beantworten Sie 4 kurze Fragen. Innerhalb von 24 Stunden melden wir uns mit einer persönlichen Einschätzung, wie Ihre Website zum verlässlichen Kundenmagneten wird.</p>
+        <ul class="ld-checks reveal d3">
+          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Dauert nur ca. 60 Sekunden</li>
+          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>100 % kostenfrei &amp; unverbindlich</li>
+          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Persönlicher Ansprechpartner aus der Region</li>
+        </ul>
+        <div class="ld-hero-proof reveal d3">
+          <div class="stars">★★★★★</div>
+          <small>5,0 bei Kundenbewertungen · über 120 umgesetzte Projekte</small>
+        </div>
+      </div>
 
-    <div class="lp-mock reveal d2">
-      <span class="lp-sticker">Startbonus</span>
-      <div class="lp-mock-win lp-mock-win--l">
-        <div class="browser-bar"><i></i><i></i><i></i><span class="url">studio-lumea.de</span></div>
-        <div class="lp-mock-shot" style="background-image:url(assets/img/ex/beauty1.jpg)"><span>Studio Lumea</span></div>
-      </div>
-      <div class="lp-mock-win lp-mock-win--c">
-        <div class="browser-bar"><i></i><i></i><i></i><span class="url">klarrein-service.de</span></div>
-        <div class="lp-mock-nav"><b>KlarRein</b><span>Leistungen</span><span>Preise</span><span>Kontakt</span><em>Angebot</em></div>
-        <div class="lp-mock-shot lp-mock-shot--tall" style="background-image:url(assets/img/ex/clean1.jpg)"><span>Saubere Objekte.<br />Zufriedene Mieter.</span></div>
-        <div class="lp-mock-rating">★★★★★ <small>4,9 · Google-Bewertungen</small></div>
-        <div class="lp-mock-tags"><span>Treppenhaus</span><span>Büro</span><span>Winterdienst</span></div>
-      </div>
-      <div class="lp-mock-win lp-mock-win--r">
-        <div class="browser-bar"><i></i><i></i><i></i><span class="url">farbton-maler.de</span></div>
-        <div class="lp-mock-shot" style="background-image:url(assets/img/ex/paint1.jpg)"><span>Farbton Maler</span></div>
-      </div>
-      <div class="lp-mock-card">
-        <div class="lp-mock-card-head"><b>Ihre Website</b><span>in Arbeit</span></div>
-        <div class="lp-dots"><span>3</span><i></i><span>2</span><i></i><span>1</span><i></i><span class="ok">✓</span></div>
-        <p><b>Entwurf fertig.</b> Sie prüfen und geben frei.</p>
-      </div>
-    </div>
+      <!-- Multi-step lead funnel -->
+      <div class="ld-funnel reveal d2">
+        <!-- To send leads somewhere, set data-endpoint to a form handler URL (e.g. Formspree, Make, own backend). Empty = front-end only. -->
+        <form id="funnelForm" class="ld-form" novalidate data-endpoint="">
+          <input type="hidden" name="paket" id="ld-paket" value="" />
+          <div class="ld-progress" aria-hidden="true">
+            <div class="ld-progress-bar"><span id="funnelBar"></span></div>
+            <span class="ld-progress-txt" id="funnelStepTxt">Schritt 1 von 4</span>
+          </div>
 
-    <p class="lp-price reveal">Ab <b>X.XXX €</b> <s>X.XXX €</s> <span class="lp-price-tag">Startbonus*</span> Nur für kurze Zeit.</p>
-    <div class="lp-coupon reveal">
-      <span class="lp-coupon-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M13 7v12" stroke-dasharray="2 2"/></svg></span>
-      <span class="lp-coupon-code"><small>Aktionscode</small><b>LANDSBERG</b></span>
-      <span class="lp-coupon-end"><small>Endet in</small><b data-countdown>--:--:--</b></span>
-    </div>
-    <p class="lp-fine reveal">* Wird im Angebot automatisch berücksichtigt.</p>
-    <button class="lp-btn lp-btn--primary lp-btn--lg reveal" data-open-funnel>Jetzt Website anfragen
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-    </button>
-    <div class="lp-trust reveal">
-      <span><em>★★★★★</em> <b>5,0</b></span>
-      <span><b>120+</b> Projekte</span>
-      <span><b>10+</b> Jahre Erfahrung</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Festpreis ohne versteckte Kosten</span>
+          <!-- Step 1 -->
+          <fieldset class="ld-step is-active" data-step="1">
+            <legend>In welcher Branche sind Sie tätig?</legend>
+            <div class="ld-options">
+              <label class="ld-opt"><input type="radio" name="branche" value="Handwerk" /><span><b>Handwerk</b><small>Bau, Maler, Elektro …</small></span></label>
+              <label class="ld-opt"><input type="radio" name="branche" value="Dienstleistung" /><span><b>Dienstleistung</b><small>Reinigung, Beratung</small></span></label>
+              <label class="ld-opt"><input type="radio" name="branche" value="Gesundheit & Beauty" /><span><b>Gesundheit &amp; Beauty</b><small>Praxis, Studio, Salon</small></span></label>
+              <label class="ld-opt"><input type="radio" name="branche" value="Handel / E-Commerce" /><span><b>Handel / Shop</b><small>Laden, Online-Shop</small></span></label>
+              <label class="ld-opt"><input type="radio" name="branche" value="Gastronomie & Tourismus" /><span><b>Gastro &amp; Tourismus</b><small>Restaurant, Hotel</small></span></label>
+              <label class="ld-opt"><input type="radio" name="branche" value="Sonstiges" /><span><b>Sonstiges</b><small>Etwas anderes</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset class="ld-step" data-step="2">
+            <legend>Was ist Ihr wichtigstes Ziel?</legend>
+            <div class="ld-options ld-options--list">
+              <label class="ld-opt"><input type="radio" name="ziel" value="Mehr Kundenanfragen" /><span><b>Mehr Kundenanfragen</b><small>Das Telefon soll öfter klingeln</small></span></label>
+              <label class="ld-opt"><input type="radio" name="ziel" value="Neue Website / Relaunch" /><span><b>Neue Website / Relaunch</b><small>Die aktuelle Seite ist veraltet</small></span></label>
+              <label class="ld-opt"><input type="radio" name="ziel" value="Mitarbeiter gewinnen" /><span><b>Mitarbeiter gewinnen</b><small>Recruiting über die Website</small></span></label>
+              <label class="ld-opt"><input type="radio" name="ziel" value="Online verkaufen" /><span><b>Online verkaufen</b><small>Shop starten oder ausbauen</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset class="ld-step" data-step="3">
+            <legend>Wann möchten Sie starten?</legend>
+            <div class="ld-options ld-options--list">
+              <label class="ld-opt"><input type="radio" name="start" value="So schnell wie möglich" /><span><b>So schnell wie möglich</b><small>Innerhalb der nächsten 4 Wochen</small></span></label>
+              <label class="ld-opt"><input type="radio" name="start" value="In 1–3 Monaten" /><span><b>In 1–3 Monaten</b><small>Ich plane schon konkret</small></span></label>
+              <label class="ld-opt"><input type="radio" name="start" value="Später / informiere mich" /><span><b>Später</b><small>Ich informiere mich erst einmal</small></span></label>
+            </div>
+          </fieldset>
+
+          <!-- Step 4 -->
+          <fieldset class="ld-step" data-step="4">
+            <legend>Fast geschafft! Wohin dürfen wir Ihre Analyse schicken?</legend>
+            <div class="field">
+              <label for="ld-name">Ihr Name *</label>
+              <input id="ld-name" name="name" type="text" autocomplete="name" required placeholder="Max Mustermann" />
+            </div>
+            <div class="field">
+              <label for="ld-email">E-Mail-Adresse *</label>
+              <input id="ld-email" name="email" type="email" autocomplete="email" required placeholder="max@firma.de" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="ld-phone">Telefon</label>
+                <input id="ld-phone" name="telefon" type="tel" autocomplete="tel" placeholder="Für Rückfragen" />
+              </div>
+              <div class="field">
+                <label for="ld-web">Aktuelle Website</label>
+                <input id="ld-web" name="website" type="text" inputmode="url" placeholder="www.ihre-firma.de" />
+              </div>
+            </div>
+            <!-- Honeypot (spam protection) -->
+            <div class="ld-hp" aria-hidden="true"><label>Firma<input type="text" name="firma_hp" tabindex="-1" autocomplete="off" /></label></div>
+            <label class="ld-consent">
+              <input type="checkbox" name="datenschutz" id="ld-consent" required />
+              <span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="#">Datenschutzerklärung</a>. *</span>
+            </label>
+          </fieldset>
+
+          <p class="ld-error" id="funnelError" role="alert" hidden></p>
+
+          <div class="ld-nav">
+            <button type="button" class="ld-back" id="funnelBack" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück
+            </button>
+            <button type="button" class="lp-btn lp-btn--primary lp-btn--lg ld-next" id="funnelNext">
+              Weiter
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <button type="submit" class="lp-btn lp-btn--accent lp-btn--lg ld-submit" id="funnelSubmit" hidden>
+              Kostenlose Analyse anfordern
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <p class="ld-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SSL-verschlüsselt · Keine Weitergabe an Dritte</p>
+        </form>
+
+        <div class="ld-success" id="funnelSuccess" hidden tabindex="-1">
+          <span class="ld-success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <h3>Vielen Dank, <span id="funnelName">für Ihre Anfrage</span>!</h3>
+          <p>Wir haben Ihre Angaben erhalten und melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.</p>
+          <p class="ld-success-alt">Lieber direkt sprechen? <a href="tel:+4915234273671">+49 1523 4273671</a></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
+
 
 <!-- ============ DREI GRÜNDE ============ -->
 <section class="lp-sec lp-sec--soft" id="gruende">
@@ -239,7 +311,7 @@
 <div class="lp-strip">
   <div class="lp-wrap lp-strip-in">
     <span>Der Vergleich gilt immer. Der <b>Startbonus</b> nur für kurze Zeit.</span>
-    <a href="#pakete" class="lp-strip-btn">Paket wählen</a>
+    <a href="#anfrage" class="lp-strip-btn">Jetzt anfragen</a>
   </div>
 </div>
 
@@ -404,54 +476,6 @@
   </div>
 </section>
 
-<!-- ============ PAKETE ============ -->
-<section class="lp-sec" id="pakete">
-  <div class="lp-wrap">
-    <span class="lp-eyebrow">Pakete</span>
-    <h2 class="lp-h2">Das passende Paket für Ihr Ziel.</h2>
-    <p class="lp-sub">Eine hochwertige Website, ganz nach Ihren Anforderungen.<br />Ob eine Seite oder zehn: Sie wählen den Umfang, wir setzen ihn um.</p>
-
-    <!-- PLATZHALTER-PREISE: XXX durch echte Preise ersetzen -->
-    <div class="lp-table-wrap reveal">
-      <table class="lp-table">
-        <thead>
-          <tr>
-            <th class="lp-t-label">Leistung</th>
-            <th><span class="lp-t-name">Start</span><span class="lp-t-price">X.XXX €</span><small>einmalig</small></th>
-            <th class="lp-t-hi"><span class="lp-t-badge">Beliebt</span><span class="lp-t-name">Wachstum</span><span class="lp-t-price">X.XXX €</span><small>einmalig</small></th>
-            <th><span class="lp-t-name">Premium</span><span class="lp-t-price">X.XXX €</span><small>einmalig</small></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td class="lp-t-label">Seiten</td><td><b>1 Seite</b><small>Alle Inhalte auf einer Seite: Angebot, Über uns, Kontakt</small></td><td class="lp-t-hi"><b>bis 5 Seiten</b><small>z. B. Start, Leistungen, Preise, Über uns, Kontakt</small></td><td><b>bis 10 Seiten</b><small>z. B. eine Seite je Leistung, Team, Referenzen, Karriere</small></td></tr>
-          <tr><td class="lp-t-label">Texte &amp; Design</td><td><span class="lp-yes">✓</span><small>Inklusive</small></td><td class="lp-t-hi"><span class="lp-yes">✓</span><small>Inklusive</small></td><td><span class="lp-yes">✓</span><small>Inklusive</small></td></tr>
-          <tr><td class="lp-t-label">Suchmaschinen-Optimierung</td><td><span class="lp-no">–</span><small>Technische Grundlagen</small></td><td class="lp-t-hi"><span class="lp-yes">✓</span><small>Lokale SEO</small></td><td><span class="lp-yes">✓</span><small>Lokale SEO und KI-Suche</small></td></tr>
-          <tr><td class="lp-t-label">Extras als PDF</td><td><b>2 Extras</b><small>Wettbewerbs-Check, Zielgruppen-Profil</small></td><td class="lp-t-hi"><b>4 Extras</b><small>zusätzlich Google-Profil, SEO-Startcheck</small></td><td><b>Alle 6 Extras</b><small>zusätzlich Keywords, Social-Media-Texte</small></td></tr>
-          <tr><td class="lp-t-label">Launch nach</td><td><b>Ø 14 Tagen</b></td><td class="lp-t-hi"><b>Ø 21 Tagen</b></td><td><b>Ø 30 Tagen</b></td></tr>
-          <tr class="lp-t-group"><td class="lp-t-label" colspan="1"><details><summary>Rundum-Paket</summary><small>Hosting, SSL, Impressum, Datenschutz, Cookie-Hinweis, Kontaktformular, mobile Optimierung</small></details></td><td><span class="lp-pill">Inklusive</span></td><td class="lp-t-hi"><span class="lp-pill">Inklusive</span></td><td><span class="lp-pill">Inklusive</span></td></tr>
-          <tr class="lp-t-cta"><td></td><td><button class="lp-btn lp-btn--outline" data-open-funnel data-paket="Start">Start wählen</button></td><td class="lp-t-hi"><button class="lp-btn lp-btn--primary" data-open-funnel data-paket="Wachstum">Wachstum wählen</button></td><td><button class="lp-btn lp-btn--outline" data-open-funnel data-paket="Premium">Premium wählen</button></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="lp-coupon-card reveal">
-      <p><b>Winter-Aktion:</b> Startbonus auf jedes Paket. Nur für kurze Zeit.</p>
-      <div class="lp-coupon">
-        <span class="lp-coupon-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M13 7v12" stroke-dasharray="2 2"/></svg></span>
-        <span class="lp-coupon-code"><small>Aktionscode</small><b>LANDSBERG</b></span>
-        <span class="lp-coupon-end"><small>Endet in</small><b data-countdown>--:--:--</b></span>
-      </div>
-      <p class="lp-fine">Wird im Angebot automatisch berücksichtigt.</p>
-    </div>
-    <div class="lp-checks reveal">
-      <span><i>✓</i>Keine Einrichtungsgebühr</span>
-      <span><i>✓</i>Kein Abo-Zwang</span>
-      <span><i>✓</i>Keine versteckten Kosten</span>
-      <span><i>✓</i>Persönliche Betreuung</span>
-    </div>
-  </div>
-</section>
-
 <!-- ============ VERSPRECHEN ============ -->
 <section class="lp-sec lp-sec--tight">
   <div class="lp-wrap">
@@ -485,7 +509,7 @@
 <div class="lp-strip">
   <div class="lp-wrap lp-strip-in">
     <span>Freigabe vor dem Livegang. <b>Startbonus</b> nur für kurze Zeit. Beides ohne Kleingedrucktes.</span>
-    <a href="#pakete" class="lp-strip-btn">Paket wählen</a>
+    <a href="#anfrage" class="lp-strip-btn">Jetzt anfragen</a>
   </div>
 </div>
 
@@ -598,76 +622,7 @@
   </div>
 </footer>
 
-<!-- ============ FUNNEL MODAL ============ -->
-<div class="lp-modal" id="funnelModal" hidden>
-  <div class="lp-modal-backdrop" data-close-funnel></div>
-  <div class="lp-modal-box" role="dialog" aria-modal="true" aria-labelledby="funnelTitle">
-    <button class="lp-modal-x" data-close-funnel aria-label="Schließen">×</button>
-    <p class="lp-modal-title" id="funnelTitle">Jetzt Website anfragen</p>
-    <!-- Set data-endpoint to a form handler URL (Formspree, Make, own backend). Empty = front-end only. -->
-    <form id="funnelForm" class="ld-form" novalidate data-endpoint="">
-      <input type="hidden" name="paket" id="ld-paket" value="" />
-      <div class="ld-progress" aria-hidden="true">
-        <div class="ld-progress-bar"><span id="funnelBar"></span></div>
-        <span class="ld-progress-txt" id="funnelStepTxt">Schritt 1 von 4</span>
-      </div>
-      <fieldset class="ld-step is-active" data-step="1">
-        <legend>In welcher Branche sind Sie tätig?</legend>
-        <div class="ld-options">
-          <label class="ld-opt"><input type="radio" name="branche" value="Handwerk" /><span><b>Handwerk</b><small>Bau, Maler, Elektro</small></span></label>
-          <label class="ld-opt"><input type="radio" name="branche" value="Dienstleistung" /><span><b>Dienstleistung</b><small>Reinigung, Beratung</small></span></label>
-          <label class="ld-opt"><input type="radio" name="branche" value="Gesundheit & Beauty" /><span><b>Gesundheit &amp; Beauty</b><small>Praxis, Studio, Salon</small></span></label>
-          <label class="ld-opt"><input type="radio" name="branche" value="Handel / E-Commerce" /><span><b>Handel / Shop</b><small>Laden, Online-Shop</small></span></label>
-          <label class="ld-opt"><input type="radio" name="branche" value="Gastronomie & Tourismus" /><span><b>Gastro &amp; Tourismus</b><small>Restaurant, Hotel</small></span></label>
-          <label class="ld-opt"><input type="radio" name="branche" value="Sonstiges" /><span><b>Sonstiges</b><small>Etwas anderes</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="ld-step" data-step="2">
-        <legend>Was ist Ihr wichtigstes Ziel?</legend>
-        <div class="ld-options ld-options--list">
-          <label class="ld-opt"><input type="radio" name="ziel" value="Mehr Kundenanfragen" /><span><b>Mehr Kundenanfragen</b><small>Das Telefon soll öfter klingeln</small></span></label>
-          <label class="ld-opt"><input type="radio" name="ziel" value="Neue Website / Relaunch" /><span><b>Neue Website / Relaunch</b><small>Die aktuelle Seite ist veraltet</small></span></label>
-          <label class="ld-opt"><input type="radio" name="ziel" value="Mitarbeiter gewinnen" /><span><b>Mitarbeiter gewinnen</b><small>Recruiting über die Website</small></span></label>
-          <label class="ld-opt"><input type="radio" name="ziel" value="Online verkaufen" /><span><b>Online verkaufen</b><small>Shop starten oder ausbauen</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="ld-step" data-step="3">
-        <legend>Wann möchten Sie starten?</legend>
-        <div class="ld-options ld-options--list">
-          <label class="ld-opt"><input type="radio" name="start" value="So schnell wie möglich" /><span><b>So schnell wie möglich</b><small>Innerhalb der nächsten 4 Wochen</small></span></label>
-          <label class="ld-opt"><input type="radio" name="start" value="In 1–3 Monaten" /><span><b>In 1–3 Monaten</b><small>Ich plane schon konkret</small></span></label>
-          <label class="ld-opt"><input type="radio" name="start" value="Später / informiere mich" /><span><b>Später</b><small>Ich informiere mich erst einmal</small></span></label>
-        </div>
-      </fieldset>
-      <fieldset class="ld-step" data-step="4">
-        <legend>Fast geschafft! Wie erreichen wir Sie?</legend>
-        <div class="field"><label for="ld-name">Ihr Name *</label><input id="ld-name" name="name" type="text" autocomplete="name" required placeholder="Max Mustermann" /></div>
-        <div class="field"><label for="ld-email">E-Mail-Adresse *</label><input id="ld-email" name="email" type="email" autocomplete="email" required placeholder="max@firma.de" /></div>
-        <div class="field-row">
-          <div class="field"><label for="ld-phone">Telefon</label><input id="ld-phone" name="telefon" type="tel" autocomplete="tel" placeholder="Für Rückfragen" /></div>
-          <div class="field"><label for="ld-web">Aktuelle Website</label><input id="ld-web" name="website" type="text" inputmode="url" placeholder="www.ihre-firma.de" /></div>
-        </div>
-        <div class="ld-hp" aria-hidden="true"><label>Firma<input type="text" name="firma_hp" tabindex="-1" autocomplete="off" /></label></div>
-        <label class="ld-consent"><input type="checkbox" name="datenschutz" id="ld-consent" required /><span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="#">Datenschutzerklärung</a>. *</span></label>
-      </fieldset>
-      <p class="ld-error" id="funnelError" role="alert" hidden></p>
-      <div class="ld-nav">
-        <button type="button" class="ld-back" id="funnelBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück</button>
-        <button type="button" class="lp-btn lp-btn--primary" id="funnelNext">Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <button type="submit" class="lp-btn lp-btn--accent" id="funnelSubmit" hidden>Anfrage absenden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-      </div>
-      <p class="ld-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SSL-verschlüsselt · Keine Weitergabe an Dritte</p>
-    </form>
-    <div class="ld-success" id="funnelSuccess" hidden tabindex="-1">
-      <span class="ld-success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
-      <h3>Vielen Dank, <span id="funnelName">für Ihre Anfrage</span>!</h3>
-      <p>Wir haben Ihre Angaben erhalten und melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.</p>
-      <p class="ld-success-alt">Lieber direkt sprechen? <a href="tel:+4915234273671">+49 1523 4273671</a></p>
-    </div>
-  </div>
-</div>
-
 <script src="assets/js/main.js?v=20261021b"></script>
-<script src="assets/js/leads.js?v=20261201b"></script>
+<script src="assets/js/leads.js?v=20261201d"></script>
 </body>
 </html>
