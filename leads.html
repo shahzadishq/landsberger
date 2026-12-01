@@ -3,407 +3,568 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Kostenlose Website-Analyse – Landsberger Medienagentur</title>
-<meta name="description" content="In 60 Sekunden zur kostenlosen Website-Analyse: Finden Sie heraus, wie Ihre Website planbar mehr Anfragen bringt. Unverbindlich, von der Landsberger Medienagentur." />
-<meta name="theme-color" content="#00cfe8" />
+<title>Ihre neue Website – Landsberger Medienagentur</title>
+<meta name="description" content="Premium-Websites für Selbstständige und Betriebe – zum transparenten Festpreis, persönlich betreut aus Landsberg am Lech." />
+<meta name="theme-color" content="#168BC8" />
 <meta name="robots" content="noindex, follow" />
-<meta property="og:title" content="Kostenlose Website-Analyse – Landsberger Medienagentur" />
-<meta property="og:description" content="In 60 Sekunden anfragen: Wir zeigen Ihnen, wie Ihre Website mehr Kunden gewinnt." />
+<meta property="og:title" content="Ihre neue Website – Landsberger Medienagentur" />
+<meta property="og:description" content="Premium-Websites zum Festpreis, persönlich betreut aus Landsberg am Lech." />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="de_DE" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/styles.css?v=20261021b" />
-<link rel="stylesheet" href="assets/css/leads.css?v=20261201" />
+<link rel="stylesheet" href="assets/css/leads.css?v=20261201c" />
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 </head>
-<body class="page-leads">
+<body class="page-lp">
+
+<!-- ============ PROMO BAR ============ -->
+<!-- Set data-deadline to an ISO date (e.g. 2026-12-31T23:59:59) – empty = end of current month -->
+<div class="lp-promo" id="lpPromo" data-deadline="">
+  <div class="lp-wrap lp-promo-in">
+    <span class="lp-promo-pill">Winter-Aktion</span>
+    <span class="lp-promo-txt"><b>Startbonus</b> für jedes neue Website-Projekt. Nur für kurze Zeit.</span>
+    <span class="lp-promo-timer">Endet in <b data-countdown>--:--:--</b></span>
+    <a href="#pakete" class="lp-promo-btn">Bonus sichern</a>
+    <button class="lp-promo-x" id="lpPromoClose" aria-label="Hinweis schließen">×</button>
+  </div>
+</div>
 
 <!-- ============ HEADER ============ -->
-<header class="site-header" id="header">
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <div class="container">
-    <nav class="nav" id="nav">
-      <a href="index.html" class="brand" aria-label="Landsberger Medienagentur Startseite">
-        <img src="assets/img/logo.png" alt="Landsberger Medienagentur" class="brand-logo" width="1219" height="162" />
-      </a>
-      <ul class="nav-links">
-        <li><a href="#probleme">Herausforderungen</a></li>
-        <li><a href="#ablauf">Ablauf</a></li>
-        <li><a href="#inklusive">Leistungen</a></li>
-        <li><a href="#pakete">Pakete</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li class="nav-cta-mobile"><a href="#anfrage" class="btn btn--primary btn--block">Kostenlose Analyse anfragen</a></li>
-        <li class="nav-cta-mobile"><a href="tel:+4915234273671" class="btn btn--light btn--block">+49 1523 4273671</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="tel:+4915234273671" class="link-phone" aria-label="Anrufen">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
-        </a>
-        <a href="#anfrage" class="btn btn--primary">Analyse anfragen</a>
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+<header class="lp-header" id="header">
+  <div class="lp-wrap lp-header-in">
+    <a href="index.html" class="lp-brand" aria-label="Landsberger Medienagentur Startseite">
+      <img src="assets/img/logo.png" alt="Landsberger Medienagentur" width="1219" height="162" />
+    </a>
+    <nav class="lp-nav" id="lpNav" aria-label="Hauptnavigation">
+      <a href="#gruende">Warum</a>
+      <a href="#ablauf">So läuft es</a>
+      <a href="#beispiele">Beispiele</a>
+      <a href="#pakete">Pakete</a>
+      <a href="#fragen">Fragen</a>
     </nav>
+    <button class="lp-btn lp-btn--primary lp-header-cta" data-open-funnel>Jetzt starten</button>
+    <button class="lp-burger" id="lpBurger" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main id="top">
 
-<!-- ============ HERO + FUNNEL ============ -->
-<section class="hero ld-hero" id="anfrage">
-  <div class="container">
-    <div class="ld-hero-grid">
-      <div class="ld-hero-copy">
-        <span class="eyebrow reveal"><span class="dot"></span>Kostenlose Website-Analyse · Landsberg am Lech</span>
-        <h1 class="reveal d1">Ihre Website bringt zu wenig Anfragen? Wir zeigen Ihnen <span class="highlight">warum</span> – kostenlos.</h1>
-        <p class="lead reveal d2">Beantworten Sie 4 kurze Fragen. Innerhalb von 24 Stunden melden wir uns mit einer persönlichen Einschätzung, wie Ihre Website zum verlässlichen Kundenmagneten wird.</p>
-        <ul class="ld-checks reveal d3">
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Dauert nur ca. 60 Sekunden</li>
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>100 % kostenfrei &amp; unverbindlich</li>
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>Persönlicher Ansprechpartner aus der Region</li>
-        </ul>
-        <div class="ld-hero-proof reveal d3">
-          <div class="stars">★★★★★</div>
-          <small>5,0 bei Kundenbewertungen · über 120 umgesetzte Projekte</small>
-        </div>
+<!-- ============ HERO ============ -->
+<section class="lp-hero">
+  <div class="lp-wrap">
+    <span class="lp-chip reveal"><i></i>Websites für Selbstständige und Betriebe in der Region</span>
+    <h1 class="lp-hero-h reveal d1">Ihre neue Website.<br /><span class="lp-grad-text">Fertig in 21 Tagen.</span></h1>
+
+    <div class="lp-mock reveal d2">
+      <span class="lp-sticker">Startbonus</span>
+      <div class="lp-mock-win lp-mock-win--l">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">studio-lumea.de</span></div>
+        <div class="lp-mock-shot" style="background-image:url(assets/img/ex/beauty1.jpg)"><span>Studio Lumea</span></div>
       </div>
+      <div class="lp-mock-win lp-mock-win--c">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">klarrein-service.de</span></div>
+        <div class="lp-mock-nav"><b>KlarRein</b><span>Leistungen</span><span>Preise</span><span>Kontakt</span><em>Angebot</em></div>
+        <div class="lp-mock-shot lp-mock-shot--tall" style="background-image:url(assets/img/ex/clean1.jpg)"><span>Saubere Objekte.<br />Zufriedene Mieter.</span></div>
+        <div class="lp-mock-rating">★★★★★ <small>4,9 · Google-Bewertungen</small></div>
+        <div class="lp-mock-tags"><span>Treppenhaus</span><span>Büro</span><span>Winterdienst</span></div>
+      </div>
+      <div class="lp-mock-win lp-mock-win--r">
+        <div class="browser-bar"><i></i><i></i><i></i><span class="url">farbton-maler.de</span></div>
+        <div class="lp-mock-shot" style="background-image:url(assets/img/ex/paint1.jpg)"><span>Farbton Maler</span></div>
+      </div>
+      <div class="lp-mock-card">
+        <div class="lp-mock-card-head"><b>Ihre Website</b><span>in Arbeit</span></div>
+        <div class="lp-dots"><span>3</span><i></i><span>2</span><i></i><span>1</span><i></i><span class="ok">✓</span></div>
+        <p><b>Entwurf fertig.</b> Sie prüfen und geben frei.</p>
+      </div>
+    </div>
 
-      <!-- Multi-step lead funnel -->
-      <div class="ld-funnel reveal d2">
-        <!-- To send leads somewhere, set data-endpoint to a form handler URL (e.g. Formspree, Make, own backend). Empty = front-end only. -->
-        <form id="funnelForm" class="ld-form" novalidate data-endpoint="">
-          <div class="ld-progress" aria-hidden="true">
-            <div class="ld-progress-bar"><span id="funnelBar"></span></div>
-            <span class="ld-progress-txt" id="funnelStepTxt">Schritt 1 von 4</span>
-          </div>
+    <p class="lp-price reveal">Ab <b>X.XXX €</b> <s>X.XXX €</s> <span class="lp-price-tag">Startbonus*</span> Nur für kurze Zeit.</p>
+    <div class="lp-coupon reveal">
+      <span class="lp-coupon-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M13 7v12" stroke-dasharray="2 2"/></svg></span>
+      <span class="lp-coupon-code"><small>Aktionscode</small><b>LANDSBERG</b></span>
+      <span class="lp-coupon-end"><small>Endet in</small><b data-countdown>--:--:--</b></span>
+    </div>
+    <p class="lp-fine reveal">* Wird im Angebot automatisch berücksichtigt.</p>
+    <button class="lp-btn lp-btn--primary lp-btn--lg reveal" data-open-funnel>Jetzt Website anfragen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <div class="lp-trust reveal">
+      <span><em>★★★★★</em> <b>5,0</b></span>
+      <span><b>120+</b> Projekte</span>
+      <span><b>10+</b> Jahre Erfahrung</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> Festpreis ohne versteckte Kosten</span>
+    </div>
+  </div>
+</section>
 
-          <!-- Step 1 -->
-          <fieldset class="ld-step is-active" data-step="1">
-            <legend>In welcher Branche sind Sie tätig?</legend>
-            <div class="ld-options">
-              <label class="ld-opt"><input type="radio" name="branche" value="Handwerk" /><span><b>Handwerk</b><small>Bau, Maler, Elektro …</small></span></label>
-              <label class="ld-opt"><input type="radio" name="branche" value="Dienstleistung" /><span><b>Dienstleistung</b><small>Reinigung, Beratung</small></span></label>
-              <label class="ld-opt"><input type="radio" name="branche" value="Gesundheit & Beauty" /><span><b>Gesundheit &amp; Beauty</b><small>Praxis, Studio, Salon</small></span></label>
-              <label class="ld-opt"><input type="radio" name="branche" value="Handel / E-Commerce" /><span><b>Handel / Shop</b><small>Laden, Online-Shop</small></span></label>
-              <label class="ld-opt"><input type="radio" name="branche" value="Gastronomie & Tourismus" /><span><b>Gastro &amp; Tourismus</b><small>Restaurant, Hotel</small></span></label>
-              <label class="ld-opt"><input type="radio" name="branche" value="Sonstiges" /><span><b>Sonstiges</b><small>Etwas anderes</small></span></label>
-            </div>
-          </fieldset>
+<!-- ============ DREI GRÜNDE ============ -->
+<section class="lp-sec lp-sec--soft" id="gruende">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow">Woran es meistens hängt</span>
+    <h2 class="lp-h2">Drei Gründe, warum Ihre Website<br />noch nicht online ist.</h2>
+    <p class="lp-sub">Aus über 120 Projekten kennen wir die Hürden.<br />Es sind fast immer dieselben drei.</p>
+    <div class="lp-grid3">
+      <article class="lp-card reveal">
+        <span class="lp-num">1</span>
+        <h3>Der Alltag geht vor.</h3>
+        <p>Kunden, Angebote, Buchhaltung – die eigene Website rutscht jede Woche wieder ans Ende der Liste. Dabei ist sie oft der erste Eindruck, den neue Kunden von Ihnen bekommen.</p>
+      </article>
+      <article class="lp-card reveal d1">
+        <span class="lp-num">2</span>
+        <h3>Technik ist nicht Ihr Job.</h3>
+        <p>Hosting, Domain, Cookie-Banner, Datenschutz, Ladezeit. Jedes Thema für sich ist lösbar – zusammen sind sie ein Projekt, für das Ihnen schlicht die Zeit fehlt.</p>
+      </article>
+      <article class="lp-card reveal d2">
+        <span class="lp-num">3</span>
+        <h3>Das Budget soll passen.</h3>
+        <p>Große Agenturen rechnen schnell fünfstellig ab. Sie brauchen eine Seite, die professionell wirkt und Anfragen bringt – zu einem Preis, der zu Ihrem Betrieb passt.</p>
+      </article>
+    </div>
+    <div class="lp-banner reveal">
+      <h3>Ihr Betrieb ist einzigartig. Ihre Website sollte es auch sein.</h3>
+      <p>Statt Vorlage von der Stange gestalten wir einen Auftritt, der zu Ihnen, Ihrer Region und Ihren Kunden passt.</p>
+    </div>
+  </div>
+</section>
 
-          <!-- Step 2 -->
-          <fieldset class="ld-step" data-step="2">
-            <legend>Was ist Ihr wichtigstes Ziel?</legend>
-            <div class="ld-options ld-options--list">
-              <label class="ld-opt"><input type="radio" name="ziel" value="Mehr Kundenanfragen" /><span><b>Mehr Kundenanfragen</b><small>Das Telefon soll öfter klingeln</small></span></label>
-              <label class="ld-opt"><input type="radio" name="ziel" value="Neue Website / Relaunch" /><span><b>Neue Website / Relaunch</b><small>Die aktuelle Seite ist veraltet</small></span></label>
-              <label class="ld-opt"><input type="radio" name="ziel" value="Mitarbeiter gewinnen" /><span><b>Mitarbeiter gewinnen</b><small>Recruiting über die Website</small></span></label>
-              <label class="ld-opt"><input type="radio" name="ziel" value="Online verkaufen" /><span><b>Online verkaufen</b><small>Shop starten oder ausbauen</small></span></label>
-            </div>
-          </fieldset>
-
-          <!-- Step 3 -->
-          <fieldset class="ld-step" data-step="3">
-            <legend>Wann möchten Sie starten?</legend>
-            <div class="ld-options ld-options--list">
-              <label class="ld-opt"><input type="radio" name="start" value="So schnell wie möglich" /><span><b>So schnell wie möglich</b><small>Innerhalb der nächsten 4 Wochen</small></span></label>
-              <label class="ld-opt"><input type="radio" name="start" value="In 1–3 Monaten" /><span><b>In 1–3 Monaten</b><small>Ich plane schon konkret</small></span></label>
-              <label class="ld-opt"><input type="radio" name="start" value="Später / informiere mich" /><span><b>Später</b><small>Ich informiere mich erst einmal</small></span></label>
-            </div>
-          </fieldset>
-
-          <!-- Step 4 -->
-          <fieldset class="ld-step" data-step="4">
-            <legend>Fast geschafft! Wohin dürfen wir Ihre Analyse schicken?</legend>
-            <div class="field">
-              <label for="ld-name">Ihr Name *</label>
-              <input id="ld-name" name="name" type="text" autocomplete="name" required placeholder="Max Mustermann" />
-            </div>
-            <div class="field">
-              <label for="ld-email">E-Mail-Adresse *</label>
-              <input id="ld-email" name="email" type="email" autocomplete="email" required placeholder="max@firma.de" />
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="ld-phone">Telefon</label>
-                <input id="ld-phone" name="telefon" type="tel" autocomplete="tel" placeholder="Für Rückfragen" />
-              </div>
-              <div class="field">
-                <label for="ld-web">Aktuelle Website</label>
-                <input id="ld-web" name="website" type="text" inputmode="url" placeholder="www.ihre-firma.de" />
-              </div>
-            </div>
-            <!-- Honeypot (spam protection) -->
-            <div class="ld-hp" aria-hidden="true"><label>Firma<input type="text" name="firma_hp" tabindex="-1" autocomplete="off" /></label></div>
-            <label class="ld-consent">
-              <input type="checkbox" name="datenschutz" id="ld-consent" required />
-              <span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="#">Datenschutzerklärung</a>. *</span>
-            </label>
-          </fieldset>
-
-          <p class="ld-error" id="funnelError" role="alert" hidden></p>
-
-          <div class="ld-nav">
-            <button type="button" class="ld-back" id="funnelBack" hidden>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück
-            </button>
-            <button type="button" class="btn btn--primary btn--lg btn--glow ld-next" id="funnelNext">
-              Weiter
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-            <button type="submit" class="btn btn--accent btn--lg ld-submit" id="funnelSubmit" hidden>
-              Kostenlose Analyse anfordern
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </button>
-          </div>
-          <p class="ld-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SSL-verschlüsselt · Keine Weitergabe an Dritte</p>
-        </form>
-
-        <div class="ld-success" id="funnelSuccess" hidden tabindex="-1">
-          <span class="ld-success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
-          <h3>Vielen Dank, <span id="funnelName">für Ihre Anfrage</span>!</h3>
-          <p>Wir haben Ihre Angaben erhalten und melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.</p>
-          <p class="ld-success-alt">Lieber direkt sprechen? <a href="tel:+4915234273671">+49 1523 4273671</a></p>
+<!-- ============ ÜBER UNS ============ -->
+<section class="lp-sec" id="ueber-uns">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow">Über uns</span>
+    <h2 class="lp-h2">Agentur-Qualität aus Landsberg –<br />zum fairen Festpreis.</h2>
+    <div class="lp-split">
+      <div class="lp-photo reveal">
+        <img src="assets/img/ioan.jpg" alt="Ioan Meyer, Inhaber der Landsberger Medienagentur" width="1066" height="1333" loading="lazy" />
+        <div class="lp-photo-cap"><b>Ioan Meyer</b><span>Inhaber · Landsberger Medienagentur</span></div>
+      </div>
+      <div class="lp-split-copy reveal d1">
+        <p class="lp-lead">Seit über 10 Jahren entwickeln wir Websites, Online-Shops und Kampagnen für Unternehmen aus der Region – mehr als 120 Projekte vom Handwerksbetrieb bis zur Praxis.</p>
+        <p>Dabei haben wir eines immer wieder erlebt: Viele Betriebe zahlen für Funktionen, die sie nie nutzen, und warten Monate auf den Launch. Was sie eigentlich brauchen, ist eine klare Seite, die zeigt, wofür sie stehen.</p>
+        <p><b>Unser Ansatz:</b> Wir konzentrieren uns auf das, was Anfragen bringt – verständliche Texte, ein hochwertiges Design und eine saubere Technik. Ohne Umwege und ohne aufgeblähte Angebote.</p>
+        <p>Aus dieser Erfahrung ist ein fester Ablauf entstanden. Sie beantworten unsere Fragen, wir kümmern uns um den Rest – persönlich, mit einem festen Ansprechpartner.</p>
+        <div class="lp-stats">
+          <div><b>120+</b><span>Umgesetzte Projekte</span></div>
+          <div><b>10+</b><span>Jahre Erfahrung</span></div>
+          <div><b>21 Tage</b><span>Ø bis zum Launch</span></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ============ STATS STRIP ============ -->
-<section class="section section--tight bg-blue">
-  <div class="container">
-    <div class="stats-strip">
-      <div class="stat reveal"><div class="num" data-count="120" data-suffix="+"><span>0</span><span class="suffix">+</span></div><p>Projekte umgesetzt</p></div>
-      <div class="stat reveal d1"><div class="num" data-count="98" data-suffix="%"><span>0</span><span class="suffix">%</span></div><p>zufriedene Kunden</p></div>
-      <div class="stat reveal d2"><div class="num" data-count="21" data-suffix=" Tage"><span>0</span><span class="suffix"> Tage</span></div><p>Ø bis zum Launch</p></div>
-      <div class="stat reveal d3"><div class="num" data-count="10" data-suffix="+"><span>0</span><span class="suffix">+</span></div><p>Jahre Erfahrung</p></div>
+<!-- ============ ABLAUF (dark) ============ -->
+<section class="lp-sec lp-sec--dark" id="ablauf">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow lp-eyebrow--light">So läuft es ab</span>
+    <h2 class="lp-h2">Drei Schritte zu Ihrer<br />neuen Website.</h2>
+    <div class="lp-dark-intro">
+      <p>Sie beantworten einen kurzen Fragebogen, wir planen, gestalten und schreiben. Danach erhalten Sie einen fertigen Entwurf zur Freigabe.</p>
+      <p><b>Schnell heißt bei uns nicht oberflächlich.</b> Unser Ablauf ist in über 120 Projekten gewachsen. Klare Schritte, kurze Wege, kein Leerlauf – genau deshalb bleibt der Preis fair.</p>
     </div>
-  </div>
-</section>
-
-<!-- ============ PAIN POINTS ============ -->
-<section class="section bg-white no-pattern" id="probleme">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow"><span class="dot"></span>Kommt Ihnen das bekannt vor?</span>
-      <h2>Woran die meisten Websites <span class="highlight">scheitern</span></h2>
-      <p>Eine Website, die nur gut aussieht, reicht nicht. Diese vier Punkte kosten Unternehmen jeden Monat wertvolle Anfragen.</p>
-    </div>
-    <div class="ld-pain-grid">
-      <article class="ld-pain reveal">
-        <span class="ld-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-        <h3>Besucher, aber keine Anfragen</h3>
-        <p>Menschen landen auf Ihrer Seite – und verschwinden wieder, weil ein klarer nächster Schritt fehlt.</p>
-      </article>
-      <article class="ld-pain reveal d1">
-        <span class="ld-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span>
-        <h3>Auf dem Handy unbrauchbar</h3>
-        <p>Über die Hälfte Ihrer Besucher kommt mobil. Wackelige Layouts und lange Ladezeiten schrecken sie ab.</p>
-      </article>
-      <article class="ld-pain reveal d2">
-        <span class="ld-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
-        <h3>Bei Google unsichtbar</h3>
-        <p>Wer Sie nicht findet, ruft Ihre Konkurrenz an. Ohne solide Grundlagen in SEO bleiben Sie auf Seite 3.</p>
-      </article>
-      <article class="ld-pain reveal d3">
-        <span class="ld-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
-        <h3>Wirkt nicht vertrauenswürdig</h3>
-        <p>Ein veralteter Auftritt lässt Sie günstiger wirken, als Sie sind – und zieht die falschen Kunden an.</p>
-      </article>
-    </div>
-    <div class="ld-center reveal">
-      <a href="#anfrage" class="btn btn--primary btn--lg btn--glow">Jetzt Website kostenlos prüfen lassen
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section class="section bg-blue" id="ablauf">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow"><span class="dot"></span>So einfach geht's</span>
-      <h2>In 4 Schritten zu Ihrer <span class="highlight">neuen Website</span></h2>
-      <p>Klar geplant, transparent kommuniziert – Sie wissen jederzeit, woran wir arbeiten.</p>
-    </div>
-    <ol class="ld-steps">
-      <li class="ld-step-card reveal">
-        <span class="ld-step-num">1</span>
-        <h3>Anfrage &amp; Analyse</h3>
-        <p>Sie füllen das kurze Formular aus. Wir sehen uns Ihren aktuellen Auftritt und Ihre Mitbewerber an.</p>
-      </li>
-      <li class="ld-step-card reveal d1">
-        <span class="ld-step-num">2</span>
-        <h3>Strategiegespräch</h3>
-        <p>Im kostenlosen Gespräch besprechen wir Ziele, Zielgruppe und erhalten ein Festpreis-Angebot.</p>
-      </li>
-      <li class="ld-step-card reveal d2">
-        <span class="ld-step-num">3</span>
-        <h3>Design &amp; Umsetzung</h3>
-        <p>Wir gestalten, texten und programmieren. Sie geben Feedback, wir setzen es zügig um.</p>
-      </li>
-      <li class="ld-step-card reveal d3">
-        <span class="ld-step-num">4</span>
-        <h3>Launch &amp; Wachstum</h3>
-        <p>Nach Ø 21 Tagen geht Ihre Website live. Danach optimieren wir weiter für mehr Anfragen.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ WHAT'S INCLUDED ============ -->
-<section class="section bg-white no-pattern" id="inklusive">
-  <div class="container">
-    <div class="ld-incl">
-      <div class="ld-incl-media reveal">
-        <img src="assets/img/consult.jpg" alt="Beratungsgespräch mit der Landsberger Medienagentur" width="1200" height="800" loading="lazy" />
-        <div class="ld-incl-badge">
-          <b>Alles aus einer Hand</b>
-          <small>Ein fester Ansprechpartner</small>
+    <div class="lp-steps">
+      <div class="lp-steps-row">
+        <div class="lp-step reveal">
+          <span class="lp-step-n">1</span>
+          <h3>Sie füllen den Fragebogen aus</h3>
+          <p>Leistungen, Zielgruppe, Wunschstil: Wir fragen alles ab, was wir über Ihren Betrieb wissen müssen. Dauert etwa 15 Minuten.</p>
+        </div>
+        <div class="lp-step reveal d1">
+          <span class="lp-step-n">2</span>
+          <h3>Wir planen und gestalten</h3>
+          <p>Wir analysieren Ihre Mitbewerber vor Ort, schreiben die Texte und entwerfen das Design passend zu Ihrer Marke.</p>
+        </div>
+        <div class="lp-step lp-step--hi reveal d2">
+          <span class="lp-step-n">3</span>
+          <h3>Sie erhalten Ihren Entwurf</h3>
+          <p>Sie prüfen in Ruhe, wir setzen Ihr Feedback um. Mit Ihrer Freigabe geht die Seite live.</p>
         </div>
       </div>
-      <div class="ld-incl-copy">
-        <div class="section-head reveal" style="margin-bottom:24px;">
-          <span class="eyebrow"><span class="dot"></span>Das ist inklusive</span>
-          <h2>Mehr als eine Website – ein <span class="highlight">System für Anfragen</span></h2>
-        </div>
-        <ul class="ld-incl-list reveal d1">
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Verkaufsstarke Texte</b><span>Wir schreiben Inhalte, die Ihre Kunden überzeugen – Sie müssen nichts liefern.</span></div></li>
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Individuelles Premium-Design</b><span>Kein Baukasten-Look, sondern ein Auftritt, der zu Ihrer Marke passt.</span></div></li>
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Mobil &amp; schnell</b><span>Optimiert für Smartphone, Tablet und kurze Ladezeiten.</span></div></li>
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>SEO-Grundlagen</b><span>Saubere Technik und lokale Optimierung, damit Sie gefunden werden.</span></div></li>
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Rechtssicher</b><span>DSGVO-konforme Umsetzung mit Cookie-Hinweis, Impressum &amp; Datenschutz.</span></div></li>
-          <li><span class="ld-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Hosting, Pflege &amp; Support</b><span>Wir kümmern uns um Updates und Sicherheit – auch nach dem Launch.</span></div></li>
-        </ul>
+      <div class="lp-bonus reveal d3">
+        <span class="lp-script">inklusive!</span>
+        <span class="lp-bonus-k">Bonus</span>
+        <h3>Feedback-Runden inklusive</h3>
+        <p>Wir passen an, bis Sie zufrieden sind. Ohne kostenpflichtige Korrekturschleifen.</p>
       </div>
     </div>
+    <p class="lp-dark-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Den genauen Zeitplan legen wir gemeinsam im Erstgespräch fest – verbindlich und schriftlich.</p>
   </div>
 </section>
 
-<!-- ============ PACKAGES ============ -->
-<section class="section bg-blue no-pattern" id="pakete">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow"><span class="dot"></span>Pakete</span>
-      <h2>Das passende Paket für <span class="highlight">Ihr Ziel</span></h2>
-      <p>Jedes Paket zum transparenten Festpreis – den genauen Umfang legen wir im kostenlosen Erstgespräch fest.</p>
-    </div>
-    <div class="ld-plans">
-      <article class="ld-plan reveal">
-        <h3>Start</h3>
-        <p class="ld-plan-sub">Für Selbstständige &amp; kleine Betriebe</p>
-        <div class="ld-plan-price">Festpreis<small>nach Erstgespräch</small></div>
+<!-- ============ VERGLEICH ============ -->
+<section class="lp-sec lp-sec--soft" id="vergleich">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow">Der Vergleich</span>
+    <h2 class="lp-h2">Baukasten, Agentur<br />oder Landsberger Medienagentur?</h2>
+    <p class="lp-sub">Beim Baukasten machen Sie alles selbst. Bei großen Agenturen zahlen Sie für Dinge, die Sie am Anfang nicht brauchen. Wir liegen genau dazwischen.</p>
+    <div class="lp-grid3 lp-compare">
+      <article class="lp-cmp lp-cmp--bad reveal">
+        <div class="lp-cmp-head"><span class="lp-cmp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><div><h3>Baukasten</h3><small>Sie bauen selbst</small></div></div>
         <ul>
-          <li>One-Pager mit bis zu 5 Sektionen</li>
-          <li>Texte &amp; Design inklusive</li>
-          <li>Mobil optimiert</li>
-          <li>Kontaktformular</li>
-          <li>Impressum &amp; Datenschutz</li>
+          <li><span class="mk">◷</span><div><b>Viele Abende Arbeit.</b><small>Vorlagen anpassen, Bilder suchen, Rechtstexte zusammenstellen.</small></div></li>
+          <li><span class="mk">€</span><div><b>Laufende Abo-Kosten.</b><small>Jedes Jahr aufs Neue, Preiserhöhungen inklusive.</small></div></li>
+          <li><span class="mk">✕</span><div><b>Texte, Bilder, Technik: alles Sie.</b><small>Impressum und Datenschutz in Eigenregie.</small></div></li>
+          <li><span class="mk">❐</span><div><b>Dieselbe Vorlage wie viele andere.</b><small>Ihre Mitbewerber nutzen sie vielleicht auch.</small></div></li>
         </ul>
-        <a href="#anfrage" class="btn btn--light btn--block">Analyse anfragen</a>
+        <div class="lp-meter"><span>Aufwand für Sie</span><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
       </article>
-      <article class="ld-plan ld-plan--featured reveal d1">
-        <span class="ld-plan-tag">Am beliebtesten</span>
-        <h3>Wachstum</h3>
-        <p class="ld-plan-sub">Für Unternehmen, die mehr Anfragen wollen</p>
-        <div class="ld-plan-price">Festpreis<small>nach Erstgespräch</small></div>
+      <article class="lp-cmp lp-cmp--mid reveal d1">
+        <div class="lp-cmp-head"><span class="lp-cmp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span><div><h3>Große Agentur</h3><small>Sie warten und zahlen</small></div></div>
         <ul>
-          <li>Bis zu 8 Unterseiten</li>
-          <li>Verkaufspsychologische Struktur</li>
-          <li>Lokale SEO-Optimierung</li>
-          <li>Google-Business-Profil Setup</li>
-          <li>3 Monate Pflege &amp; Support</li>
+          <li><span class="mk">◷</span><div><b>Oft mehrere Monate.</b><small>Workshops, Abstimmungsrunden, Wartezeiten.</small></div></li>
+          <li><span class="mk">€</span><div><b>Häufig fünfstellige Budgets.</b><small>Auch für einfache Unternehmensseiten.</small></div></li>
+          <li><span class="mk">✎</span><div><b>Briefings und Texte oft bei Ihnen.</b><small>Copywriting kostet meist extra.</small></div></li>
+          <li><span class="mk ok">✓</span><div><b>Individuell.</b><small>Mit entsprechendem Preisschild.</small></div></li>
         </ul>
-        <a href="#anfrage" class="btn btn--primary btn--block btn--glow">Analyse anfragen</a>
+        <div class="lp-meter"><span>Aufwand für Sie</span><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
       </article>
-      <article class="ld-plan reveal d2">
-        <h3>Premium</h3>
-        <p class="ld-plan-sub">Für Marktführer &amp; ambitionierte Marken</p>
-        <div class="ld-plan-price">Festpreis<small>nach Erstgespräch</small></div>
+      <article class="lp-cmp lp-cmp--good reveal d2">
+        <span class="lp-cmp-tag">Unser Weg</span>
+        <div class="lp-cmp-head"><span class="lp-cmp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><h3>Landsberger Medienagentur</h3><small>Sie antworten, wir bauen</small></div></div>
         <ul>
-          <li>Unbegrenzte Unterseiten</li>
-          <li>Premium-Branding &amp; Logo</li>
-          <li>Foto- / Video-Produktion</li>
-          <li>Recruiting- oder Shop-Bereich</li>
-          <li>12 Monate Betreuung</li>
+          <li><span class="mk">✓</span><div><b>Online in Ø 21 Tagen.</b><small>Mit festem Zeitplan ab Ihrem Fragebogen.</small></div></li>
+          <li><span class="mk">✓</span><div><b>Transparenter Festpreis.</b><small>Keine Einrichtungsgebühr, keine versteckten Kosten.</small></div></li>
+          <li><span class="mk">✓</span><div><b>Texte und Design inklusive.</b><small>Abgestimmt auf Ihre Zielgruppe, keine Vorlage.</small></div></li>
+          <li><span class="mk">✓</span><div><b>Fester Ansprechpartner.</b><small>Persönlich, aus Landsberg am Lech.</small></div></li>
         </ul>
-        <a href="#anfrage" class="btn btn--light btn--block">Analyse anfragen</a>
+        <div class="lp-meter"><span>Aufwand für Sie</span><i></i><i></i><i></i><i></i><i></i><em class="lp-script lp-script--sm">minimal</em></div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ============ GUARANTEE ============ -->
-<section class="section section--tight bg-white no-pattern">
-  <div class="container">
-    <div class="ld-guarantee reveal">
-      <span class="ld-guarantee-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></span>
-      <div>
-        <h3>Unser Versprechen: Sie sehen alles, bevor es live geht.</h3>
-        <p>Sie geben jedes Design frei, bevor wir veröffentlichen, und wir stimmen Änderungen eng mit Ihnen ab. Transparenter Festpreis, keine versteckten Kosten.</p>
+<div class="lp-strip">
+  <div class="lp-wrap lp-strip-in">
+    <span>Der Vergleich gilt immer. Der <b>Startbonus</b> nur für kurze Zeit.</span>
+    <a href="#pakete" class="lp-strip-btn">Paket wählen</a>
+  </div>
+</div>
+
+<!-- ============ BEISPIELE ============ -->
+<section class="lp-sec" id="beispiele">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow">Beispielseiten</span>
+    <h2 class="lp-h2">So könnte Ihre Website aussehen.</h2>
+    <p class="lp-sub">Bewegen Sie die Maus über ein Beispiel – die Seite scrollt.<br />Entwürfe von uns, keine Kundenprojekte.</p>
+    <div class="lp-ex-grid">
+      <figure class="lp-ex reveal">
+        <div class="lp-ex-win">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">studio-lumea.de</span></div>
+          <div class="ref-screen lp-ex-screen" tabindex="0" aria-label="Beispielseite Kosmetik &amp; Ästhetik – zum Durchscrollen Maus darüber bewegen"><div class="ms ref-page" style="--ac:#b76e79">
+              <div class="ms-nav"><span class="ms-logo">Studio Lumea<small>Kosmetik &amp; Ästhetik</small></span><span class="ms-links"><span>Behandlungen</span><span>Studio</span><span>Über uns</span></span><span class="ms-navbtn">Termin anfragen</span></div>
+              <div class="ms-hero"><div class="bg" style="background-image:url(assets/img/ex/beauty1.jpg)"></div><div class="ms-hero-in"><span class="ms-eyebrow">Exklusive Gesichtsbehandlungen</span><p class="ms-h">Schönheit, die man <em>spürt.</em></p><p class="ms-sub">Hyaluron, Faltenbehandlung und Facials in einem Studio, das sich Zeit nimmt – diskret und mitten in der Stadt.</p><span class="ms-btn">Beratung anfragen</span><div class="ms-htrust"><span>Ärztlich begleitet</span><span>Seit 2016</span><span>2.000+ Behandlungen</span></div></div></div>
+              <div class="ms-bar"><span>Hyaluron</span><span>Facials</span><span>Microneedling</span><span>Laser</span></div>
+              <div class="ms-sec alt"><p class="ms-label">Warum Studio Lumea</p><p class="ms-h2">Drei Gründe, warum Kundinnen bleiben.</p><div class="ms-cards"><div class="ms-card"><i>01</i><b>Natürlich, nicht gemacht</b><span>Wir betonen, was da ist – niemand soll sehen, dass Sie hier waren.</span></div><div class="ms-card"><i>02</i><b>Fachkundig begleitet</b><span>Jede Behandlung beginnt mit Beratung und Anamnese.</span></div><div class="ms-card"><i>03</i><b>Zeit für Sie</b><span>Ein Termin, eine Kundin. Kein Wartezimmer, keine Hektik.</span></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Behandlungen</p><p class="ms-h2">Für jedes Ziel die passende Behandlung.</p><div class="ms-prices"><div><b>Hyaluron</b><span>Lippen, Wangen, Nasolabialfalten. Beratung inklusive.</span><em>ab €290</em></div><div><b>Faltenbehandlung</b><span>Stirn, Zornesfalte, Krähenfüße – nach Anamnese.</span><em>ab €190</em></div><div><b>Signature Facial</b><span>Reinigung, Peeling, Massage, Maske. 75 Minuten.</span><em>ab €120</em></div><div><b>Microneedling</b><span>Für Struktur und Frische. Empfohlene Serie.</span><em>ab €160</em></div></div></div>
+              <div class="ms-sec"><p class="ms-label">Das Studio</p><p class="ms-h2">Ruhe, Licht und Zeit.</p><div class="ms-gal"><div style="background-image:url(assets/img/ex/beauty2.jpg)"></div><div style="background-image:url(assets/img/ex/beauty3.jpg)"></div><div style="background-image:url(assets/img/ex/beauty1.jpg)"></div><div style="background-image:url(assets/img/ex/beauty2.jpg)"></div></div></div>
+              <div class="ms-sec alt"><div class="ms-about"><div class="ph" style="background-image:url(assets/img/ex/beauty3.jpg)"></div><div><p class="ms-label">Über uns</p><p class="ms-h2">Gegründet von zwei Kosmetikerinnen mit Anspruch.</p><p style="font-size:9px;color:#6b7a86">Seit 2016 arbeiten wir mit Ärztin und zwei Kosmetikerinnen in einem Studio, das sich Zeit nimmt. Wir sagen auch Nein, wenn eine Behandlung nicht zu Ihnen passt.</p><div class="ms-stats"><div><b>2.000+</b><span>Behandlungen</span></div><div><b>9</b><span>Jahre</span></div><div><b>4,9</b><span>Bewertung</span></div></div></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Kundinnen</p><p class="ms-h2">Das sagen sie.</p><div class="ms-voices"><div class="ms-voice"><span class="st">★★★★★</span><p>„Niemand hat gemerkt, dass ich etwas machen ließ. Genau so wollte ich das."</p><b>Elif</b></div><div class="ms-voice"><span class="st">★★★★★</span><p>„Ehrliche Beratung. Mir wurde von einer Behandlung abgeraten."</p><b>Johanna</b></div><div class="ms-voice"><span class="st">★★★★★</span><p>„Das Facial ist mein monatlicher Rückzugsort."</p><b>Sema</b></div></div></div>
+              <div class="ms-sec alt"><p class="ms-label">Kontakt</p><p class="ms-h2">Ihr Erstgespräch ist kostenlos.</p><div class="ms-contact"><div class="ms-form"><span>Name</span><span>Telefon oder E-Mail</span><span>Interesse: Hyaluron, Facial …</span><span class="ms-btn" style="text-align:center">Beratung anfragen</span></div><div class="ms-side"><b>Öffnungszeiten</b><span>Mo–Fr 10–20 Uhr<br>Sa 10–16 Uhr</span></div></div></div>
+              <div class="ms-foot"><span>Studio Lumea</span><span>Impressum · Datenschutz</span></div>
+            </div></div>
+          <span class="lp-ex-hint">Maus drüber: Seite scrollt</span>
+        </div>
+        <figcaption><span>Kosmetik &amp; Ästhetik</span><em>Beispiel</em></figcaption>
+      </figure>
+      <figure class="lp-ex reveal d1">
+        <div class="lp-ex-win">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">klarrein-service.de</span></div>
+          <div class="ref-screen lp-ex-screen" tabindex="0" aria-label="Beispielseite Reinigung &amp; Hausmeister – zum Durchscrollen Maus darüber bewegen"><div class="ms ref-page" style="--ac:#1479c0">
+              <div class="ms-nav"><span class="ms-logo">KlarRein<small>Gebäudeservice</small></span><span class="ms-links"><span>Leistungen</span><span>Galerie</span><span>Über uns</span></span><span class="ms-navbtn">Angebot anfordern</span></div>
+              <div class="ms-hero"><div class="bg" style="background-image:url(assets/img/ex/clean1.jpg)"></div><div class="ms-hero-in"><span class="ms-eyebrow">Reinigung &amp; Hausmeisterservice</span><p class="ms-h">Saubere Objekte. <em>Zufriedene Mieter.</em></p><p class="ms-sub">Reinigung und Hausmeisterservice aus einer Hand. Garten- und Winterdienst inklusive.</p><span class="ms-btn">Angebot anfordern</span><div class="ms-htrust"><span>Festpreis in 48 Stunden</span><span>Haftpflicht­versichert</span><span>Seit 2014</span></div></div></div>
+              <div class="ms-bar"><span>Treppenhaus</span><span>Büro</span><span>Hausmeister</span><span>Winterdienst</span></div>
+              <div class="ms-sec alt"><p class="ms-label">Warum KlarRein</p><p class="ms-h2">Ein Ansprechpartner für alles.</p><div class="ms-cards"><div class="ms-card"><i>01</i><b>Eine Nummer, ein Vertrag</b><span>Treppenhaus, Büro, Garten und Winterdienst – alles aus einer Hand.</span></div><div class="ms-card"><i>02</i><b>Feste Termine</b><span>Wir kommen, wenn wir es sagen. Mit Protokoll für die Verwaltung.</span></div><div class="ms-card"><i>03</i><b>Festangestellte</b><span>Kein wechselndes Personal. Geschult, versichert, zuverlässig.</span></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Leistungen &amp; Preise</p><p class="ms-h2">Transparent und planbar.</p><div class="ms-prices"><div><b>Treppenhaus</b><span>Wöchentlich oder 14-tägig, mit Protokoll.</span><em>ab €89 / Monat</em></div><div><b>Büroreinigung</b><span>Nach Feierabend, inkl. Sanitär.</span><em>nach Angebot</em></div><div><b>Hausmeisterservice</b><span>Kleinreparaturen, Kontrollgänge, Müllplatz.</span><em>ab €120 / Monat</em></div><div><b>Winterdienst</b><span>Räumen und Streuen ab 6 Uhr, mit Nachweis.</span><em>Saisonpauschale</em></div></div></div>
+              <div class="ms-sec"><p class="ms-label">Galerie</p><p class="ms-h2">Ergebnisse, die man sieht.</p><div class="ms-gal"><div style="background-image:url(assets/img/ex/clean3.jpg)"></div><div style="background-image:url(assets/img/ex/clean2.jpg)"></div><div style="background-image:url(assets/img/ex/clean1.jpg)"></div><div style="background-image:url(assets/img/ex/clean3.jpg)"></div></div></div>
+              <div class="ms-sec alt"><div class="ms-about"><div class="ph" style="background-image:url(assets/img/ex/clean1.jpg)"></div><div><p class="ms-label">Über uns</p><p class="ms-h2">Seit 2014 für Wohnanlagen, Büros und Praxen.</p><p style="font-size:9px;color:#6b7a86">Mit festen Teams und festen Plänen betreuen wir Objekte in Stadt und Umland – zuverlässig und dokumentiert.</p><div class="ms-stats"><div><b>10</b><span>Jahre</span></div><div><b>60+</b><span>Objekte</span></div><div><b>12</b><span>Mitarbeiter</span></div></div></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Kundenstimmen</p><p class="ms-h2">Das sagen sie.</p><div class="ms-voices"><div class="ms-voice"><span class="st">★★★★★</span><p>„Seit drei Jahren zuverlässig. Die Protokolle sparen uns Arbeit."</p><b>Hausverwaltung Nord</b></div><div class="ms-voice"><span class="st">★★★★★</span><p>„Abends sauber, morgens kein Unterschied. Genau so soll es sein."</p><b>Praxis Dr. Berg</b></div><div class="ms-voice"><span class="st">★★★★★</span><p>„Winterdienst pünktlich um 6 Uhr, auch an Feiertagen."</p><b>WEG Lindenweg</b></div></div></div>
+              <div class="ms-sec alt"><p class="ms-label">Kontakt</p><p class="ms-h2">In 48 Stunden zum Festpreis.</p><div class="ms-contact"><div class="ms-form"><span>Name</span><span>Telefon oder E-Mail</span><span>Ihr Anliegen</span><span class="ms-btn" style="text-align:center">Angebot anfordern</span></div><div class="ms-side"><b>Erreichbarkeit</b><span>Mo–Fr 7–18 Uhr<br>24h-Notdienst</span></div></div></div>
+              <div class="ms-foot"><span>KlarRein Gebäudeservice</span><span>Impressum · Datenschutz</span></div>
+            </div></div>
+          <span class="lp-ex-hint">Maus drüber: Seite scrollt</span>
+        </div>
+        <figcaption><span>Reinigung &amp; Hausmeister</span><em>Beispiel</em></figcaption>
+      </figure>
+      <figure class="lp-ex reveal d2">
+        <div class="lp-ex-win">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">farbton-maler.de</span></div>
+          <div class="ref-screen lp-ex-screen" tabindex="0" aria-label="Beispielseite Malerbetrieb – zum Durchscrollen Maus darüber bewegen"><div class="ms ref-page" style="--ac:#d98324">
+              <div class="ms-nav"><span class="ms-logo">Farbton<small>Malermeister</small></span><span class="ms-links"><span>Leistungen</span><span>Galerie</span><span>Über uns</span></span><span class="ms-navbtn">Angebot anfragen</span></div>
+              <div class="ms-hero"><div class="bg" style="background-image:url(assets/img/ex/paint2.jpg)"></div><div class="ms-hero-in"><span class="ms-eyebrow">Meisterbetrieb seit 1998</span><p class="ms-h">Malerarbeiten, <em>sauber und pünktlich.</em></p><p class="ms-sub">Innenräume, Fassade und Tapezierarbeiten. Festpreis nach Besichtigung.</p><span class="ms-btn">Angebot anfragen</span><div class="ms-htrust"><span>Meisterbetrieb</span><span>Festpreis nach Besichtigung</span><span>Handwerksrolle</span></div></div></div>
+              <div class="ms-bar"><span>Innenanstrich</span><span>Fassade</span><span>Tapezieren</span><span>Farbberatung</span></div>
+              <div class="ms-sec alt"><p class="ms-label">Warum Farbton</p><p class="ms-h2">Drei Versprechen, die wir halten.</p><div class="ms-cards"><div class="ms-card"><i>01</i><b>Festpreis</b><span>Der Preis steht nach der Besichtigung. Keine Überraschung auf der Rechnung.</span></div><div class="ms-card"><i>02</i><b>Pünktlich</b><span>Wir sagen einen Tag zu und halten ihn. Baustelle abends besenrein.</span></div><div class="ms-card"><i>03</i><b>Abgedeckt</b><span>Böden, Möbel, Fenster. Wir hinterlassen nur frische Farbe.</span></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Leistungen &amp; Preise</p><p class="ms-h2">Klar kalkuliert.</p><div class="ms-prices"><div><b>Innenanstrich</b><span>Wände und Decken, zwei Anstriche, Qualitätsfarbe.</span><em>ab €9 / m²</em></div><div><b>Fassade</b><span>Reinigen, Grundieren, Streichen, Gerüst inklusive.</span><em>nach Angebot</em></div><div><b>Tapezieren</b><span>Vlies, Raufaser, Muster.</span><em>ab €12 / m²</em></div><div><b>Farbberatung</b><span>Vor Ort, mit Musterflächen.</span><em>gratis bei Auftrag</em></div></div></div>
+              <div class="ms-sec"><p class="ms-label">Galerie</p><p class="ms-h2">Ausgewählte Arbeiten.</p><div class="ms-gal"><div style="background-image:url(assets/img/ex/paint3.jpg)"></div><div style="background-image:url(assets/img/ex/paint2.jpg)"></div><div style="background-image:url(assets/img/ex/paint1.jpg)"></div><div style="background-image:url(assets/img/ex/paint3.jpg)"></div></div></div>
+              <div class="ms-sec alt"><div class="ms-about"><div class="ph" style="background-image:url(assets/img/ex/paint1.jpg)"></div><div><p class="ms-label">Über uns</p><p class="ms-h2">Malermeister in zweiter Generation.</p><p style="font-size:9px;color:#6b7a86">Vier Gesellen, zwei Auszubildende, ein Versprechen: sauber, pünktlich, zum Festpreis.</p><div class="ms-stats"><div><b>25</b><span>Jahre</span></div><div><b>1.200+</b><span>Projekte</span></div><div><b>6</b><span>im Team</span></div></div></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Kundenstimmen</p><p class="ms-h2">Das sagen sie.</p><div class="ms-voices"><div class="ms-voice"><span class="st">★★★★★</span><p>„Drei Räume in zwei Tagen, alles abgedeckt, nichts zu putzen."</p><b>Familie Krüger</b></div><div class="ms-voice"><span class="st">★★★★★</span><p>„Fassade wie neu. Termin gehalten, Preis gehalten."</p><b>Büro Steinweg</b></div><div class="ms-voice"><span class="st">★★★★★</span><p>„Die Farbberatung hat sich gelohnt."</p><b>Frau Lindner</b></div></div></div>
+              <div class="ms-sec alt"><p class="ms-label">Kontakt</p><p class="ms-h2">Festpreis nach Besichtigung.</p><div class="ms-contact"><div class="ms-form"><span>Name</span><span>Telefon oder E-Mail</span><span>Ihr Anliegen</span><span class="ms-btn" style="text-align:center">Angebot anfragen</span></div><div class="ms-side"><b>Öffnungszeiten</b><span>Mo–Fr 7–17 Uhr</span></div></div></div>
+              <div class="ms-foot"><span>Farbton Malermeister</span><span>Impressum · Datenschutz</span></div>
+            </div></div>
+          <span class="lp-ex-hint">Maus drüber: Seite scrollt</span>
+        </div>
+        <figcaption><span>Malerbetrieb</span><em>Beispiel</em></figcaption>
+      </figure>
+      <figure class="lp-ex reveal">
+        <div class="lp-ex-win">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">physio-am-lech.de</span></div>
+          <div class="ref-screen lp-ex-screen" tabindex="0" aria-label="Beispielseite Physiotherapie – zum Durchscrollen Maus darüber bewegen"><div class="ms ref-page" style="--ac:#0f8a8a">
+              <div class="ms-nav"><span class="ms-logo">Physio am Lech<small>Physiotherapie</small></span><span class="ms-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span class="ms-navbtn">Termin anfragen</span></div>
+              <div class="ms-hero"><div class="bg" style="background:linear-gradient(120deg,#0b3b3f,#0f6d6d)"></div><div class="ms-hero-in"><span class="ms-eyebrow">Physiotherapie in Landsberg</span><p class="ms-h">Wieder beweglich. <em>Ohne Umwege.</em></p><p class="ms-sub">Krankengymnastik, manuelle Therapie und Prävention – mit Terminen auch am Abend.</p><span class="ms-btn">Termin anfragen</span></div></div>
+              <div class="ms-bar"><span>Krankengymnastik</span><span>Manuelle Therapie</span><span>Prävention</span><span>Hausbesuche</span></div>
+              <div class="ms-sec alt"><p class="ms-label">Warum wir</p><p class="ms-h2">Drei Dinge, die Patienten schätzen.</p><div class="ms-cards"><div class="ms-card"><i>01</i><b>Kurze Wartezeit</b><span>Neue Patienten meist innerhalb einer Woche.</span></div><div class="ms-card"><i>02</i><b>Feste Therapeuten</b><span>Eine Ansprechperson für die ganze Behandlung.</span></div><div class="ms-card"><i>03</i><b>Moderne Praxis</b><span>Helle Räume, aktuelle Geräte.</span></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Leistungen</p><p class="ms-h2">Für jedes Anliegen die passende Therapie.</p><div class="ms-prices"><div><b>Krankengymnastik</b><span>Auf Rezept oder privat.</span><em>ab 30 €</em></div><div><b>Manuelle Therapie</b><span>Bei Gelenk- und Rückenbeschwerden.</span><em>ab 38 €</em></div><div><b>Präventionskurs</b><span>10 Termine, kassenbezuschusst.</span><em>ab 120 €</em></div></div></div>
+              <div class="ms-sec alt"><p class="ms-label">Kontakt</p><p class="ms-h2">Wir freuen uns auf Ihre Nachricht.</p><div class="ms-contact"><div class="ms-form"><span>Name</span><span>Telefon oder E-Mail</span><span>Ihr Anliegen</span><span class="ms-btn" style="text-align:center">Termin anfragen</span></div><div class="ms-side"><b>Erreichbarkeit</b><span>Mo–Fr 8–18 Uhr</span></div></div></div>
+              <div class="ms-foot"><span>Physio am Lech</span><span>Impressum · Datenschutz</span></div>
+            </div></div>
+          <span class="lp-ex-hint">Maus drüber: Seite scrollt</span>
+        </div>
+        <figcaption><span>Physiotherapie</span><em>Beispiel</em></figcaption>
+      </figure>
+      <figure class="lp-ex reveal d1">
+        <div class="lp-ex-win">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">strom-werk-elektro.de</span></div>
+          <div class="ref-screen lp-ex-screen" tabindex="0" aria-label="Beispielseite Elektrobetrieb – zum Durchscrollen Maus darüber bewegen"><div class="ms ref-page" style="--ac:#e0a100">
+              <div class="ms-nav"><span class="ms-logo">Stromwerk<small>Elektrotechnik</small></span><span class="ms-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span class="ms-navbtn">Angebot anfordern</span></div>
+              <div class="ms-hero"><div class="bg" style="background:linear-gradient(120deg,#20262e,#3a4350)"></div><div class="ms-hero-in"><span class="ms-eyebrow">Elektro-Meisterbetrieb</span><p class="ms-h">Sicher verkabelt. <em>Sauber übergeben.</em></p><p class="ms-sub">Installation, Smart Home und E-Mobilität für Privat- und Gewerbekunden.</p><span class="ms-btn">Angebot anfordern</span></div></div>
+              <div class="ms-bar"><span>Installation</span><span>Smart Home</span><span>Wallbox</span><span>E-Check</span></div>
+              <div class="ms-sec alt"><p class="ms-label">Warum Stromwerk</p><p class="ms-h2">Drei Gründe für uns.</p><div class="ms-cards"><div class="ms-card"><i>01</i><b>Festpreis</b><span>Verbindliches Angebot nach Besichtigung.</span></div><div class="ms-card"><i>02</i><b>Termintreu</b><span>Wir kommen, wann wir es sagen.</span></div><div class="ms-card"><i>03</i><b>Sauber</b><span>Wir hinterlassen keine Baustelle.</span></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Leistungen und Preise</p><p class="ms-h2">Klar kalkuliert.</p><div class="ms-prices"><div><b>Wallbox-Installation</b><span>Inklusive Anmeldung beim Netzbetreiber.</span><em>ab 890 €</em></div><div><b>E-Check</b><span>Prüfprotokoll für Vermieter und Betriebe.</span><em>ab 149 €</em></div><div><b>Smart-Home-Paket</b><span>Licht, Heizung und Rollläden.</span><em>nach Angebot</em></div></div></div>
+              <div class="ms-sec alt"><p class="ms-label">Kontakt</p><p class="ms-h2">Wir freuen uns auf Ihre Nachricht.</p><div class="ms-contact"><div class="ms-form"><span>Name</span><span>Telefon oder E-Mail</span><span>Ihr Anliegen</span><span class="ms-btn" style="text-align:center">Angebot anfordern</span></div><div class="ms-side"><b>Erreichbarkeit</b><span>Mo–Fr 8–18 Uhr</span></div></div></div>
+              <div class="ms-foot"><span>Stromwerk</span><span>Impressum · Datenschutz</span></div>
+            </div></div>
+          <span class="lp-ex-hint">Maus drüber: Seite scrollt</span>
+        </div>
+        <figcaption><span>Elektrobetrieb</span><em>Beispiel</em></figcaption>
+      </figure>
+      <figure class="lp-ex reveal d2">
+        <div class="lp-ex-win">
+          <div class="browser-bar"><i></i><i></i><i></i><span class="url">cafe-lechblick.de</span></div>
+          <div class="ref-screen lp-ex-screen" tabindex="0" aria-label="Beispielseite Café & Frühstück – zum Durchscrollen Maus darüber bewegen"><div class="ms ref-page" style="--ac:#a0522d">
+              <div class="ms-nav"><span class="ms-logo">Café Lechblick<small>Café · Frühstück</small></span><span class="ms-links"><span>Leistungen</span><span>Team</span><span>Kontakt</span></span><span class="ms-navbtn">Tisch reservieren</span></div>
+              <div class="ms-hero"><div class="bg" style="background:linear-gradient(120deg,#2b1d16,#5a3a2a)"></div><div class="ms-hero-in"><span class="ms-eyebrow">Café am Lechufer</span><p class="ms-h">Frühstück mit <em>Aussicht.</em></p><p class="ms-sub">Hausgemachte Kuchen, Röstkaffee aus der Region und Frühstück bis 14 Uhr.</p><span class="ms-btn">Tisch reservieren</span></div></div>
+              <div class="ms-bar"><span>Frühstück</span><span>Kuchen</span><span>Kaffee</span><span>Events</span></div>
+              <div class="ms-sec alt"><p class="ms-label">Warum Lechblick</p><p class="ms-h2">Drei Dinge, die bleiben.</p><div class="ms-cards"><div class="ms-card"><i>01</i><b>Alles hausgemacht</b><span>Kuchen und Brot aus eigener Backstube.</span></div><div class="ms-card"><i>02</i><b>Regional</b><span>Kaffee und Milch aus der Umgebung.</span></div><div class="ms-card"><i>03</i><b>Terrasse</b><span>Direkt am Wasser, mit Blick auf die Altstadt.</span></div></div></div>
+              <div class="ms-sec dark"><p class="ms-label">Karte</p><p class="ms-h2">Unsere Klassiker.</p><div class="ms-prices"><div><b>Lechblick-Frühstück</b><span>Brot, Aufstrich, Ei, Obst.</span><em>14,50 €</em></div><div><b>Hausgemachter Kuchen</b><span>Täglich wechselnd.</span><em>4,20 €</em></div><div><b>Cappuccino</b><span>Röstkaffee aus der Region.</span><em>3,60 €</em></div></div></div>
+              <div class="ms-sec alt"><p class="ms-label">Kontakt</p><p class="ms-h2">Wir freuen uns auf Ihre Nachricht.</p><div class="ms-contact"><div class="ms-form"><span>Name</span><span>Telefon oder E-Mail</span><span>Ihr Anliegen</span><span class="ms-btn" style="text-align:center">Tisch reservieren</span></div><div class="ms-side"><b>Erreichbarkeit</b><span>Mo–Fr 8–18 Uhr</span></div></div></div>
+              <div class="ms-foot"><span>Café Lechblick</span><span>Impressum · Datenschutz</span></div>
+            </div></div>
+          <span class="lp-ex-hint">Maus drüber: Seite scrollt</span>
+        </div>
+        <figcaption><span>Café & Frühstück</span><em>Beispiel</em></figcaption>
+      </figure>
+    </div>
+    <div class="lp-more reveal">
+      <span class="lp-more-ic">+</span>
+      <div><b>Weitere Beispiele in Arbeit</b><span>Gastronomie, Fotografie, Steuerberatung, Fitness und mehr folgen.</span></div>
+    </div>
+    <div class="lp-note reveal">
+      <p><b>Nur ein grobes Beispiel für den Aufbau.</b> Texte, Bilder und Farben entstehen individuell aus Ihren Angaben – keine zwei Seiten von uns sehen gleich aus.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KUNDENSTIMMEN ============ -->
+<section class="lp-sec lp-sec--soft" id="stimmen">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow">Kundenstimmen</span>
+    <h2 class="lp-h2">Das sagen Betriebe,<br />die mit uns gearbeitet haben.</h2>
+    <p class="lp-sub">Keine Zeit, keine Lust auf Technik, kein Budget für eine Großagentur.<br />Und trotzdem professionell online.</p>
+  </div>
+  <!-- PLATZHALTER: Bitte durch echte Kundenbewertungen ersetzen -->
+  <div class="lp-marquee" aria-label="Kundenstimmen">
+    <div class="lp-marquee-track" data-marquee>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Hier steht später eine echte Kundenstimme über die Zusammenarbeit."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Kurzes Zitat, was sich nach dem Launch verändert hat."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Eine Aussage über Tempo, Betreuung oder Ergebnis."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Echte Google-Bewertung hier einfügen."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Was der Kunde besonders hervorhebt."</p><b>Name</b><small>Branche</small></article>
+    </div>
+  </div>
+  <div class="lp-marquee lp-marquee--rev" aria-hidden="true">
+    <div class="lp-marquee-track" data-marquee>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Weitere Kundenstimme, zwei bis drei Zeilen lang."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Feedback zu Texten und Design."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Erfahrung mit Änderungswünschen."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Mehr Anfragen, mehr Zeit, mehr Ruhe."</p><b>Name</b><small>Branche</small></article>
+      <article class="lp-review"><em>★★★★★</em><p>„Platzhalter: Echte Google-Bewertung hier einfügen."</p><b>Name</b><small>Branche</small></article>
+    </div>
+  </div>
+  <div class="lp-wrap">
+    <div class="lp-feat6">
+      <div class="lp-feat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><b>DSGVO-konform</b><span>Impressum, Datenschutz und Cookie-Hinweis inklusive</span></div>
+      <div class="lp-feat reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><b>Aus Landsberg am Lech</b><span>Persönlich erreichbar, auch vor Ort</span></div>
+      <div class="lp-feat reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><b>Fester Ansprechpartner</b><span>Vom Erstgespräch bis nach dem Launch</span></div>
+      <div class="lp-feat reveal d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><b>Transparenter Festpreis</b><span>Sie wissen vorher genau, was es kostet</span></div>
+      <div class="lp-feat reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/></svg><b>SSL und Hosting</b><span>Sichere, schnelle Server auf Wunsch inklusive</span></div>
+      <div class="lp-feat reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg><b>Mobil optimiert</b><span>Perfekt auf Smartphone, Tablet und Desktop</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAKETE ============ -->
+<section class="lp-sec" id="pakete">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow">Pakete</span>
+    <h2 class="lp-h2">Das passende Paket für Ihr Ziel.</h2>
+    <p class="lp-sub">Eine hochwertige Website, ganz nach Ihren Anforderungen.<br />Ob eine Seite oder zehn: Sie wählen den Umfang, wir setzen ihn um.</p>
+
+    <!-- PLATZHALTER-PREISE: XXX durch echte Preise ersetzen -->
+    <div class="lp-table-wrap reveal">
+      <table class="lp-table">
+        <thead>
+          <tr>
+            <th class="lp-t-label">Leistung</th>
+            <th><span class="lp-t-name">Start</span><span class="lp-t-price">X.XXX €</span><small>einmalig</small></th>
+            <th class="lp-t-hi"><span class="lp-t-badge">Beliebt</span><span class="lp-t-name">Wachstum</span><span class="lp-t-price">X.XXX €</span><small>einmalig</small></th>
+            <th><span class="lp-t-name">Premium</span><span class="lp-t-price">X.XXX €</span><small>einmalig</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="lp-t-label">Seiten</td><td><b>1 Seite</b><small>Alle Inhalte auf einer Seite: Angebot, Über uns, Kontakt</small></td><td class="lp-t-hi"><b>bis 5 Seiten</b><small>z. B. Start, Leistungen, Preise, Über uns, Kontakt</small></td><td><b>bis 10 Seiten</b><small>z. B. eine Seite je Leistung, Team, Referenzen, Karriere</small></td></tr>
+          <tr><td class="lp-t-label">Texte &amp; Design</td><td><span class="lp-yes">✓</span><small>Inklusive</small></td><td class="lp-t-hi"><span class="lp-yes">✓</span><small>Inklusive</small></td><td><span class="lp-yes">✓</span><small>Inklusive</small></td></tr>
+          <tr><td class="lp-t-label">Suchmaschinen-Optimierung</td><td><span class="lp-no">–</span><small>Technische Grundlagen</small></td><td class="lp-t-hi"><span class="lp-yes">✓</span><small>Lokale SEO</small></td><td><span class="lp-yes">✓</span><small>Lokale SEO und KI-Suche</small></td></tr>
+          <tr><td class="lp-t-label">Extras als PDF</td><td><b>2 Extras</b><small>Wettbewerbs-Check, Zielgruppen-Profil</small></td><td class="lp-t-hi"><b>4 Extras</b><small>zusätzlich Google-Profil, SEO-Startcheck</small></td><td><b>Alle 6 Extras</b><small>zusätzlich Keywords, Social-Media-Texte</small></td></tr>
+          <tr><td class="lp-t-label">Launch nach</td><td><b>Ø 14 Tagen</b></td><td class="lp-t-hi"><b>Ø 21 Tagen</b></td><td><b>Ø 30 Tagen</b></td></tr>
+          <tr class="lp-t-group"><td class="lp-t-label" colspan="1"><details><summary>Rundum-Paket</summary><small>Hosting, SSL, Impressum, Datenschutz, Cookie-Hinweis, Kontaktformular, mobile Optimierung</small></details></td><td><span class="lp-pill">Inklusive</span></td><td class="lp-t-hi"><span class="lp-pill">Inklusive</span></td><td><span class="lp-pill">Inklusive</span></td></tr>
+          <tr class="lp-t-cta"><td></td><td><button class="lp-btn lp-btn--outline" data-open-funnel data-paket="Start">Start wählen</button></td><td class="lp-t-hi"><button class="lp-btn lp-btn--primary" data-open-funnel data-paket="Wachstum">Wachstum wählen</button></td><td><button class="lp-btn lp-btn--outline" data-open-funnel data-paket="Premium">Premium wählen</button></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="lp-coupon-card reveal">
+      <p><b>Winter-Aktion:</b> Startbonus auf jedes Paket. Nur für kurze Zeit.</p>
+      <div class="lp-coupon">
+        <span class="lp-coupon-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/><path d="M13 7v12" stroke-dasharray="2 2"/></svg></span>
+        <span class="lp-coupon-code"><small>Aktionscode</small><b>LANDSBERG</b></span>
+        <span class="lp-coupon-end"><small>Endet in</small><b data-countdown>--:--:--</b></span>
       </div>
+      <p class="lp-fine">Wird im Angebot automatisch berücksichtigt.</p>
+    </div>
+    <div class="lp-checks reveal">
+      <span><i>✓</i>Keine Einrichtungsgebühr</span>
+      <span><i>✓</i>Kein Abo-Zwang</span>
+      <span><i>✓</i>Keine versteckten Kosten</span>
+      <span><i>✓</i>Persönliche Betreuung</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERSPRECHEN ============ -->
+<section class="lp-sec lp-sec--tight">
+  <div class="lp-wrap">
+    <div class="lp-guar reveal">
+      <div class="lp-seal">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="sealPath" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0"/></defs>
+          <circle cx="100" cy="100" r="96" class="lp-seal-bg"/>
+          <circle cx="100" cy="100" r="84" class="lp-seal-ring"/>
+          <text class="lp-seal-txt"><textPath href="#sealPath" startOffset="0">· FREIGABE VOR LIVEGANG · FESTPREIS · PERSÖNLICH </textPath></text>
+          <circle cx="100" cy="100" r="54" fill="#fff"/>
+          <path d="M100 70 L124 79 V100 C124 116 100 128 100 128 C100 128 76 116 76 100 V79 Z" class="lp-seal-shield"/>
+          <path d="M89 99 l8 8 15 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="lp-seal-tag lp-script">versprochen</span>
+      </div>
+      <div class="lp-guar-copy">
+        <span class="lp-eyebrow">Unser Versprechen</span>
+        <h2 class="lp-h2 lp-h2--sm">Sie geben frei – erst dann geht es live.</h2>
+        <p>Vom ersten Gespräch bis zu dem Moment, in dem Sie sagen „Perfekt, so geht's online", haben Sie die volle Kontrolle. Sie sehen jeden Entwurf und bestimmen, wann Ihre Website veröffentlicht wird.</p>
+        <ul class="lp-guar-list">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Freigabe vor dem Livegang</b><small>Nichts geht online, bevor Sie zugestimmt haben.</small></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Verbindlicher Zeitplan</b><small>Wir legen die Termine gemeinsam fest und halten sie ein.</small></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg><div><b>Feedback-Runden inklusive</b><small>Wir passen an, bis es passt. Ohne Aufpreis.</small></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lp-strip">
+  <div class="lp-wrap lp-strip-in">
+    <span>Freigabe vor dem Livegang. <b>Startbonus</b> nur für kurze Zeit. Beides ohne Kleingedrucktes.</span>
+    <a href="#pakete" class="lp-strip-btn">Paket wählen</a>
+  </div>
+</div>
+
+<!-- ============ KOSTEN ============ -->
+<section class="lp-sec lp-sec--soft" id="kosten">
+  <div class="lp-wrap lp-split lp-split--costs">
+    <div>
+      <span class="lp-eyebrow">Kosten</span>
+      <h2 class="lp-h2">Kommen später noch Kosten dazu? Nur, wenn Sie es möchten.</h2>
+      <p class="lp-sub">Hosting und Pflege bieten wir optional an. Sie entscheiden selbst, ob und wie Sie Ihre Website nach dem Launch betreuen lassen.</p>
+    </div>
+    <div class="lp-info reveal">
+      <h3>Gut zu wissen</h3>
+      <dl>
+        <div><dt>Hosting</dt><dd>Auf Wunsch übernehmen wir Hosting und SSL. Konditionen stehen transparent im Angebot.</dd></div>
+        <div><dt>Domain</dt><dd>Ihre bestehende Domain verbinden wir für Sie. Eine neue Domain richten wir auf Wunsch ein.</dd></div>
+        <div><dt>Pflege</dt><dd>Updates, Sicherheit und kleine Änderungen – optional als monatliches Paket.</dd></div>
+        <div><dt>Steuer</dt><dd>Alle Preise netto, zuzüglich gesetzlicher Umsatzsteuer.</dd></div>
+      </dl>
+      <p class="lp-info-foot">Keine Einrichtungsgebühr, kein Abo-Zwang, keine versteckten Kosten.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXTRAS ============ -->
+<section class="lp-sec" id="extras">
+  <div class="lp-wrap">
+    <span class="lp-eyebrow">Extras</span>
+    <h2 class="lp-h2">Mehr als eine Website:<br />Ihr Start-Paket für mehr Sichtbarkeit.</h2>
+    <p class="lp-sub">Als übersichtliche PDF, erstellt aus Ihren Angaben.<br />Konkrete Analysen und fertige Texte statt allgemeiner Tipps.</p>
+    <div class="lp-grid3 lp-extras">
+      <article class="lp-extra reveal"><span>Alle Pakete</span><h3>Wettbewerbs-Check</h3><p>Ihre wichtigsten Mitbewerber in der Region: Auftritt, Preise, Bewertungen im Überblick.</p></article>
+      <article class="lp-extra reveal d1"><span>Alle Pakete</span><h3>Zielgruppen-Profil</h3><p>Wer bei Ihnen kauft, welche Fragen Ihre Kunden stellen und welche Worte sie verwenden.</p></article>
+      <article class="lp-extra reveal d2"><span>Ab Wachstum</span><h3>Google-Profil-Optimierung</h3><p>Checkliste für Ihr Unternehmensprofil und Vergleich mit den stärksten Profilen in Ihrer Nähe.</p></article>
+      <article class="lp-extra reveal"><span>Ab Wachstum</span><h3>SEO-Startcheck</h3><p>Ladezeit, Seitentitel, Meta-Beschreibungen: technischer Check Ihrer fertigen Website.</p></article>
+      <article class="lp-extra reveal d1"><span>Premium</span><h3>Keyword-Recherche</h3><p>Die wichtigsten Suchbegriffe für Ihre Leistungen in Ihrer Region, mit Suchvolumen.</p></article>
+      <article class="lp-extra reveal d2"><span>Premium</span><h3>Social-Media-Starttexte</h3><p>Fertige Beiträge zum Launch Ihrer Website, Profiltexte und WhatsApp-Status.</p></article>
+    </div>
+    <div class="lp-note reveal">
+      <h3>Wir betreuen nur wenige Projekte gleichzeitig.</h3>
+      <p>So bekommt jede Website die Aufmerksamkeit, die sie verdient. Ein neuer Platz wird frei, sobald ein Projekt live ist.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ FAQ ============ -->
-<section class="section bg-blue" id="faq">
-  <div class="container">
-    <div class="faq-layout">
-      <div class="faq-intro reveal">
-        <span class="eyebrow"><span class="dot"></span>FAQ</span>
-        <h2>Häufige <span class="highlight">Fragen</span></h2>
-        <p>Die wichtigsten Antworten rund um die kostenlose Analyse. Noch etwas offen? Rufen Sie uns einfach an.</p>
-        <a href="#anfrage" class="btn btn--light">Analyse anfragen
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-      </div>
-      <div class="faq">
-        <div class="faq-item reveal">
-          <button class="faq-q">Ist die Analyse wirklich kostenlos?<span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="faq-a"><p>Ja. Die Analyse und das Erstgespräch sind komplett kostenfrei und unverbindlich. Sie entscheiden danach in Ruhe, ob Sie mit uns zusammenarbeiten möchten.</p></div>
-        </div>
-        <div class="faq-item reveal">
-          <button class="faq-q">Was passiert nach dem Absenden des Formulars?<span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="faq-a"><p>Wir sehen uns Ihre Angaben und – falls vorhanden – Ihre aktuelle Website an. Innerhalb von 24 Stunden (werktags) melden wir uns per Telefon oder E-Mail für einen Termin.</p></div>
-        </div>
-        <div class="faq-item reveal">
-          <button class="faq-q">Ich habe noch gar keine Website. Lohnt sich die Anfrage trotzdem?<span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="faq-a"><p>Auf jeden Fall. Dann analysieren wir Ihren Markt und Ihre Mitbewerber und zeigen Ihnen, wie ein erfolgreicher Online-Auftritt für Ihr Unternehmen aussehen kann.</p></div>
-        </div>
-        <div class="faq-item reveal">
-          <button class="faq-q">Was kostet eine Website bei Ihnen?<span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="faq-a"><p>Das hängt vom Umfang ab. Nach dem Erstgespräch erhalten Sie ein transparentes Festpreis-Angebot – ohne versteckte Kosten.</p></div>
-        </div>
-        <div class="faq-item reveal">
-          <button class="faq-q">Wie lange dauert die Umsetzung?<span class="chev"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></span></button>
-          <div class="faq-a"><p>Im Durchschnitt ist Ihre neue Website nach rund 21 Tagen online – abhängig vom Umfang und davon, wie schnell Feedback bei uns ankommt.</p></div>
-        </div>
-      </div>
+<section class="lp-sec lp-sec--soft" id="fragen">
+  <div class="lp-wrap lp-faq-layout">
+    <div>
+      <span class="lp-eyebrow">Fragen</span>
+      <h2 class="lp-h2">Fragen vor dem Start</h2>
+    </div>
+    <div class="lp-faq">
+      <details><summary>Ein Baukasten ist doch günstiger.</summary><p>Auf den ersten Blick ja. Rechnen Sie aber Ihre eigene Arbeitszeit, laufende Abo-Kosten und fehlende Texte mit ein, sieht es oft anders aus. Bei uns bekommen Sie eine fertige, individuelle Seite zum Festpreis.</p></details>
+      <details><summary>Wie schnell ist meine Website online?</summary><p>Im Durchschnitt nach rund 21 Tagen – abhängig vom Paket und davon, wie schnell Ihr Feedback bei uns ankommt. Den Zeitplan legen wir gemeinsam fest.</p></details>
+      <details><summary>Ich habe keine Zeit, mich darum zu kümmern.</summary><p>Genau dafür ist unser Ablauf gemacht. Sie beantworten einmal unseren Fragebogen (ca. 15 Minuten) und geben am Ende frei. Alles dazwischen übernehmen wir.</p></details>
+      <details><summary>Und wenn mir der Entwurf nicht gefällt?</summary><p>Dann sagen Sie es uns. Feedback-Runden sind inklusive, und nichts geht online, bevor Sie zufrieden sind und freigegeben haben.</p></details>
+      <details><summary>Kommen später noch Kosten dazu?</summary><p>Nur, wenn Sie Hosting oder Pflege bei uns buchen möchten. Beides ist optional und steht transparent im Angebot.</p></details>
+      <details><summary>Muss ich Texte oder Bilder liefern?</summary><p>Nein. Die Texte schreiben wir auf Basis Ihrer Angaben. Eigene Fotos sind toll, aber kein Muss – wir arbeiten auch mit hochwertigen, lizenzierten Bildern.</p></details>
+      <details><summary>Kann ich nach dem Livegang noch etwas ändern?</summary><p>Natürlich. Kleine Änderungen übernehmen wir schnell und unkompliziert, auf Wunsch auch im Rahmen eines Pflegepakets.</p></details>
+      <details><summary>Wer steckt hinter der Landsberger Medienagentur?</summary><p>Ein lokales Team rund um Inhaber Ioan Meyer mit über 10 Jahren Erfahrung in Webdesign, Marketing und Video – persönlich erreichbar in Landsberg am Lech.</p></details>
     </div>
   </div>
 </section>
 
 <!-- ============ FINAL CTA ============ -->
-<section class="section bg-white no-pattern">
-  <div class="container">
-    <div class="ld-final reveal">
-      <h2>Bereit für mehr <span class="highlight">Anfragen</span>?</h2>
-      <p>Starten Sie jetzt Ihre kostenlose Website-Analyse – in nur 60 Sekunden.</p>
-      <div class="ld-final-actions">
-        <a href="#anfrage" class="btn btn--primary btn--lg btn--glow">Kostenlose Analyse starten
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </a>
-        <a href="tel:+4915234273671" class="link-phone">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
-          <span>+49 1523 4273671</span>
-        </a>
+<section class="lp-sec lp-sec--tight">
+  <div class="lp-wrap">
+    <div class="lp-final reveal">
+      <div>
+        <h2>Lange genug überlegt?<br />Ihre neue Website ist näher, als Sie denken.</h2>
+        <p>Festpreis, persönliche Betreuung, Freigabe vor dem Livegang. Ohne Risiko, ohne Kleingedrucktes.</p>
       </div>
-      <small class="cc-note">100 % kostenfrei &amp; unverbindlich</small>
+      <div class="lp-final-btns">
+        <button class="lp-btn lp-btn--primary lp-btn--lg" data-open-funnel>Jetzt starten
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <a href="tel:+4915234273671" class="lp-btn lp-btn--ghost lp-btn--lg">Erst eine Frage stellen</a>
+      </div>
     </div>
   </div>
 </section>
@@ -411,68 +572,102 @@
 </main>
 
 <!-- ============ FOOTER ============ -->
-<footer class="site-footer">
-  <div class="footer-circles" aria-hidden="true">
-    <span class="ring fc1"></span>
-    <span class="ring fc2"></span>
-    <span class="ring fc3"></span>
-    <span class="fc-dot"></span>
-    <span class="fc-dot2"></span>
-  </div>
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <img src="assets/img/logo.png" alt="Landsberger Medienagentur" class="footer-logo" width="1219" height="162" />
-        <p>Ihre Full-Service-Medienagentur aus Landsberg am Lech. Wir bauen verkaufsstarke Websites, Shops, Videos &amp; Marketing – alles aus einer Hand.</p>
-      </div>
-      <div>
-        <h4>Diese Seite</h4>
-        <ul class="footer-links">
-          <li><a href="#probleme">Herausforderungen</a></li>
-          <li><a href="#ablauf">Ablauf</a></li>
-          <li><a href="#inklusive">Leistungen</a></li>
-          <li><a href="#pakete">Pakete</a></li>
-          <li><a href="#faq">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Agentur</h4>
-        <ul class="footer-links">
-          <li><a href="index.html">Startseite</a></li>
-          <li><a href="index.html#referenzen">Referenzen</a></li>
-          <li><a href="index.html#stimmen">Kundenstimmen</a></li>
-          <li><a href="index.html#ueber-uns">Über uns</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Kontakt</h4>
-        <ul class="footer-contact">
-          <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> Akeleistraße 3<br>86899 Landsberg am Lech</li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span> <a href="tel:+4915234273671">+49 1523 4273671</a></li>
-          <li><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span> <a href="mailto:info@landsberger-medienagentur.de">info@landsberger-medienagentur.de</a></li>
-        </ul>
-      </div>
+<footer class="lp-footer">
+  <div class="lp-wrap">
+    <div class="lp-foot-top">
+      <b>Websites für</b>
+      <a href="index.html#leistungen">Alle Branchen</a>
+      <a href="index.html#referenzen">Kosmetik &amp; Beauty</a>
+      <a href="index.html#referenzen">Reinigung &amp; Hausmeister</a>
+      <a href="index.html#referenzen">Handwerk</a>
     </div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> Landsberger Medienagentur · Inhaber: Ioan Meyer. Alle Rechte vorbehalten.</span>
-      <span>
+    <div class="lp-foot-mid">
+      <div class="lp-foot-brand">
+        <img src="assets/img/logo.png" alt="Landsberger Medienagentur" width="1219" height="162" />
+        <span>Premium-Websites aus Landsberg am Lech.</span>
+      </div>
+      <nav class="lp-foot-links" aria-label="Rechtliches">
         <a href="#">Impressum</a>
         <a href="#">Datenschutz</a>
+        <a href="#">Cookie-Einstellungen</a>
         <a href="#">AGB</a>
-      </span>
+      </nav>
+      <a href="index.html" class="lp-foot-domain">landsberger-medienagentur.de</a>
     </div>
+    <p class="lp-foot-legal">Unser Angebot richtet sich an Gewerbetreibende und Selbstständige. Alle Preise verstehen sich netto zuzüglich der jeweils geltenden gesetzlichen Umsatzsteuer. © <span id="year"></span> Landsberger Medienagentur · Inhaber: Ioan Meyer</p>
   </div>
 </footer>
 
-<!-- Mobile sticky CTA -->
-<div class="ld-sticky" id="ldSticky">
-  <a href="#anfrage" class="btn btn--primary btn--block">Kostenlose Analyse anfragen</a>
-  <a href="tel:+4915234273671" class="ld-sticky-call" aria-label="Anrufen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.6A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></a>
+<!-- ============ FUNNEL MODAL ============ -->
+<div class="lp-modal" id="funnelModal" hidden>
+  <div class="lp-modal-backdrop" data-close-funnel></div>
+  <div class="lp-modal-box" role="dialog" aria-modal="true" aria-labelledby="funnelTitle">
+    <button class="lp-modal-x" data-close-funnel aria-label="Schließen">×</button>
+    <p class="lp-modal-title" id="funnelTitle">Jetzt Website anfragen</p>
+    <!-- Set data-endpoint to a form handler URL (Formspree, Make, own backend). Empty = front-end only. -->
+    <form id="funnelForm" class="ld-form" novalidate data-endpoint="">
+      <input type="hidden" name="paket" id="ld-paket" value="" />
+      <div class="ld-progress" aria-hidden="true">
+        <div class="ld-progress-bar"><span id="funnelBar"></span></div>
+        <span class="ld-progress-txt" id="funnelStepTxt">Schritt 1 von 4</span>
+      </div>
+      <fieldset class="ld-step is-active" data-step="1">
+        <legend>In welcher Branche sind Sie tätig?</legend>
+        <div class="ld-options">
+          <label class="ld-opt"><input type="radio" name="branche" value="Handwerk" /><span><b>Handwerk</b><small>Bau, Maler, Elektro</small></span></label>
+          <label class="ld-opt"><input type="radio" name="branche" value="Dienstleistung" /><span><b>Dienstleistung</b><small>Reinigung, Beratung</small></span></label>
+          <label class="ld-opt"><input type="radio" name="branche" value="Gesundheit & Beauty" /><span><b>Gesundheit &amp; Beauty</b><small>Praxis, Studio, Salon</small></span></label>
+          <label class="ld-opt"><input type="radio" name="branche" value="Handel / E-Commerce" /><span><b>Handel / Shop</b><small>Laden, Online-Shop</small></span></label>
+          <label class="ld-opt"><input type="radio" name="branche" value="Gastronomie & Tourismus" /><span><b>Gastro &amp; Tourismus</b><small>Restaurant, Hotel</small></span></label>
+          <label class="ld-opt"><input type="radio" name="branche" value="Sonstiges" /><span><b>Sonstiges</b><small>Etwas anderes</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="ld-step" data-step="2">
+        <legend>Was ist Ihr wichtigstes Ziel?</legend>
+        <div class="ld-options ld-options--list">
+          <label class="ld-opt"><input type="radio" name="ziel" value="Mehr Kundenanfragen" /><span><b>Mehr Kundenanfragen</b><small>Das Telefon soll öfter klingeln</small></span></label>
+          <label class="ld-opt"><input type="radio" name="ziel" value="Neue Website / Relaunch" /><span><b>Neue Website / Relaunch</b><small>Die aktuelle Seite ist veraltet</small></span></label>
+          <label class="ld-opt"><input type="radio" name="ziel" value="Mitarbeiter gewinnen" /><span><b>Mitarbeiter gewinnen</b><small>Recruiting über die Website</small></span></label>
+          <label class="ld-opt"><input type="radio" name="ziel" value="Online verkaufen" /><span><b>Online verkaufen</b><small>Shop starten oder ausbauen</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="ld-step" data-step="3">
+        <legend>Wann möchten Sie starten?</legend>
+        <div class="ld-options ld-options--list">
+          <label class="ld-opt"><input type="radio" name="start" value="So schnell wie möglich" /><span><b>So schnell wie möglich</b><small>Innerhalb der nächsten 4 Wochen</small></span></label>
+          <label class="ld-opt"><input type="radio" name="start" value="In 1–3 Monaten" /><span><b>In 1–3 Monaten</b><small>Ich plane schon konkret</small></span></label>
+          <label class="ld-opt"><input type="radio" name="start" value="Später / informiere mich" /><span><b>Später</b><small>Ich informiere mich erst einmal</small></span></label>
+        </div>
+      </fieldset>
+      <fieldset class="ld-step" data-step="4">
+        <legend>Fast geschafft! Wie erreichen wir Sie?</legend>
+        <div class="field"><label for="ld-name">Ihr Name *</label><input id="ld-name" name="name" type="text" autocomplete="name" required placeholder="Max Mustermann" /></div>
+        <div class="field"><label for="ld-email">E-Mail-Adresse *</label><input id="ld-email" name="email" type="email" autocomplete="email" required placeholder="max@firma.de" /></div>
+        <div class="field-row">
+          <div class="field"><label for="ld-phone">Telefon</label><input id="ld-phone" name="telefon" type="tel" autocomplete="tel" placeholder="Für Rückfragen" /></div>
+          <div class="field"><label for="ld-web">Aktuelle Website</label><input id="ld-web" name="website" type="text" inputmode="url" placeholder="www.ihre-firma.de" /></div>
+        </div>
+        <div class="ld-hp" aria-hidden="true"><label>Firma<input type="text" name="firma_hp" tabindex="-1" autocomplete="off" /></label></div>
+        <label class="ld-consent"><input type="checkbox" name="datenschutz" id="ld-consent" required /><span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="#">Datenschutzerklärung</a>. *</span></label>
+      </fieldset>
+      <p class="ld-error" id="funnelError" role="alert" hidden></p>
+      <div class="ld-nav">
+        <button type="button" class="ld-back" id="funnelBack" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> Zurück</button>
+        <button type="button" class="lp-btn lp-btn--primary" id="funnelNext">Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="submit" class="lp-btn lp-btn--accent" id="funnelSubmit" hidden>Anfrage absenden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <p class="ld-secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SSL-verschlüsselt · Keine Weitergabe an Dritte</p>
+    </form>
+    <div class="ld-success" id="funnelSuccess" hidden tabindex="-1">
+      <span class="ld-success-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h3>Vielen Dank, <span id="funnelName">für Ihre Anfrage</span>!</h3>
+      <p>Wir haben Ihre Angaben erhalten und melden uns innerhalb von 24 Stunden (werktags) persönlich bei Ihnen.</p>
+      <p class="ld-success-alt">Lieber direkt sprechen? <a href="tel:+4915234273671">+49 1523 4273671</a></p>
+    </div>
+  </div>
 </div>
 
-<a href="#top" class="to-top" id="toTop" aria-label="Nach oben"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
-
 <script src="assets/js/main.js?v=20261021b"></script>
-<script src="assets/js/leads.js?v=20261201"></script>
+<script src="assets/js/leads.js?v=20261201b"></script>
 </body>
 </html>
