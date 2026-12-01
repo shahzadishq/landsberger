@@ -561,3 +561,19 @@ body.lp-modal-open { overflow: hidden; }
 .lp-words .lp-w > span { display: inline-block; opacity: 0; transform: translateY(110%); transition: transform .85s cubic-bezier(.2,.75,.25,1), opacity .5s ease; transition-delay: calc(var(--d, 0s) + var(--i, 0) * 45ms); }
 .lp-words.is-in .lp-w > span { opacity: 1; transform: none; }
 .lp-words .highlight { display: inline-block; }
+
+/* ---------- Real Google reviews ---------- */
+.lp-review { width: 380px; display: flex; flex-direction: column; }
+.lp-review p { flex: 1; min-height: 0; font-size: .92rem; }
+.lp-review-who { display: flex; align-items: center; gap: 12px; padding-top: 14px; border-top: 1px solid var(--lp-line); }
+.lp-av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--lp-blue); color: #fff; font-weight: 800; font-size: .82rem; }
+.lp-review-who b { display: block; color: var(--lp-ink); font-size: .9rem; }
+.lp-review-who small { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: .78rem; }
+.lp-g { width: 14px; height: 14px; flex: none; }
+.lp-gbadge { display: flex; width: max-content; max-width: 100%; margin: 30px auto 0; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: center; background: #fff; border: 1px solid var(--lp-line); border-radius: 99px; padding: 12px 22px; box-shadow: var(--shadow-sm); color: var(--lp-ink); font-weight: 600; font-size: .92rem; transition: box-shadow .2s, transform .2s; }
+.lp-gbadge:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.lp-gbadge .lp-g { width: 20px; height: 20px; }
+.lp-gbadge b { font-size: 1.05rem; }
+.lp-gbadge em { font-style: normal; color: #f5b301; letter-spacing: 1px; }
+.lp-gbadge-arrow { width: 16px; height: 16px; color: var(--lp-blue); }
+@media (max-width: 620px) { .lp-review { width: 300px; } }
