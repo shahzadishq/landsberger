@@ -17,6 +17,9 @@
   --brand-700: #2088C9;
   --brand-light: #e8f3fb;
   --ring: 0 0 0 4px rgba(32,136,201,.2);
+  /* Former orange accent bars/buttons now use the brand blue too */
+  --accent: #2088C9;
+  --accent-600: #1a73ab;
   background: #fff; color: var(--lp-text);
 }
 .page-lp [hidden] { display: none !important; }
@@ -35,7 +38,7 @@
 .lp-btn:hover { transform: translateY(-1px); }
 .lp-btn:hover svg { transform: translateX(3px); }
 .lp-btn--primary { background: var(--grad-brand); color: #fff; box-shadow: 0 12px 26px -10px rgba(32,136,201,.6); }
-.lp-btn--accent { background: var(--accent); color: #fff; box-shadow: 0 12px 26px -10px rgba(242,106,44,.6); }
+.lp-btn--accent { background: var(--accent); color: #fff; box-shadow: 0 12px 26px -10px rgba(32,136,201,.6); }
 .lp-btn--outline { background: #fff; color: var(--lp-ink); border: 1.5px solid var(--lp-line); }
 .lp-btn--outline:hover { border-color: var(--brand-700); color: var(--brand-700); }
 .lp-btn--ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.4); }
