@@ -553,3 +553,11 @@ body.lp-modal-open { overflow: hidden; }
 .page-lp .ld-hero h1 { color: #fff; }
 .page-lp .ld-hero .eyebrow .dot { background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.3); }
 .page-lp .ld-hero .ld-funnel h3 { color: var(--lp-ink); }
+
+/* ---------- Entrance animations (headings + intro text) ---------- */
+.lp-a { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.7,.3,1); transition-delay: var(--d, 0s); }
+.lp-a.is-in { opacity: 1; transform: none; }
+.lp-words .lp-w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .14em; margin: 0 -.02em -.14em; }
+.lp-words .lp-w > span { display: inline-block; opacity: 0; transform: translateY(110%); transition: transform .85s cubic-bezier(.2,.75,.25,1), opacity .5s ease; transition-delay: calc(var(--d, 0s) + var(--i, 0) * 45ms); }
+.lp-words.is-in .lp-w > span { opacity: 1; transform: none; }
+.lp-words .highlight { display: inline-block; }
