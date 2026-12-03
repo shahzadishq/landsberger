@@ -1,0 +1,110 @@
+/* =====================================================================
+   ai-2.html — Version 2 of the AI page, ORIGINAL SITE COLOURS ONLY.
+   Loaded after ai.css and only overrides colours.
+   Palette = colours visible on landsberger homepage (styles.css):
+     #168BC8 brand blue   #00CFE8 cyan   #e4faff brand light
+     #F26A2C / #d9551c orange (stars, accents)
+     #ffffff  #f4f8fb surface  #e4eaef line
+     #0d1b26 ink  #334654 ink-soft  #5f7483 muted
+   Solid colours only, no gradients.
+   ===================================================================== */
+:root {
+  --navy:   #168BC8;               /* former navy surfaces -> brand blue */
+  --navy-2: rgba(255,255,255,.12); /* raised surfaces on blue = white tint */
+  --blue-d: #168BC8;
+  --sky-l:  #e4faff;
+  --shadow:   0 24px 50px -24px rgba(13,27,38,.35);
+  --shadow-s: 0 6px 20px -8px rgba(13,27,38,.18);
+}
+
+/* Topbar */
+.ai-top { color: #fff; }
+.ai-top svg { color: #fff; }
+.ai-top a:hover { color: #e4faff; }
+
+/* Buttons: no darker hover shade, lift instead */
+.ai-btn--primary { box-shadow: 0 10px 24px -12px rgba(22,139,200,.8); }
+.ai-btn--primary:hover { background: #168BC8; transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(22,139,200,.9); }
+.ai-header.is-scrolled { box-shadow: 0 8px 30px -18px rgba(13,27,38,.25); }
+
+/* Stars in site orange */
+.ai-stars, .ai-float--google i, .ai-gbadge i, .ai-review i { color: #d9551c; }
+
+/* Mockup materials in site neutrals */
+.ai-laptop-screen, .ai-phone, .ai-phone-notch { background: #0d1b26; }
+.ai-laptop-screen, .ai-phone { box-shadow: var(--shadow), 0 0 0 1px #334654 inset; }
+.ai-laptop-base { background: #e4eaef; box-shadow: 0 18px 30px -14px rgba(13,27,38,.45); }
+.ai-laptop-base::before { background: #5f7483; opacity: .35; }
+.ai-browser-bar { background: #f4f8fb; }
+.ai-browser-bar i, .ai-browser-bar i:first-child, .ai-browser-bar i:nth-child(2), .ai-browser-bar i:nth-child(3) { background: #e4eaef; }
+
+/* Stats */
+.ai-stat b { color: #168BC8; }
+
+/* About card */
+.ai-col-c { color: rgba(255,255,255,.9); }
+.ai-col-c b { color: #fff; }
+
+/* Dark sections become brand blue */
+.ai-dark { color: rgba(255,255,255,.88); }
+.ai-eyebrow--light { color: #fff; }
+.ai-h2--light em { color: #e4faff; }
+.ai-hs-count { color: rgba(255,255,255,.75); }
+.ai-hs-count b { color: #fff; }
+.ai-hs-bar { background: rgba(255,255,255,.3); }
+.ai-hs-bar i { background: #fff; }
+.ai-svc { border-color: rgba(255,255,255,.2); }
+.ai-svc:hover { border-color: #fff; }
+.ai-num { -webkit-text-stroke-color: #fff; }
+.ai-svc p { color: rgba(255,255,255,.85); }
+
+/* Stacking cards: white / blue / light */
+.ai-card--navy { background: #e4faff; border-color: #e4faff; }
+.ai-card--navy .ai-card-num { color: #168BC8; }
+.ai-card--navy h3 { color: #0d1b26; }
+.ai-card--navy p { color: #334654; }
+
+/* Examples */
+.ai-car-btn:hover { background: #168BC8; border-color: #168BC8; }
+.ai-ex { background: #0d1b26; }
+.ai-ex::after { background: rgba(13,27,38,.72); }
+.ai-ex small { color: #0d1b26; }
+
+/* Contact */
+.ai-contact::before, .ai-contact::after { border-color: rgba(255,255,255,.18); }
+.ai-direct { border-color: rgba(255,255,255,.25); }
+.ai-direct-ic { background: #fff; color: #168BC8; }
+.ai-direct-head small { color: rgba(255,255,255,.8); }
+.ai-open { background: rgba(255,255,255,.14); }
+.ai-open i { background: #00CFE8; box-shadow: 0 0 0 0 rgba(0,207,232,.7); animation-name: ai2Pulse; }
+@keyframes ai2Pulse { 70% { box-shadow: 0 0 0 9px rgba(0,207,232,0); } 100% { box-shadow: 0 0 0 0 rgba(0,207,232,0); } }
+.ai-timeline::before { background: rgba(255,255,255,.3); }
+.ai-timeline li > span { background: #168BC8; border-color: #fff; color: #fff; }
+.ai-timeline small { color: rgba(255,255,255,.8); }
+.ai-direct-links { border-color: rgba(255,255,255,.25); }
+.ai-direct-links a { background: rgba(255,255,255,.1); }
+.ai-direct-links a:hover { background: rgba(255,255,255,.2); }
+.ai-direct-links small { color: #e4faff; }
+.ai-form-wrap { box-shadow: 0 40px 80px -30px rgba(13,27,38,.45); }
+.ai-band { border-color: rgba(255,255,255,.25); }
+.ai-band span { color: #fff; }
+.ai-band i { color: #e4faff; }
+
+/* Form states in site colours (orange instead of red) */
+.ai-field input.is-invalid { border-color: #F26A2C; background: #fff; }
+.ai-consent.is-invalid span, .ai-error { color: #d9551c; }
+
+/* Footer: white, like the homepage footer */
+.ai-footer { background: #fff; color: #5f7483; border-top: 1px solid #e4eaef; }
+.ai-foot-grid { border-color: #e4eaef; }
+.ai-foot-brand img { filter: none; }
+.ai-footer h4 { color: #0d1b26; }
+.ai-footer a:hover { color: #168BC8; }
+
+.ai-sticky-cta { box-shadow: 0 14px 30px -10px rgba(13,27,38,.45); }
+
+/* Review avatars */
+.ai-av { color: #fff; }
+
+/* Sticky mobile CTA stays visible on blue sections */
+.ai-sticky-cta { border: 2px solid #fff; }
