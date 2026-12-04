@@ -16,6 +16,8 @@
     var tabs = $$("[role='tab']", root);
     var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
     var idx = 0, timer = null;
+    var smooth = !!root.closest("[data-scrollstep]");
+    if (smooth) root.classList.add("is-smooth");
     var auto = parseInt(root.getAttribute("data-autoplay") || "0", 10);
     if (auto && reduce) auto = 0;
 
@@ -26,8 +28,16 @@
         t.setAttribute("aria-selected", on ? "true" : "false");
         t.tabIndex = on ? 0 : -1;
         t.classList.remove("is-playing");
-        panels[k].hidden = !on;
-        panels[k].classList.toggle("is-anim", on);
+        if (smooth) {
+          // cross-fade: every panel stays in the layout, only the active one is visible
+          panels[k].hidden = false;
+          panels[k].classList.toggle("is-on", on);
+          panels[k].setAttribute("aria-hidden", on ? "false" : "true");
+          if ("inert" in panels[k]) panels[k].inert = !on;
+        } else {
+          panels[k].hidden = !on;
+          panels[k].classList.toggle("is-anim", on);
+        }
       });
       if (focus) tabs[idx].focus();
       if (onChange) onChange(idx);
@@ -307,7 +317,15 @@
       select: function (i) {
         idx = Math.max(0, Math.min(n - 1, i));
         pos = positions();
-        car.scrollTo({ left: pos[Math.min(idx, pos.length - 1)], behavior: reduce ? "auto" : "smooth" });
+        var x = pos[Math.min(idx, pos.length - 1)];
+        if (wrap.classList.contains("is-scroll")) {
+          // pinned: glide all cards with one GPU transform (smoother than scrollLeft)
+          car.scrollLeft = 0;
+          car.style.setProperty("--exX", (-x) + "px");
+        } else {
+          car.style.setProperty("--exX", "0px");
+          car.scrollTo({ left: x, behavior: reduce ? "auto" : "smooth" });
+        }
         dots.forEach(function (d, k) { d.classList.toggle("on", k === idx); d.setAttribute("aria-current", k === idx ? "true" : "false"); });
         if (prev) prev.disabled = idx === 0;
         if (next) next.disabled = idx === n - 1;
@@ -321,6 +339,7 @@
     dots.forEach(function (d, k) { d.addEventListener("click", function () { if (!(sync && sync.active())) api.select(k); }); });
     // no free dragging while the carousel follows the page scroll
     wrap.addEventListener("pointerdown", function (e) { if (sync && sync.active() && car.contains(e.target)) e.stopPropagation(); }, true);
+    window.addEventListener("resize", function () { api.select(idx); });
     api.select(0);
   });
 

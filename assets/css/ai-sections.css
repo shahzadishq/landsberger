@@ -433,3 +433,35 @@ body.hw3-pinned .ai-sticky-cta { transform: translateY(140%); }
 .fs-trust b { font-size: 13.5px; color: #0d1b26; }
 .fs-trust small { font-size: 12.5px; color: #5f7483; }
 @media (max-width: 620px) { .fs-trust { grid-template-columns: 1fr; } }
+
+/* Beispiele: smooth glide while pinned (transform instead of scrollLeft) */
+.ex-scroll.is-scroll .ai-ex { transform: translate3d(var(--exX, 0px), 0, 0); transition: transform 1s cubic-bezier(.22, .8, .2, 1); will-change: transform; }
+.ex-scroll.is-scroll .ai-ex img { transition: transform 1.2s cubic-bezier(.22, .8, .2, 1); }
+.ex-dot { transition: width .6s cubic-bezier(.22, .8, .2, 1), background .4s; }
+
+/* =====================================================================
+   Smooth step change for Leistungen + Ablauf (cross-fade, no jump)
+   All panels share one grid cell; the active one fades/slides in.
+   ===================================================================== */
+.is-smooth { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hw3.is-smooth > .hw3-nav { grid-row: 1; }
+.hw3.is-smooth > .vx-panel { grid-row: 2; grid-column: 1; }
+.hw3.is-smooth > .hw3-ctrl { grid-row: 3; }
+.sv3.is-smooth > .sv3-center { grid-row: 1; }
+.sv3.is-smooth > .vx-panel { grid-row: 2; grid-column: 1; }
+.is-smooth > .vx-panel {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .55s cubic-bezier(.22, .8, .2, 1), visibility 0s linear .55s;
+}
+.is-smooth > .vx-panel.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .7s cubic-bezier(.22, .8, .2, 1) .08s, visibility 0s; }
+.is-smooth > .vx-panel img,
+.is-smooth > .vx-panel .sv3-media img { transform: scale(1.04); transition: transform 1.1s cubic-bezier(.22, .8, .2, 1); animation: none !important; }
+.is-smooth > .vx-panel.is-on img { transform: none; }
+.is-smooth > .vx-panel > div { transform: translateY(18px); transition: transform .8s cubic-bezier(.22, .8, .2, 1); animation: none !important; }
+.is-smooth > .vx-panel.is-on > div { transform: none; transition-delay: .12s; }
+.is-smooth > .vx-panel .sv3-media { transform: none; }
+.is-smooth .hw3-tab span, .is-smooth .vx-tab { transition: background .5s, color .5s, border-color .5s, transform .5s cubic-bezier(.22, .8, .2, 1); }
+.hw3-scroll.is-scroll .hw3-fill { transition: transform .8s cubic-bezier(.22, .8, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .is-smooth > .vx-panel, .is-smooth > .vx-panel img, .is-smooth > .vx-panel > div { transition: none !important; transform: none !important; }
+}
