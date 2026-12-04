@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/ai.css?v=20261203a" />
-<link rel="stylesheet" href="assets/css/ai-2.css?v=20261203a" />
+<link rel="stylesheet" href="assets/css/ai-2.css?v=20261204b" />
+<link rel="stylesheet" href="assets/css/ai-sections.css?v=20261204b" />
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 </head>
 <body>
@@ -187,22 +188,37 @@
   </div>
 </section>
 
-<!-- ============ ABLAUF (stacking cards) ============ -->
-<section class="ai-sec" id="ablauf">
-  <div class="ai-wrap ai-steps">
-    <div class="ai-steps-copy">
-      <span class="ai-eyebrow" data-scramble>So läuft es</span>
-      <h2 class="ai-h2" data-words>In drei Schritten zur <em>neuen Website.</em></h2>
-      <p class="ai-fade">Sie investieren rund 15 Minuten für unseren Fragebogen und geben am Ende frei. Alles dazwischen übernehmen wir – mit verbindlichem Zeitplan.</p>
-      <a href="#kontakt" class="ai-btn ai-btn--ghost ai-fade">Erstgespräch vereinbaren
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
-    </div>
-    <div class="ai-stack">
-      <article class="ai-card" style="--n:0"><span class="ai-card-num">01</span><div><h3>Kostenloses Erstgespräch</h3><p>Wir lernen Ihr Unternehmen kennen, klären Ziele, Umfang und Budget – per Telefon, Video oder vor Ort in Landsberg.</p></div><img src="assets/img/consult.jpg" alt="" loading="lazy" /></article>
-      <article class="ai-card ai-card--blue" style="--n:1"><span class="ai-card-num">02</span><div><h3>Konzept &amp; Festpreis</h3><p>Sie erhalten ein klares Angebot mit festem Preis und Zeitplan. Danach entwerfen wir Struktur, Texte und Design.</p></div><img src="assets/img/step1.jpg" alt="" loading="lazy" /></article>
-      <article class="ai-card ai-card--navy" style="--n:2"><span class="ai-card-num">03</span><div><h3>Freigabe &amp; Livegang</h3><p>Sie sehen jeden Entwurf, Feedback-Runden sind inklusive. Erst wenn Sie freigeben, geht Ihre Website online.</p></div><img src="assets/img/step3.jpg" alt="" loading="lazy" /></article>
-    </div>
+<!-- ============ ABLAUF (scroll stepper – Version 3 von ai-ablauf.html) ============ -->
+<section class="ai-sec hw3-sec" id="ablauf">
+  <div class="ai-wrap">
+      <div class="vx-head-c"><span class="ai-eyebrow" data-scramble>So funktioniert es</span><h2 class="ai-h2" data-words>Schritt für Schritt <em>zu Ihrer Website.</em></h2><p class="ai-fade">Vier Schritte, klar verteilt: was Sie tun – und was wir übernehmen.</p></div>
+      <div class="hw3-scroll" data-scrollstep>
+        <div class="hw3-sticky">
+          <div class="hw3 ai-reveal" data-stepper>
+            <div class="hw3-nav" role="tablist" aria-label="Ablauf"><i class="hw3-fill"></i><button class="hw3-tab" role="tab" id="hw3t0" aria-controls="hw3p0" aria-selected="true"><span>1</span>Kostenloses Erstgespräch</button><button class="hw3-tab" role="tab" id="hw3t1" aria-controls="hw3p1" aria-selected="false"><span>2</span>Konzept &amp; Festpreis</button><button class="hw3-tab" role="tab" id="hw3t2" aria-controls="hw3p2" aria-selected="false"><span>3</span>Design &amp; Feedback</button><button class="hw3-tab" role="tab" id="hw3t3" aria-controls="hw3p3" aria-selected="false"><span>4</span>Freigabe &amp; Livegang</button></div>
+            <div class="vx-panel" role="tabpanel" id="hw3p0" aria-labelledby="hw3t0">
+          <img src="assets/img/consult.jpg" alt="" loading="lazy" />
+          <div><span class="hw1-chip" style="margin:0 0 12px">30 Minuten</span><h3>Kostenloses Erstgespräch</h3><p>Wir lernen Ihr Unternehmen kennen und klären Ziele, Umfang und Budget – per Telefon, Video oder vor Ort in Landsberg.</p>
+            <div class="hw3-who"><div><b>Sie</b>Sie erzählen von Ihrem Unternehmen und Ihren Zielen.</div><div><b>Wir</b>Wir hören zu, beraten ehrlich und zeigen Möglichkeiten.</div></div></div>
+        </div><div class="vx-panel" role="tabpanel" id="hw3p1" aria-labelledby="hw3t1" hidden>
+          <img src="assets/img/step1.jpg" alt="" loading="lazy" />
+          <div><span class="hw1-chip" style="margin:0 0 12px">Fragebogen ca. 15 Min.</span><h3>Konzept &amp; Festpreis</h3><p>Sie erhalten ein klares Angebot mit festem Preis und Zeitplan. Mit einem kurzen Fragebogen sammeln wir alle Infos für Ihre Website.</p>
+            <div class="hw3-who"><div><b>Sie</b>Sie füllen den Fragebogen aus – rund 15 Minuten.</div><div><b>Wir</b>Wir erstellen Struktur, Texte und den Zeitplan.</div></div></div>
+        </div><div class="vx-panel" role="tabpanel" id="hw3p2" aria-labelledby="hw3t2" hidden>
+          <img src="assets/img/step2.jpg" alt="" loading="lazy" />
+          <div><span class="hw1-chip" style="margin:0 0 12px">Feedback inklusive</span><h3>Design &amp; Feedback</h3><p>Wir gestalten Ihre Website und zeigen Ihnen jeden Entwurf. Feedback-Runden sind inklusive – bis alles passt.</p>
+            <div class="hw3-who"><div><b>Sie</b>Sie sehen die Entwürfe und geben Feedback.</div><div><b>Wir</b>Wir setzen Ihre Wünsche um und optimieren für Mobilgeräte.</div></div></div>
+        </div><div class="vx-panel" role="tabpanel" id="hw3p3" aria-labelledby="hw3t3" hidden>
+          <img src="assets/img/step3.jpg" alt="" loading="lazy" />
+          <div><span class="hw1-chip" style="margin:0 0 12px">Ø 21 Tage bis online</span><h3>Freigabe &amp; Livegang</h3><p>Erst wenn Sie freigeben, geht Ihre Website online. Auch danach bleiben wir Ihr fester Ansprechpartner.</p>
+            <div class="hw3-who"><div><b>Sie</b>Sie geben die fertige Website frei.</div><div><b>Wir</b>Wir schalten live, prüfen alles und bleiben für Sie da.</div></div></div>
+        </div>
+            <div class="hw3-ctrl"><small data-steplabel>Schritt 1 von 4</small><span class="hw3-hint">Weiter scrollen</span>
+              <div><button class="ai-car-btn" data-prev aria-label="Vorheriger Schritt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button><button class="ai-car-btn" data-next aria-label="Nächster Schritt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
   </div>
 </section>
 
@@ -394,6 +410,7 @@
 
 <a href="#kontakt" class="ai-sticky-cta" id="aiStickyCta">Kostenloses Erstgespräch</a>
 
-<script src="assets/js/ai.js?v=20261203a"></script>
+<script src="assets/js/ai.js?v=20261204b"></script>
+<script src="assets/js/ai-sections.js?v=20261204b"></script>
 </body>
 </html>
