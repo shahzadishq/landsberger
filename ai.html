@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/ai.css?v=20261203a" />
-<link rel="stylesheet" href="assets/css/ai-2.css?v=20261204c" />
-<link rel="stylesheet" href="assets/css/ai-sections.css?v=20261204c" />
+<link rel="stylesheet" href="assets/css/ai-2.css?v=20261204e" />
+<link rel="stylesheet" href="assets/css/ai-sections.css?v=20261204e" />
 <link rel="icon" type="image/png" href="assets/img/favicon.png" />
 </head>
 <body>
@@ -225,9 +225,11 @@
   </div>
 </section>
 
-<!-- ============ BEISPIELE (drag carousel) ============ -->
-<section class="ai-sec ai-sec--soft" id="beispiele">
-  <div class="ai-wrap ai-row-head">
+<!-- ============ BEISPIELE (scroll-driven carousel) ============ -->
+<section class="ai-sec ai-sec--soft ex-sec" id="beispiele">
+  <div class="hw3-scroll ex-scroll" data-excar>
+    <div class="hw3-sticky">
+    <div class="ai-wrap ai-row-head">
     <div>
       <span class="ai-eyebrow" data-scramble>Beispiele</span>
       <h2 class="ai-h2" data-words>So könnte Ihre <em>Website aussehen.</em></h2>
@@ -244,7 +246,9 @@
     <article class="ai-ex"><img src="assets/img/ex/beauty3.jpg" alt="" loading="lazy" draggable="false" /><div><small>Gesundheit</small><h3>Praxis &amp; Studio</h3><p>Vertrauen aufbauen, Team vorstellen, Termine füllen.</p></div></article>
     <article class="ai-ex"><img src="assets/img/ex/clean3.jpg" alt="" loading="lazy" draggable="false" /><div><small>Hausmeister</small><h3>Hausmeisterservice</h3><p>Regionale Sichtbarkeit und einfache Kontaktaufnahme.</p></div></article>
   </div>
-  <div class="ai-wrap"><p class="ai-hint">Ziehen Sie die Karten oder nutzen Sie die Pfeile</p></div>
+  <div class="ai-wrap"><div class="ex-foot"><p class="ai-hint">Scrollen Sie weiter – die Beispiele wechseln mit</p><div class="ex-dots" id="aiExDots" aria-label="Beispiele"></div></div></div>
+    </div>
+  </div>
 </section>
 
 <!-- ============ KUNDENSTIMMEN ============ -->
@@ -300,13 +304,22 @@
 
     <div class="ai-form-wrap ai-reveal d1">
       <!-- Leads senden: data-endpoint auf eine Formular-URL setzen (z. B. Formspree, Make, eigenes Backend). Leer = nur Frontend. -->
-      <form class="ai-form" id="aiForm" novalidate data-endpoint="">
+      <form class="ai-form ai-form--steps" id="aiForm" novalidate data-endpoint="" data-steps>
         <div class="ai-form-head">
           <h3>Projektanfrage</h3>
-          <p>Unverbindlich und kostenlos – in zwei Minuten ausgefüllt.</p>
+          <p>Unverbindlich und kostenlos – in drei kurzen Schritten.</p>
         </div>
 
-        <fieldset class="ai-field">
+        <ol class="fs-progress" aria-label="Fortschritt">
+          <li class="is-active"><span>1</span>Projekt</li>
+          <li><span>2</span>Details</li>
+          <li><span>3</span>Kontakt</li>
+          <i class="fs-bar" aria-hidden="true"><b></b></i>
+        </ol>
+
+        <div class="fs-step is-active" data-step="1">
+          <p class="fs-q">Wobei dürfen wir Ihnen helfen?</p>
+          <fieldset class="ai-field">
           <legend>Worum geht es?</legend>
           <div class="ai-pills" data-group="anliegen">
             <label><input type="radio" name="anliegen" value="Neue Website" checked /><span>Neue Website</span></label>
@@ -317,8 +330,27 @@
             <label><input type="radio" name="anliegen" value="Sonstiges" /><span>Sonstiges</span></label>
           </div>
         </fieldset>
+        </div>
 
-        <div class="ai-grid2">
+        <div class="fs-step" data-step="2" hidden>
+          <p class="fs-q">Ein paar Details zu Ihrem Vorhaben</p>
+          <fieldset class="ai-field">
+          <legend>Wann möchten Sie starten?</legend>
+          <div class="ai-pills" data-group="start">
+            <label><input type="radio" name="start" value="So schnell wie möglich" /><span>So schnell wie möglich</span></label>
+            <label><input type="radio" name="start" value="In 1–3 Monaten" /><span>In 1–3 Monaten</span></label>
+            <label><input type="radio" name="start" value="Noch offen" checked /><span>Noch offen</span></label>
+          </div>
+        </fieldset>
+          <div class="ai-field">
+          <label for="aiMsg">Ihre Nachricht <span>(optional)</span></label>
+          <textarea id="aiMsg" name="nachricht" rows="4" placeholder="Erzählen Sie uns kurz von Ihrem Vorhaben …"></textarea>
+        </div>
+        </div>
+
+        <div class="fs-step" data-step="3" hidden>
+          <p class="fs-q">Wie erreichen wir Sie?</p>
+          <div class="ai-grid2">
           <div class="ai-field">
             <label for="aiName">Name *</label>
             <input id="aiName" name="name" type="text" autocomplete="name" placeholder="Max Mustermann" required />
@@ -336,37 +368,29 @@
             <input id="aiTel" name="telefon" type="tel" autocomplete="tel" placeholder="Für Rückfragen" />
           </div>
         </div>
-
-        <fieldset class="ai-field">
-          <legend>Wann möchten Sie starten?</legend>
-          <div class="ai-pills" data-group="start">
-            <label><input type="radio" name="start" value="So schnell wie möglich" /><span>So schnell wie möglich</span></label>
-            <label><input type="radio" name="start" value="In 1–3 Monaten" /><span>In 1–3 Monaten</span></label>
-            <label><input type="radio" name="start" value="Noch offen" checked /><span>Noch offen</span></label>
-          </div>
-        </fieldset>
-
-        <div class="ai-field">
-          <label for="aiMsg">Ihre Nachricht <span>(optional)</span></label>
-          <textarea id="aiMsg" name="nachricht" rows="4" placeholder="Erzählen Sie uns kurz von Ihrem Vorhaben …"></textarea>
-        </div>
-
-        <!-- Honeypot -->
+          <!-- Honeypot -->
         <div class="ai-hp" aria-hidden="true"><label>Firma<input type="text" name="firma_hp" tabindex="-1" autocomplete="off" /></label></div>
-
-        <label class="ai-consent">
+          <label class="ai-consent">
           <input type="checkbox" name="datenschutz" id="aiConsent" required />
           <span>Ich habe die <a href="#">Datenschutzerklärung</a> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu. *</span>
         </label>
 
-        <p class="ai-error" id="aiError" role="alert" hidden></p>
-
-        <div class="ai-form-foot">
-          <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SSL-verschlüsselt · Keine Weitergabe</small>
-          <button type="submit" class="ai-btn ai-btn--primary ai-btn--lg" id="aiSubmit">Anfrage senden
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
+          <p class="ai-error" id="aiError" role="alert" hidden></p>
         </div>
+
+        <div class="fs-nav">
+          <button type="button" class="fs-back" data-back hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Zurück</button>
+          <span class="fs-count" aria-live="polite">Schritt 1 von 3</span>
+          <button type="button" class="ai-btn ai-btn--primary ai-btn--lg" data-next>Weiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button type="submit" class="ai-btn ai-btn--primary ai-btn--lg" id="aiSubmit" hidden>Anfrage senden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+        <ul class="fs-trust" aria-label="Ihre Vorteile">
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><b>Kostenlos &amp; unverbindlich</b><small>Erstgespräch ohne Verpflichtung</small></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><b>Antwort in 24 Stunden</b><small>Werktags, persönlich von Ioan</small></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg></span><b>Transparenter Festpreis</b><small>Sie wissen vorab, was es kostet</small></li>
+          <li><span class="fs-star">★</span><b>5,0 bei Google</b><small>13 Bewertungen</small></li>
+        </ul>
+        <p class="fs-secure"><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>SSL-verschlüsselt · Keine Weitergabe</small></p>
       </form>
 
       <div class="ai-success" id="aiSuccess" hidden tabindex="-1">
@@ -413,7 +437,7 @@
 
 <a href="#kontakt" class="ai-sticky-cta" id="aiStickyCta">Kostenloses Erstgespräch</a>
 
-<script src="assets/js/ai.js?v=20261204c"></script>
-<script src="assets/js/ai-sections.js?v=20261204c"></script>
+<script src="assets/js/ai.js?v=20261204e"></script>
+<script src="assets/js/ai-sections.js?v=20261204e"></script>
 </body>
 </html>

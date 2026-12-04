@@ -79,9 +79,9 @@
     document.body.classList.toggle("hw3-pinned", pinnedSet.length > 0);
   }
   var syncId = 0;
-  function scrollSync(root, api, tabs, onProgress) {
+  function scrollSync(root, api, tabs, onProgress, wrapEl) {
     var myId = ++syncId;
-    var wrap = root.closest("[data-scrollstep]");
+    var wrap = wrapEl || root.closest("[data-scrollstep]");
     if (!wrap) return null;
     var n = tabs.length, on = false, ticking = false;
     var lockUntil = 0, wheelAcc = 0, touchY = null, touchFired = false;
@@ -275,5 +275,92 @@
     window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
     window.addEventListener("resize", update);
     update();
+  });
+
+  /* ---------- Beispiele: carousel moves one card per scroll ---------- */
+  $$("[data-excar]").forEach(function (wrap) {
+    var car = wrap.querySelector(".ai-car");
+    var cards = $$(".ai-ex", car);
+    var dotsBox = wrap.querySelector(".ex-dots");
+    if (!car || cards.length < 2) return;
+    function positions() {
+      var max = car.scrollWidth - car.clientWidth, base = cards[0].offsetLeft, out = [];
+      cards.forEach(function (c) {
+        var x = Math.min(max, c.offsetLeft - base);
+        if (!out.length || x - out[out.length - 1] > 4) out.push(x);
+      });
+      return out;
+    }
+    var pos = positions(), n = pos.length, idx = 0;
+    if (n < 2) return;
+    var dots = [];
+    for (var k = 0; k < n; k++) {
+      var d = document.createElement("button");
+      d.type = "button"; d.className = "ex-dot"; d.setAttribute("aria-label", "Beispiel " + (k + 1));
+      dotsBox.appendChild(d); dots.push(d);
+    }
+    // swap the arrows for clean copies (drops the free-scroll handlers from ai.js)
+    var prev = wrap.querySelector("#aiCarPrev"), next = wrap.querySelector("#aiCarNext");
+    if (prev) { var p2 = prev.cloneNode(true); prev.parentNode.replaceChild(p2, prev); prev = p2; }
+    if (next) { var n2 = next.cloneNode(true); next.parentNode.replaceChild(n2, next); next = n2; }
+    var api = {
+      select: function (i) {
+        idx = Math.max(0, Math.min(n - 1, i));
+        pos = positions();
+        car.scrollTo({ left: pos[Math.min(idx, pos.length - 1)], behavior: reduce ? "auto" : "smooth" });
+        dots.forEach(function (d, k) { d.classList.toggle("on", k === idx); d.setAttribute("aria-current", k === idx ? "true" : "false"); });
+        if (prev) prev.disabled = idx === 0;
+        if (next) next.disabled = idx === n - 1;
+      },
+      get: function () { return idx; }
+    };
+    var sync = scrollSync(car, api, dots, null, wrap);
+    function goTo(i) { if (sync && sync.active()) sync.goTo(i); else api.select(i); }
+    if (prev) prev.addEventListener("click", function () { goTo(idx - 1); });
+    if (next) next.addEventListener("click", function () { goTo(idx + 1); });
+    dots.forEach(function (d, k) { d.addEventListener("click", function () { if (!(sync && sync.active())) api.select(k); }); });
+    // no free dragging while the carousel follows the page scroll
+    wrap.addEventListener("pointerdown", function (e) { if (sync && sync.active() && car.contains(e.target)) e.stopPropagation(); }, true);
+    api.select(0);
+  });
+
+  /* ---------- Step form (Projekt → Details → Kontakt) ---------- */
+  $$("[data-steps]").forEach(function (form) {
+    var steps = $$(".fs-step", form), items = $$(".fs-progress li", form);
+    var bar = form.querySelector(".fs-bar b");
+    var back = form.querySelector("[data-back]"), next = form.querySelector("[data-next]");
+    var submit = form.querySelector("[type='submit']"), count = form.querySelector(".fs-count");
+    var last = steps.length - 1, cur = 0, timer = null;
+    function show(i, dir) {
+      cur = Math.max(0, Math.min(last, i));
+      steps.forEach(function (st, k) {
+        st.hidden = k !== cur;
+        st.classList.toggle("is-active", k === cur);
+        st.classList.toggle("from-left", dir < 0);
+      });
+      items.forEach(function (li, k) { li.classList.toggle("is-active", k === cur); li.classList.toggle("is-done", k < cur); });
+      if (bar) bar.style.transform = "scaleX(" + (cur / last) + ")";
+      back.hidden = cur === 0;
+      next.hidden = cur === last;
+      submit.hidden = cur !== last;
+      if (count) count.textContent = "Schritt " + (cur + 1) + " von " + (last + 1);
+      if (dir) {
+        var f = steps[cur].querySelector("input:not([type='radio']):not([tabindex='-1']), textarea, input[type='radio']:checked");
+        if (f) f.focus({ preventScroll: true });
+      }
+    }
+    function ok(i) { return i !== 0 || !!form.querySelector("input[name='anliegen']:checked"); }
+    next.addEventListener("click", function () { clearTimeout(timer); if (ok(cur)) show(cur + 1, 1); });
+    back.addEventListener("click", function () { clearTimeout(timer); show(cur - 1, -1); });
+    items.forEach(function (li, k) { li.addEventListener("click", function () { if (k < cur) show(k, -1); }); });
+    // choosing what the project is about moves on by itself
+    $$("input[name='anliegen']", form).forEach(function (r) {
+      r.addEventListener("change", function () { clearTimeout(timer); timer = setTimeout(function () { if (cur === 0) show(1, 1); }, 380); });
+    });
+    // Enter in an early step = "Weiter" (runs before ai.js' submit handler)
+    form.addEventListener("submit", function (e) {
+      if (cur < last) { e.preventDefault(); e.stopImmediatePropagation(); next.click(); }
+    }, true);
+    show(0, 0);
   });
 })();
