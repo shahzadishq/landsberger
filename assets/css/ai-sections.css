@@ -304,10 +304,10 @@
 /* ---------- Ablauf V3: scroll-driven stepper ----------
    The wrapper is tall; the card sticks while the page scrolls and the
    active step follows the scroll position (JS sets .is-scroll). */
-.hw3-scroll.is-scroll { height: calc(var(--steps, 4) * 75vh + 100vh); }
+.hw3-scroll.is-scroll { height: calc(var(--steps, 4) * 50vh + 100vh); }
 .hw3-scroll.is-scroll .hw3-sticky { position: sticky; top: 0; min-height: 100vh; display: flex; align-items: center; padding: 84px 0 24px; }
-.hw3-scroll.is-scroll .hw3-sticky > .hw3 { width: 100%; }
-.hw3-scroll.is-scroll .hw3-fill { transition: transform .15s linear; }
+.hw3-scroll.is-scroll .hw3-sticky > * { width: 100%; min-width: 0; }
+.hw3-scroll.is-scroll .hw3-fill { transition: transform .6s var(--ease); }
 .hw3-scroll.is-scroll .vx-panel.is-anim img { animation-duration: .5s; }
 .hw3-hint { display: none; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #168BC8; margin-right: auto; margin-left: 18px; }
 .hw3-hint::before { content: "↓"; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; font-size: 12px; animation: vxBounce 1.6s ease-in-out infinite; }
@@ -332,3 +332,24 @@
 .hw3-sec .vx-head-c { margin-bottom: 10px; }
 .hw3-sec .hw3 { border: 1px solid #e4eaef; box-shadow: 0 30px 60px -36px rgba(13,27,38,.35); }
 body.hw3-pinned .ai-sticky-cta { transform: translateY(140%); }
+
+/* ---------- Leistungen V3: scroll-driven tabs ---------- */
+.sv3-scroll.is-scroll { height: calc(var(--steps, 6) * 45vh + 100vh); }
+.sv3-scroll.is-scroll .vx-tab::after { transform: scaleX(var(--tp, 0)); transition: transform .5s var(--ease); }
+.sv3-scroll.is-scroll .vx-tab[aria-selected="true"]::after { animation: none; }
+.sv3-scroll.is-scroll .sv3 .vx-panel { margin-top: 18px; }
+@media (max-width: 960px) {
+  /* one swipeable row of tabs so the pinned card fits the screen */
+  .sv3-scroll.is-scroll .sv3-center { display: block; min-width: 0; }
+  .sv3-scroll.is-scroll .vx-tablist { min-width: 0; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-radius: 999px; width: 100%; justify-content: flex-start; }
+  .sv3-scroll.is-scroll .vx-tablist::-webkit-scrollbar { display: none; }
+  .sv3-scroll.is-scroll .vx-tab { flex: none; white-space: nowrap; }
+  .sv3-scroll.is-scroll .sv3 .vx-panel { padding: 16px; margin-top: 12px; }
+  .sv3-scroll.is-scroll .vx-list { margin-top: 10px; gap: 6px; }
+  .sv3-scroll.is-scroll .vx-list li { font-size: 13.5px; }
+  .sv3-scroll.is-scroll .sv3 .ai-btn { margin-top: 14px; padding: 13px 20px; }
+}
+
+/* Leistungen tabs inside ai.html */
+.sv3-sec { padding-bottom: clamp(40px, 6vw, 80px); }
+.sv3-sec .vx-head-c { margin-bottom: 10px; }

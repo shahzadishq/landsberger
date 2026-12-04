@@ -67,9 +67,132 @@
     if (auto) { clearTimeout(timer); tabs[0].classList.remove("is-playing"); }
     return { select: function (i) { select(i, false, true); }, get: function () { return idx; }, count: tabs.length };
   }
-  $$("[data-tabs]").forEach(function (r) { initTabs(r); });
+  /* ---------- Scroll sync: step follows scroll inside [data-scrollstep] ----------
+     The wrapper gets .is-scroll (tall), its .hw3-sticky child sticks, and the
+     selected tab follows the scroll position. Clicking a tab scrolls to it.
+     Off for reduced motion and screens lower than 600px (falls back to clicks). */
+  var pinnedSet = [];   // body.hw3-pinned while ANY scroll section is pinned
+  function setPinned(id, v) {
+    var k = pinnedSet.indexOf(id);
+    if (v && k < 0) pinnedSet.push(id);
+    if (!v && k >= 0) pinnedSet.splice(k, 1);
+    document.body.classList.toggle("hw3-pinned", pinnedSet.length > 0);
+  }
+  var syncId = 0;
+  function scrollSync(root, api, tabs, onProgress) {
+    var myId = ++syncId;
+    var wrap = root.closest("[data-scrollstep]");
+    if (!wrap) return null;
+    var n = tabs.length, on = false, ticking = false;
+    var lockUntil = 0, wheelAcc = 0, touchY = null, touchFired = false;
+    function can() { return !reduce && window.innerHeight >= 600; }
+    function range() {
+      var r = wrap.getBoundingClientRect();
+      return { top: r.top + window.pageYOffset, len: Math.max(1, wrap.offsetHeight - window.innerHeight) };
+    }
+    function posOf(i) { var g = range(); return g.top + g.len * ((i + 0.5) / n); }
+    function goTo(i) {
+      i = Math.max(0, Math.min(n - 1, i));
+      if (!on) { api.select(i); return; }
+      api.select(i);                     // switch at once, then glide the page there
+      paint(i);
+      lockUntil = Date.now() + 750;
+      window.scrollTo({ top: posOf(i), behavior: "smooth" });
+    }
+    function paint(i) {
+      tabs.forEach(function (t, k) { t.style.setProperty("--tp", k <= i ? 1 : 0); });
+      if (onProgress) onProgress(n > 1 ? i / (n - 1) : 1, i);
+    }
+    function pinned() {
+      var g = range(), y = window.pageYOffset;
+      return y >= g.top - 2 && y <= g.top + g.len + 2;
+    }
+    function update() {
+      ticking = false;
+      if (!on) return;
+      var g = range(), y = window.pageYOffset;
+      setPinned(myId, y > g.top - 40 && y < g.top + g.len + 40);
+      if (Date.now() < lockUntil) return;  // a step change is gliding – keep it
+      var p = Math.max(0, Math.min(1, (y - g.top) / g.len));
+      var i = Math.min(n - 1, Math.floor(p * n));
+      if (i !== api.get()) api.select(i);
+      paint(api.get());
+    }
+    /* One wheel / swipe gesture = exactly one step while the card is pinned.
+       At the first/last step the page scrolls on normally. */
+    function step(dir, e) {
+      var i = api.get(), target = i + dir;
+      if (target < 0 || target > n - 1) return false;   // let the page leave the section
+      if (e && e.cancelable) e.preventDefault();
+      if (Date.now() < lockUntil) return true;          // swallow the rest of the gesture
+      goTo(target);
+      return true;
+    }
+    function onWheel(e) {
+      if (!on || !pinned() || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      var dir = e.deltaY > 0 ? 1 : -1;
+      var i = api.get();
+      if ((dir > 0 && i === n - 1) || (dir < 0 && i === 0)) { wheelAcc = 0; return; }
+      e.preventDefault();
+      if (Date.now() < lockUntil) { wheelAcc = 0; return; }
+      wheelAcc += e.deltaY;
+      if (Math.abs(wheelAcc) >= 12) { wheelAcc = 0; step(dir, null); }
+    }
+    function onTouchStart(e) { touchY = e.touches[0].clientY; touchFired = false; }
+    function onTouchMove(e) {
+      if (!on || touchY === null || !pinned()) return;
+      var dy = touchY - e.touches[0].clientY;
+      var dir = dy > 0 ? 1 : -1, i = api.get();
+      if ((dir > 0 && i === n - 1) || (dir < 0 && i === 0)) return;
+      if (e.cancelable) e.preventDefault();
+      if (!touchFired && Math.abs(dy) > 28) { touchFired = true; step(dir, null); }
+    }
+    function onKey(e) {
+      if (!on || !pinned()) return;
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.getAttribute("role") === "tab")) return;
+      if (e.key === "ArrowDown" || e.key === "PageDown" || e.key === " ") step(1, e);
+      if (e.key === "ArrowUp" || e.key === "PageUp") step(-1, e);
+    }
+    function mode() {
+      var want = can();
+      if (want !== on) {
+        on = want;
+        wrap.classList.toggle("is-scroll", on);
+        wrap.style.setProperty("--steps", n);
+        if (!on) setPinned(myId, false);
+      }
+      update();
+    }
+    tabs.forEach(function (t, k) { t.addEventListener("click", function () { if (on) goTo(k); }); });
+    root.addEventListener("keydown", function (e) {
+      if (on && (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") && e.target.getAttribute("role") === "tab") goTo(api.get());
+    });
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("touchend", function () { touchY = null; }, { passive: true });
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", mode);
+    mode();
+    return { goTo: goTo, active: function () { return on; } };
+  }
 
-  /* ---------- Stepper (tabs + prev/next), optionally scroll-driven ---------- */
+  $$("[data-tabs]").forEach(function (r) {
+    var tabs = $$("[role='tab']", r);
+    var list = r.querySelector("[role='tablist']");
+    var api = initTabs(r, function (i) {
+      // keep the active tab visible when the tab row scrolls sideways (mobile)
+      if (list && list.scrollWidth > list.clientWidth) {
+        var t = tabs[i];
+        list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+      }
+    });
+    scrollSync(r, api, tabs);
+  });
+
+  /* ---------- Stepper (tabs + prev/next), scroll-driven inside [data-scrollstep] ---------- */
   $$("[data-stepper]").forEach(function (root) {
     var fill = root.querySelector(".hw3-fill");
     var prev = root.querySelector("[data-prev]"), next = root.querySelector("[data-next]");
@@ -77,64 +200,17 @@
     var tabs = $$("[role='tab']", root);
     var n = tabs.length;
     var wrap = root.closest("[data-scrollstep]");
-    var scrollMode = false;
-
+    var sync = null;
     var api = initTabs(root, function (i) {
-      if (fill && !scrollMode) fill.style.transform = "scaleX(" + (i / (n - 1)) + ")";
+      if (fill && !(sync && sync.active())) fill.style.transform = "scaleX(" + (i / (n - 1)) + ")";
       tabs.forEach(function (t, k) { t.classList.toggle("is-done", k < i); });
       if (prev) prev.disabled = i === 0;
       if (next) next.disabled = i === n - 1;
       if (label) label.textContent = "Schritt " + (i + 1) + " von " + n;
       if (wrap) wrap.classList.toggle("is-last", i === n - 1);
     });
-
-    // Scroll mode: the card sticks and the step follows the scroll position.
-    // Off for reduced motion and very short screens (card would not fit).
-    function canScroll() { return wrap && !reduce && window.innerHeight >= 600; }
-    function range() {
-      var r = wrap.getBoundingClientRect();
-      var top = r.top + window.pageYOffset;
-      return { top: top, len: Math.max(1, wrap.offsetHeight - window.innerHeight) };
-    }
-    function goTo(i) {
-      i = Math.max(0, Math.min(n - 1, i));
-      if (!scrollMode) { api.select(i); return; }
-      var g = range();
-      window.scrollTo({ top: g.top + g.len * ((i + 0.5) / n), behavior: reduce ? "auto" : "smooth" });
-    }
-    var ticking = false;
-    function onScroll() {
-      ticking = false;
-      if (!scrollMode) return;
-      var g = range();
-      var p = Math.max(0, Math.min(1, (window.pageYOffset - g.top) / g.len));
-      var i = Math.min(n - 1, Math.floor(p * n));
-      // hide the mobile sticky CTA while the stepper card is pinned
-      var pinned = window.pageYOffset > g.top - 40 && window.pageYOffset < g.top + g.len + 40;
-      document.body.classList.toggle("hw3-pinned", pinned);
-      if (i !== api.get()) api.select(i);
-      if (fill) fill.style.transform = "scaleX(" + p.toFixed(3) + ")";
-    }
-    function setMode() {
-      var want = canScroll();
-      if (want === scrollMode) { onScroll(); return; }
-      scrollMode = want;
-      if (wrap) { wrap.classList.toggle("is-scroll", want); wrap.style.setProperty("--steps", n); }
-      if (!want && fill) fill.style.transform = "scaleX(" + (api.get() / (n - 1)) + ")";
-      onScroll();
-    }
-    if (wrap) {
-      // clicks on a step jump the page to that step's scroll position
-      tabs.forEach(function (t, k) { t.addEventListener("click", function () { if (scrollMode) goTo(k); }); });
-      root.addEventListener("keydown", function (e) {
-        if (scrollMode && (e.key === "ArrowRight" || e.key === "ArrowLeft") && e.target.getAttribute("role") === "tab") {
-          goTo(api.get());
-        }
-      });
-      window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-      window.addEventListener("resize", setMode);
-      setMode();
-    }
+    sync = scrollSync(root, api, tabs, function (p) { if (fill) fill.style.transform = "scaleX(" + p.toFixed(3) + ")"; });  // p = step/(n-1): jumps whole steps
+    function goTo(i) { if (sync) sync.goTo(i); else api.select(Math.max(0, Math.min(n - 1, i))); }
     if (prev) prev.addEventListener("click", function () { goTo(api.get() - 1); });
     if (next) next.addEventListener("click", function () { goTo(api.get() + 1); });
   });
