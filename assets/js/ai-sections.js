@@ -382,4 +382,92 @@
     }, true);
     show(0, 0);
   });
+
+  /* ---------- digipfalz-style Leistungen: cards slide one per scroll ---------- */
+  $$("[data-dphs]").forEach(function (wrap) {
+    var track = wrap.querySelector("[data-dptrack]"), view = wrap.querySelector(".dp-track-wrap");
+    var cards = $$(".dp-card", track);
+    var now = wrap.querySelector("[data-dpnow]"), bar = wrap.querySelector("[data-dpbar]");
+    if (!track || cards.length < 2) return;
+    function positions() {
+      var max = Math.max(0, track.scrollWidth - view.clientWidth), base = cards[0].offsetLeft, out = [];
+      cards.forEach(function (c) { var x = Math.min(max, c.offsetLeft - base); if (!out.length || x - out[out.length - 1] > 4) out.push(x); });
+      return out;
+    }
+    var pos = positions(), n = pos.length, idx = 0;
+    if (n < 2) return;
+    var ghosts = []; for (var g = 0; g < n; g++) ghosts.push(document.createElement("span"));
+    var api = {
+      select: function (i) {
+        idx = Math.max(0, Math.min(n - 1, i));
+        pos = positions();
+        var x = pos[Math.min(idx, pos.length - 1)];
+        if (wrap.classList.contains("is-scroll")) { view.scrollLeft = 0; track.style.setProperty("--dpX", (-x) + "px"); }
+        else { track.style.setProperty("--dpX", "0px"); view.scrollTo({ left: x, behavior: reduce ? "auto" : "smooth" }); }
+        var lead = idx === n - 1 ? cards.length : idx + 1;
+        if (now) now.textContent = (lead < 10 ? "0" : "") + lead;
+        if (bar) bar.style.transform = "scaleX(" + (lead / cards.length).toFixed(3) + ")";
+      },
+      get: function () { return idx; }
+    };
+    scrollSync(track, api, ghosts, null, wrap);
+    window.addEventListener("resize", function () { api.select(idx); });
+    api.select(0);
+  });
+
+  /* ---------- digipfalz-style Ablauf: website builds itself, one step per scroll ---------- */
+  $$("[data-dpbuild]").forEach(function (wrap) {
+    var stage = wrap.querySelector(".dp-stage");
+    var items = $$(".dp-step", wrap), btns = $$(".dp-step-btn", wrap);
+    var status = wrap.querySelector("[data-dpstatus]"), pctEl = wrap.querySelector("[data-dppct]");
+    var n = items.length, idx = 0, pct = 25, raf = null;
+    function countTo(target) {
+      cancelAnimationFrame(raf);
+      var from = pct, t0 = null;
+      if (reduce) { pct = target; pctEl.textContent = target; return; }
+      (function step(t) {
+        if (!t0) t0 = t;
+        var p = Math.min(1, (t - t0) / 800), e = 1 - Math.pow(1 - p, 3);
+        pct = Math.round(from + (target - from) * e);
+        pctEl.textContent = pct;
+        if (p < 1) raf = requestAnimationFrame(step);
+      })(performance.now());
+    }
+    var api = {
+      select: function (i) {
+        idx = Math.max(0, Math.min(n - 1, i));
+        stage.setAttribute("data-step", idx);
+        items.forEach(function (li, k) { li.classList.toggle("is-active", k === idx); li.classList.toggle("is-done", k < idx); });
+        var st = items[idx].getAttribute("data-status");
+        if (status) status.textContent = idx === n - 1 ? st : "Schritt " + (idx + 1) + " von " + n + " · " + st;
+        countTo(Math.round((idx + 1) / n * 100));
+      },
+      get: function () { return idx; }
+    };
+    var sync = scrollSync(wrap.querySelector(".dp-steps"), api, btns, null, wrap);
+    btns.forEach(function (b, k) { b.addEventListener("click", function () { if (!(sync && sync.active())) api.select(k); }); });
+    api.select(0);
+  });
+
+  /* ---------- "In Szene gesetzt": intro + 3 scenes, one scroll each ---------- */
+  $$("[data-present]").forEach(function (wrap) {
+    var box = wrap.querySelector(".pr-wrap");
+    var now = wrap.querySelector("[data-prnow]"), bar = wrap.querySelector("[data-prbar]");
+    var n = 4, idx = 0;   // 0 = big title, 1..3 = scenes
+    var ghosts = []; for (var g = 0; g < n; g++) ghosts.push(document.createElement("span"));
+    var api = {
+      select: function (i) {
+        idx = Math.max(0, Math.min(n - 1, i));
+        box.setAttribute("data-scene", idx);
+        var sc = Math.max(1, idx);
+        if (now) now.textContent = "0" + sc;
+        if (bar) bar.style.transform = "scaleX(" + (sc / 3).toFixed(3) + ")";
+      },
+      get: function () { return idx; }
+    };
+    var sync = scrollSync(box, api, ghosts, null, wrap);
+    // without the pinned mode (short screens / reduced motion) show scene 2 (all devices)
+    if (!(sync && sync.active())) api.select(2); else api.select(0);
+    window.addEventListener("resize", function () { if (!(sync && sync.active()) && idx === 0) api.select(2); });
+  });
 })();
