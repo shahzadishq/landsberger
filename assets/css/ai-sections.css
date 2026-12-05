@@ -1116,3 +1116,7 @@ body.hw3-pinned .ai-sticky-cta { transform: translateY(140%); }
 /* Ablauf: breathing room before the next (blue) section */
 .dp-build { padding-bottom: clamp(56px, 7vw, 100px); }
 .dp-build-scroll.is-scroll .hw3-sticky { padding-bottom: 40px; }
+
+/* less gap between Kundenstimmen and FAQ (both white) */
+#stimmen { padding-bottom: clamp(40px, 5vw, 64px); }
+.faq-sec { padding-top: clamp(40px, 5vw, 64px); }
