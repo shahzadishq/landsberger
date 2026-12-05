@@ -466,8 +466,106 @@
       get: function () { return idx; }
     };
     var sync = scrollSync(box, api, ghosts, null, wrap);
+    // title lines rise in when the section comes into view
+    var intro = wrap.querySelector(".pr-intro");
+    if (intro) {
+      if (reduce || !("IntersectionObserver" in window)) intro.classList.add("is-in");
+      else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { intro.classList.add("is-in"); o.disconnect(); } }, { threshold: 0.35 }).observe(intro);
+    }
+    // subtle 3D parallax of the devices following the mouse (desktop only)
+    var stage = wrap.querySelector(".pr-stage");
+    if (stage && !reduce && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      var sticky = wrap.querySelector(".hw3-sticky") || wrap;
+      sticky.addEventListener("pointermove", function (e) {
+        var r = sticky.getBoundingClientRect();
+        stage.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        stage.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      });
+      sticky.addEventListener("pointerleave", function () { stage.style.setProperty("--mx", 0); stage.style.setProperty("--my", 0); });
+    }
     // without the pinned mode (short screens / reduced motion) show scene 2 (all devices)
     if (!(sync && sync.active())) api.select(2); else api.select(0);
     window.addEventListener("resize", function () { if (!(sync && sync.active()) && idx === 0) api.select(2); });
+  });
+
+  /* ---------- Beispiele versions (ai-beispiele.html) ---------- */
+  // V1 filter
+  $$("[data-bx1]").forEach(function (grid) {
+    var pills = $$(".bx1-pill", grid.parentElement);
+    pills.forEach(function (p) {
+      p.addEventListener("click", function () {
+        pills.forEach(function (q) { q.classList.toggle("on", q === p); });
+        var f = p.getAttribute("data-filter");
+        $$(".bx1-card", grid).forEach(function (c) { c.classList.toggle("out", f !== "alle" && c.getAttribute("data-cat") !== f); });
+      });
+    });
+  });
+  // V2 showcase list
+  $$("[data-bx2]").forEach(function (root) {
+    var rows = $$(".bx2-row", root), imgs = $$(".bx2-frame img", root), info = root.querySelector(".bx2-info");
+    var tpls = $$("template", root), cur = 0;
+    function show(i) {
+      if (i === cur) return; cur = i;
+      rows.forEach(function (r, k) { r.classList.toggle("on", k === i); });
+      imgs.forEach(function (im, k) { im.classList.toggle("on", k === i); });
+      info.innerHTML = '<div class="bx2-info-in">' + tpls[i].innerHTML + "</div>";
+    }
+    rows.forEach(function (r, k) {
+      var b = r.querySelector("button");
+      b.addEventListener("mouseenter", function () { show(k); });
+      b.addEventListener("focus", function () { show(k); });
+      b.addEventListener("click", function () { show(k); });
+    });
+    var frame = root.querySelector(".bx2-frame");
+    if (frame && !reduce) {
+      root.addEventListener("pointermove", function (e) {
+        var r = root.getBoundingClientRect();
+        frame.style.setProperty("--px", (((e.clientX - r.left) / r.width - 0.5) * 18).toFixed(1) + "px");
+        frame.style.setProperty("--py", (((e.clientY - r.top) / r.height - 0.5) * 14).toFixed(1) + "px");
+      });
+      root.addEventListener("pointerleave", function () { frame.style.setProperty("--px", "0px"); frame.style.setProperty("--py", "0px"); });
+    }
+  });
+  // V3 accordion
+  $$("[data-bx3]").forEach(function (root) {
+    var ps = $$(".bx3-p", root);
+    function open(p) { ps.forEach(function (q) { q.classList.toggle("on", q === p); }); }
+    ps.forEach(function (p) {
+      p.addEventListener("mouseenter", function () { if (window.matchMedia("(hover: hover)").matches) open(p); });
+      p.addEventListener("click", function () { open(p); });
+      p.addEventListener("focus", function () { open(p); });
+    });
+  });
+  // V4 device slider with autoplay
+  $$("[data-bx4]").forEach(function (root) {
+    var slides = $$(".bx4-slide", root), ths = $$(".bx4-th", root), bar = root.querySelector(".bx4-bar2 i");
+    var sec = root.closest("section"), prev = sec.querySelector("[data-bx4-prev]"), next = sec.querySelector("[data-bx4-next]");
+    var cur = 0, timer = null, auto = !reduce;
+    function show(i, user) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle("on", k === cur); });
+      ths.forEach(function (t, k) { t.classList.toggle("on", k === cur); });
+      if (user) auto = false;
+      clearTimeout(timer);
+      if (bar) { bar.classList.remove("run"); void bar.offsetWidth; if (auto) bar.classList.add("run"); }
+      if (auto) timer = setTimeout(function () { show(cur + 1); }, 6000);
+    }
+    ths.forEach(function (t, k) { t.addEventListener("click", function () { show(k, true); }); });
+    if (prev) prev.addEventListener("click", function () { show(cur - 1, true); });
+    if (next) next.addEventListener("click", function () { show(cur + 1, true); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { show(0); o.disconnect(); } }, { threshold: 0.3 }).observe(root);
+    } else show(0);
+  });
+  // V5 cursor
+  $$("[data-bx5]").forEach(function (root) {
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    root.addEventListener("pointermove", function (e) {
+      var r = root.getBoundingClientRect();
+      root.style.setProperty("--cx", (e.clientX - r.left) + "px");
+      root.style.setProperty("--cy", (e.clientY - r.top) + "px");
+      root.classList.toggle("hov", !!e.target.closest(".bx5-t"));
+    });
+    root.addEventListener("pointerleave", function () { root.classList.remove("hov"); });
   });
 })();
