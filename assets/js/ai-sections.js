@@ -568,4 +568,16 @@
     });
     root.addEventListener("pointerleave", function () { root.classList.remove("hov"); });
   });
+
+  /* ---------- Kontakt FAQ: exactly one question open (keeps the column height constant) ---------- */
+  $$(".faq-list").forEach(function (box) {
+    var items = $$("details", box);
+    items.forEach(function (d) {
+      d.querySelector("summary").addEventListener("click", function (e) {
+        e.preventDefault();
+        var willOpen = !d.open;
+        items.forEach(function (o) { o.open = willOpen && o === d; });
+      });
+    });
+  });
 })();
