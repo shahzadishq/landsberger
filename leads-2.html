@@ -75,14 +75,14 @@ strong{color:var(--ink)}
 .who b{display:block;color:var(--ink);font-size:13px}
 .about{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .about img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--blue-l)}
-.exl{display:grid;grid-template-columns:1fr;gap:14px}
-.exm{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
-.exs{height:380px;overflow-y:auto;overscroll-behavior:contain;outline:none;scrollbar-width:thin}
+.exl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:thin}
+.exm{margin:0;flex:0 0 250px;scroll-snap-align:start}
+.exs{height:500px;overflow-y:auto;overscroll-behavior:contain;outline:none;border-radius:34px;scrollbar-width:none;background:#0d1b26}
+.exs::-webkit-scrollbar{display:none}
 .exs img{display:block;width:100%;height:auto}
-.exm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:9px 11px;border-top:1px solid var(--line)}
+.exm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:9px 4px 0}
 .exm figcaption b{color:var(--ink);font-size:14px}.exm figcaption span{font-size:12px;flex:1}
 .exm figcaption a{font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}
-@media(max-width:420px){.exs{height:340px}}
 .exm p{font-size:13.5px;margin:0}
 .sec-sub{font-size:14px}
 .pack{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
@@ -233,30 +233,30 @@ details p{margin:10px 0 0;font-size:14px}
   <section class="card">
     <div class="eyebrow">Beispielseiten</div>
     <h2>So könnte Ihre Website aussehen.</h2>
-    <p style="font-size:14px;margin-bottom:14px">Im Fenster scrollen, um die ganze Seite zu sehen. Entwürfe von uns, keine Kundenprojekte – Texte, Bilder und Farben entstehen individuell aus Ihren Angaben.</p>
+    <p style="font-size:14px;margin-bottom:14px">Seitlich wischen für weitere Beispiele, im Handy scrollen für die ganze Seite. Entwürfe von uns, keine Kundenprojekte – Texte, Bilder und Farben entstehen individuell aus Ihren Angaben.</p>
     <div class="exl">
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-beauty.jpg" alt="Beispiel-Website Studio Lumea (Kosmetik &amp; Ästhetik)" width="700" loading="lazy"></div>
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-beauty.jpg" alt="Beispiel-Website Studio Lumea (Kosmetik &amp; Ästhetik)" width="786" loading="lazy"></div>
       <figcaption><b>Studio Lumea</b><span>Kosmetik &amp; Ästhetik</span><a href="assets/img/ex/web-beauty.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
     </figure>
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-clean.jpg" alt="Beispiel-Website KlarRein (Reinigung &amp; Hausmeister)" width="700" loading="lazy"></div>
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-clean.jpg" alt="Beispiel-Website KlarRein (Reinigung &amp; Hausmeister)" width="786" loading="lazy"></div>
       <figcaption><b>KlarRein</b><span>Reinigung &amp; Hausmeister</span><a href="assets/img/ex/web-clean.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
     </figure>
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-paint.jpg" alt="Beispiel-Website Farbton (Malerbetrieb)" width="700" loading="lazy"></div>
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-paint.jpg" alt="Beispiel-Website Farbton (Malerbetrieb)" width="786" loading="lazy"></div>
       <figcaption><b>Farbton</b><span>Malerbetrieb</span><a href="assets/img/ex/web-paint.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
     </figure>
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-physio.jpg" alt="Beispiel-Website Physio am Lech (Physiotherapie)" width="700" loading="lazy"></div>
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-physio.jpg" alt="Beispiel-Website Physio am Lech (Physiotherapie)" width="786" loading="lazy"></div>
       <figcaption><b>Physio am Lech</b><span>Physiotherapie</span><a href="assets/img/ex/web-physio.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
     </figure>
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-elektro.jpg" alt="Beispiel-Website Stromwerk (Elektrobetrieb)" width="700" loading="lazy"></div>
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-elektro.jpg" alt="Beispiel-Website Stromwerk (Elektrobetrieb)" width="786" loading="lazy"></div>
       <figcaption><b>Stromwerk</b><span>Elektrobetrieb</span><a href="assets/img/ex/web-elektro.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
     </figure>
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-cafe.jpg" alt="Beispiel-Website Café Lechblick (Café &amp; Frühstück)" width="700" loading="lazy"></div>
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-cafe.jpg" alt="Beispiel-Website Café Lechblick (Café &amp; Frühstück)" width="786" loading="lazy"></div>
       <figcaption><b>Café Lechblick</b><span>Café &amp; Frühstück</span><a href="assets/img/ex/web-cafe.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
     </figure>
     </div>
