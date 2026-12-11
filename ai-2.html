@@ -294,17 +294,19 @@ p{margin:0}
 
 
 /* ===== pinned scroll + rich motion ===== */
-.sec--build{padding:0}
+.sec--build{padding:0 0 40px}
 .build-pin{position:relative}
 .build-sticky{padding:110px 0}
 @media (min-width:901px){
   .js-pin .build-pin{height:320vh}
-  .js-pin .build-sticky{position:sticky;top:82px;height:calc(100vh - 82px);display:flex;align-items:center;padding:0;overflow:hidden}
+  .js-pin .build-sticky{position:sticky;top:82px;height:calc(100vh - 82px);display:flex;align-items:center;padding:32px 0;overflow:hidden}
+  .js-pin .build-sticky > .wrap{transform-origin:center center}
   .js-pin .build-sticky > .wrap{width:min(1200px,100% - 48px)}
   .js-pin #ablauf .h2{font-size:clamp(30px,3.4vw,46px)}
   .js-pin .bsteps{margin-top:28px}
 }
-@media (min-width:901px) and (max-height:820px){.js-pin #ablauf .lead{display:none}.js-pin .bstep button{padding:15px 20px}}
+@media (min-width:901px) and (max-height:820px){.js-pin #ablauf .lead{display:none}.js-pin .bstep button{padding:14px 20px}.js-pin .bsteps{gap:10px;margin-top:22px}.js-pin .bstep .out{margin:10px 0 16px}}
+@media (min-width:901px) and (max-height:700px){.js-pin #ablauf .eyebrow{display:none}.js-pin #ablauf .h2{margin-top:0;font-size:32px}}
 .bvis{transform:perspective(1600px) rotateY(calc(var(--p,0) * -4deg + 2deg)) rotateX(calc(4deg - var(--p,0) * 4deg));transform-style:preserve-3d;transition:transform .15s linear}
 .bignum{position:absolute;right:-18px;top:-70px;font-size:150px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px #dbe7f1;letter-spacing:-.05em;z-index:-1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .bignum.swap{transform:translateY(20px);opacity:0}
@@ -313,7 +315,7 @@ p{margin:0}
 .chip b{color:var(--blue);font-size:15px}
 .c1{left:-44px;top:14%;transform:translateY(calc(var(--p,0) * -90px))}
 .c2{right:-44px;top:66%;transform:translateY(calc(var(--p,0) * -160px))}
-.c3{left:-52px;top:52%;transform:translateY(calc(var(--p,0) * -60px))}
+.c3{left:36%;top:-22px;transform:translateY(calc(var(--p,0) * 40px))}
 /* layer enter / leave */
 .layer{transform:perspective(1200px) rotateX(14deg) translateY(40px) scale(.92);filter:blur(6px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1),filter .6s ease}
 .layer.on{filter:none}
@@ -547,6 +549,7 @@ p{margin:0}
   .hero{padding-top:36px}
   .hero-grid{grid-template-columns:1fr}
   .hero-vis{height:500px;max-width:520px;width:100%;margin-inline:auto}
+  .name-tag{display:none}
   .strip-in{flex-direction:column;align-items:flex-start;gap:18px}
   .strip ul{justify-content:flex-start;gap:12px 30px}
   .stats{grid-template-columns:1fr 1fr}
@@ -579,9 +582,11 @@ p{margin:0}
   .svc--feature,.svc--wide{grid-column:auto}
   .svc--wide{flex-direction:column;align-items:stretch}
   .svc--wide img{width:100%}
-  .proj-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
-  .proj-tab b{font-size:11.5px}
-  .proj-tab{padding:10px 4px}
+  .proj-tabs{display:flex;overflow-x:auto;gap:8px;margin:0 -18px;padding:4px 18px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .proj-tabs::-webkit-scrollbar{display:none}
+  .proj-tab{flex:none;width:auto;grid-template-columns:auto auto;gap:10px;padding:10px 14px;scroll-snap-align:start;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+  .proj-tab .n{width:30px;height:30px;font-size:12px}
+  .proj-tab b{font-size:13.5px;white-space:nowrap}
   .device{padding-right:46px}
   .phone{width:110px;border-radius:20px;padding:5px}.phone img{border-radius:16px}
   .proj-info{flex-direction:column;align-items:flex-start}
@@ -595,7 +600,8 @@ p{margin:0}
   .opts--3{grid-template-columns:1fr}
   .acc details p{padding-right:0}
   .ft-grid{grid-template-columns:1fr}
-  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px}
+  .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;gap:10px;transform:translateY(120%);transition:transform .3s ease}
+  .mbar.show{transform:none}
   .mbar a{flex:1;padding:15px;font-size:14.5px}
   .ft{padding-bottom:100px}
 }
@@ -1094,7 +1100,8 @@ p{margin:0}
 (function(){
   /* header shadow */
   var hd=document.getElementById('hd');
-  function onScroll(){hd.classList.toggle('is-scrolled',window.scrollY>8)}
+  var mbar=document.querySelector('.mbar');
+  function onScroll(){hd.classList.toggle('is-scrolled',window.scrollY>8);if(mbar)mbar.classList.toggle('show',window.scrollY>window.innerHeight*.8)}
   onScroll();window.addEventListener('scroll',onScroll,{passive:true});
 
   /* mobile menu */
@@ -1185,12 +1192,20 @@ p{margin:0}
     if(dir&&!(e.key===' '&&e.shiftKey)&&stepGesture(dir))e.preventDefault();
   });
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){onPinScroll();ticking=false})}},{passive:true});
-  window.addEventListener('resize',function(){var m=pinMode();document.documentElement.classList.toggle('js-pin',m);onPinScroll()});
+  var bwrap=document.querySelector('.build-sticky > .wrap'),bsticky=document.querySelector('.build-sticky');
+  function fitBuild(){
+    bwrap.style.transform='';
+    if(!pinMode())return;
+    var avail=bsticky.clientHeight-64,h=bwrap.offsetHeight;
+    if(h>avail)bwrap.style.transform='scale('+Math.max(.6,avail/h).toFixed(3)+')';
+  }
+  window.addEventListener('resize',function(){var m=pinMode();document.documentElement.classList.toggle('js-pin',m);fitBuild();onPinScroll()});
+  window.addEventListener('load',fitBuild);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitBuild);
   bs.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){
     if(pinMode()){if(!animating)tweenTo(snap(i))}
     else{auto=false;setStep(i,true)}
   })});
-  setStep(0,true);onPinScroll();
+  setStep(0,true);fitBuild();onPinScroll();
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){es.forEach(function(e){seen=e.isIntersecting;if(pinMode())return;if(seen&&auto)setStep(bi,true);else clearTimeout(timer)})},{threshold:.35}).observe(document.getElementById('ablauf'));
   }
