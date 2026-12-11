@@ -298,14 +298,14 @@ p{margin:0}
 .build-pin{position:relative}
 .build-sticky{padding:110px 0}
 @media (min-width:901px){
-  .js-pin .build-pin{height:440vh}
+  .js-pin .build-pin{height:320vh}
   .js-pin .build-sticky{position:sticky;top:82px;height:calc(100vh - 82px);display:flex;align-items:center;padding:0;overflow:hidden}
   .js-pin .build-sticky > .wrap{width:min(1200px,100% - 48px)}
   .js-pin #ablauf .h2{font-size:clamp(30px,3.4vw,46px)}
   .js-pin .bsteps{margin-top:28px}
 }
 @media (min-width:901px) and (max-height:820px){.js-pin #ablauf .lead{display:none}.js-pin .bstep button{padding:15px 20px}}
-.bvis{transform:perspective(1600px) rotateY(calc((var(--lp,0) - .5) * -5deg)) rotateX(calc(4deg - var(--p,0) * 4deg));transform-style:preserve-3d;transition:transform .15s linear}
+.bvis{transform:perspective(1600px) rotateY(calc(var(--p,0) * -4deg + 2deg)) rotateX(calc(4deg - var(--p,0) * 4deg));transform-style:preserve-3d;transition:transform .15s linear}
 .bignum{position:absolute;right:-18px;top:-70px;font-size:150px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:2px #dbe7f1;letter-spacing:-.05em;z-index:-1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .bignum.swap{transform:translateY(20px);opacity:0}
 .chip{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:700;color:var(--ink);box-shadow:var(--shadow-lg);white-space:nowrap;will-change:transform}
@@ -366,7 +366,7 @@ p{margin:0}
 /* step text slide */
 .bstep .body > div > *{transform:translateY(8px);opacity:0;transition:opacity .4s ease .15s,transform .4s ease .15s}
 .bstep.is-active .body > div > *{transform:none;opacity:1}
-.js-pin .bstep .bar{transition:width .1s linear}
+.js-pin .bstep .bar{transition:width .7s cubic-bezier(.2,.8,.2,1)}
 @media (max-width:900px){.chip,.bignum{display:none}.bvis{transform:none}}
 @media (prefers-reduced-motion:reduce){.layer,.layer *{transition:none!important;animation:none!important}.cursor,.burst{display:none}}
 
@@ -1142,21 +1142,52 @@ p{margin:0}
     }
   }
   function range(){var top=pin.getBoundingClientRect().top+window.scrollY;var len=pin.offsetHeight-(window.innerHeight-82);return{top:top-82,len:Math.max(1,len)}}
-  var ticking=false;
+  function snap(i){var r=range();return r.top+r.len*(i+.5)/4}
+  var ticking=false,animating=false,animEnd=0,lastWheel=0;
   function onPinScroll(){
     if(!pinMode())return;
     var r=range(),p=(window.scrollY-r.top)/r.len;p=Math.min(1,Math.max(0,p));
-    var f=p*4,i=Math.min(3,Math.floor(f)),lp=Math.min(1,f-i);
+    var i=Math.min(3,Math.floor(p*4));
     setStep(i);
-    bs[i].querySelector('.bar').style.width=(lp*100)+'%';
-    bvis.style.setProperty('--p',p.toFixed(3));bvis.style.setProperty('--lp',lp.toFixed(3));
-    var pct=Math.round(Math.max(p,.0)*100);if(i===3&&lp>.5)pct=100;
-    btrack.style.width=Math.max(6,pct)+'%';bpct.textContent=Math.max(5,pct)+' %';
+    bs.forEach(function(li,j){li.querySelector('.bar').style.width=j<=i?'100%':'0'});
+    bvis.style.setProperty('--p',p.toFixed(3));
+    var pct=(i+1)*25;btrack.style.width=pct+'%';bpct.textContent=pct+' %';
   }
+  function tweenTo(y,done){
+    var st=window.scrollY,d=y-st,t0=performance.now(),dur=750;animating=true;
+    var html=document.documentElement,prev=html.style.scrollBehavior;html.style.scrollBehavior='auto';
+    (function f(t){var k=Math.min(1,(t-t0)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;window.scrollTo(0,st+d*e);
+      if(k<1)requestAnimationFrame(f);else{html.style.scrollBehavior=prev;animating=false;animEnd=performance.now();if(done)done()}})(t0);
+  }
+  /* one gesture = one step; free scroll before the first and after the last step */
+  function stepGesture(dir){
+    var r=range(),y=window.scrollY;
+    if(y<r.top-4||y>r.top+r.len+4)return false;
+    var cur=Math.min(3,Math.max(0,Math.floor((y-r.top)/r.len*4))),s=snap(cur),target;
+    if(dir>0){ if(y<s-8)target=cur; else if(cur<3)target=cur+1; else return false; }
+    else{ if(y>s+8)target=cur; else if(cur>0)target=cur-1; else return false; }
+    tweenTo(snap(target));return true;
+  }
+  window.addEventListener('wheel',function(e){
+    if(!pinMode())return;
+    var r=range(),y=window.scrollY;
+    if(y<r.top-4||y>r.top+r.len+4)return;
+    var now=performance.now(),gap=now-lastWheel;lastWheel=now;
+    if(animating||now-animEnd<350){e.preventDefault();return}
+    if(Math.abs(e.deltaY)<3)return;
+    if(gap<140&&now-animEnd<900){e.preventDefault();return}  /* ignore trackpad inertia tail */
+    if(stepGesture(e.deltaY>0?1:-1))e.preventDefault();
+  },{passive:false});
+  window.addEventListener('keydown',function(e){
+    if(!pinMode()||animating)return;
+    var tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea')return;
+    var dir=({ArrowDown:1,PageDown:1,' ':1,ArrowUp:-1,PageUp:-1})[e.key];
+    if(dir&&!(e.key===' '&&e.shiftKey)&&stepGesture(dir))e.preventDefault();
+  });
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){onPinScroll();ticking=false})}},{passive:true});
   window.addEventListener('resize',function(){var m=pinMode();document.documentElement.classList.toggle('js-pin',m);onPinScroll()});
   bs.forEach(function(li,i){li.querySelector('button').addEventListener('click',function(){
-    if(pinMode()){var r=range();window.scrollTo({top:r.top+r.len*(i/4+.04),behavior:'smooth'})}
+    if(pinMode()){if(!animating)tweenTo(snap(i))}
     else{auto=false;setStep(i,true)}
   })});
   setStep(0,true);onPinScroll();
