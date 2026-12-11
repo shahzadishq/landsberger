@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ihre neue Website in 21 Tagen · Landsberger Medienagentur</title>
+<meta name="description" content="Kostenlose Website-Analyse für Betriebe aus Landsberg am Lech. Festpreis, persönlicher Ansprechpartner, Freigabe vor Livegang.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#168BC8">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Variante 2: Almina-Stil, ohne jede Animation */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;animation:none!important;transition:none!important;scroll-behavior:auto!important}
+:root{--blue:#168BC8;--blue-d:#10679b;--blue-l:#e6f2fc;--ink:#0d1b26;--mute:#4b6273;--line:#dbe6ef;--bg:#eef4f9;--acc:#F26A2C;--acc-d:#d9561b;--ok:#17a368;--no:#d64545}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--mute);background:var(--bg);line-height:1.6;font-size:16px;padding-bottom:84px}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px}
+.card{background:#fff;border-radius:22px;box-shadow:0 6px 28px rgba(13,27,38,.08);padding:22px 20px;margin:14px 0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+h1,h2,h3{color:var(--ink);line-height:1.18;font-weight:800}
+h1{font-size:30px;margin:8px 0 14px}
+h2{font-size:24px;margin:6px 0 12px}
+h3{font-size:16px;font-weight:700;line-height:1.3}
+mark{background:var(--blue-l);color:var(--ink);padding:0 4px;border-radius:4px}
+p{margin-bottom:12px}
+strong{color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.top img{height:36px;width:auto}
+.pill{font-size:12px;font-weight:600;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+.hero-img{border-radius:16px;overflow:hidden;position:relative;margin:4px 0 16px;background:linear-gradient(135deg,var(--blue),var(--blue-d));min-height:190px;display:flex;align-items:flex-end}
+.hero-img .big{padding:22px 18px;color:#fff;font-weight:800;font-size:22px;line-height:1.2}
+.hero-img .big small{display:block;font-weight:600;font-size:12px;opacity:.85;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.badge{position:absolute;right:12px;bottom:12px;background:#fff;color:var(--ink);border-radius:12px;padding:6px 10px;font-size:12px;font-weight:700}
+.stars{color:#f5b301;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{font-size:12.5px;font-weight:600;background:var(--blue-l);color:var(--blue-d);border-radius:999px;padding:7px 12px}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;font:700 16px Montserrat,sans-serif;color:#fff;background:var(--acc);border:0;border-radius:14px;padding:16px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(242,106,44,.28)}
+.btn:hover{background:var(--acc-d)}
+.btn small{display:block;font-weight:500;font-size:12px;opacity:.9;margin-top:2px}
+.btn.blue{background:var(--blue);box-shadow:0 6px 16px rgba(22,139,200,.28)}
+.btn.ghost{background:#fff;color:var(--blue-d);border:2px solid var(--blue);box-shadow:none}
+.need{list-style:none}
+.need li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.need li:last-child{border-bottom:0}
+.need b{color:var(--blue);flex:none}
+.pain{list-style:none}
+.pain li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.pain li:last-child{border-bottom:0}
+.pain .x{flex:none;width:26px;height:26px;border-radius:50%;background:#fdeaea;color:var(--no);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.hl{background:var(--blue);border-radius:22px;padding:22px 20px;margin:14px 0;color:#fff}
+.hl h2{color:#fff}
+.hl p{color:#e6f2fc}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{background:#fff;border-radius:14px;padding:12px 6px;text-align:center}
+.stat b{display:block;color:var(--blue);font-size:21px;font-weight:800;line-height:1.1}
+.stat span{font-size:11px;font-weight:600;color:var(--mute)}
+.cond{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cond:last-child{border-bottom:0}
+.num{flex:none;width:36px;height:36px;border-radius:12px;background:var(--blue-l);color:var(--blue-d);font-weight:800;display:flex;align-items:center;justify-content:center}
+.cond p{font-size:14px;margin:2px 0 0}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.cmp th,.cmp td{padding:10px 6px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.cmp th{font-size:12px;color:var(--ink)}
+.cmp th.us,.cmp td.us{background:var(--blue-l);color:var(--ink);font-weight:600}
+.cmp .n{color:var(--no)}.cmp .y{color:var(--ok);font-weight:700}
+.rev{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.rev p{font-size:14px;margin:8px 0 10px}
+.rev .who{display:flex;align-items:center;gap:10px;font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:12px}
+.who b{display:block;color:var(--ink);font-size:13px}
+.about{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.about img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--blue-l)}
+.exm{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.exh{display:flex;flex-direction:column;margin-bottom:8px}.exh b{color:var(--ink);font-size:16px}.exh span{font-size:12px}
+.exg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-bottom:10px}
+.exg img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.exg img:first-child{height:110px}
+.exm p{font-size:13.5px;margin:0}
+.sec-sub{font-size:14px}
+.pack{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.pack span{font-size:10.5px;font-weight:700;letter-spacing:.1em;color:var(--blue)}
+.pack p{font-size:13.5px;margin:4px 0 0}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+details:last-of-type{border-bottom:0}
+summary{cursor:pointer;color:var(--ink);font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--blue);font-weight:800;font-size:20px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;font-size:14px}
+/* Quiz */
+.quiz-step{display:none}
+.quiz-step.on{display:block}
+.bar{height:6px;background:var(--blue-l);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;background:var(--blue);width:25%}
+.opt{display:block;border:2px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;cursor:pointer;color:var(--ink);font-weight:600;font-size:14.5px}
+.opt small{display:block;font-weight:500;color:var(--mute);font-size:12px}
+.opt input{margin-right:10px;accent-color:var(--blue)}
+.opt:has(input:checked){border-color:var(--blue);background:var(--blue-l)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:5px}
+.field input[type=text],.field input[type=email],.field input[type=tel]{width:100%;border:2px solid var(--line);border-radius:12px;padding:13px;font:500 15px Montserrat,sans-serif;color:var(--ink)}
+.field input:focus{outline:0;border-color:var(--blue)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.check{display:flex;gap:10px;font-size:12.5px;margin:10px 0 14px}
+.check input{margin-top:3px;accent-color:var(--blue)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.err{color:var(--no);font-size:13px;font-weight:600;margin:0 0 10px;display:none}
+.err.on{display:block}
+.ok{display:none;text-align:center;padding:12px 0}
+.ok.on{display:block}
+.foot{text-align:center;font-size:12.5px;padding:10px 0 22px}
+.foot a{margin:0 8px;text-decoration:underline}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.sticky .btn{max-width:492px;margin:0 auto;padding:14px 16px}
+@media(min-width:700px){body{padding-top:10px}.wrap{max-width:560px}h1{font-size:34px}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <img src="assets/img/logo.png" alt="Landsberger Medienagentur" width="1219" height="162">
+    <span class="pill">📍 Landsberg am Lech</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="card" id="top">
+    <div class="eyebrow">Kostenlose Website-Analyse</div>
+    <h1>Ihre Website bringt zu wenig Anfragen? <mark>Wir zeigen Ihnen warum.</mark></h1>
+    <div class="hero-img">
+      <img src="assets/img/ioan.jpg" alt="Ioan Meyer, Inhaber der Landsberger Medienagentur" width="1066" height="1333" style="width:100%;height:300px;object-fit:cover;object-position:center top">
+      <div class="badge"><span class="stars">★★★★★</span> 5,0 · 13 Google-Bewertungen</div>
+    </div>
+    <p>Beantworten Sie 4 kurze Fragen. Innerhalb von 24 Stunden melden wir uns mit einer <strong>persönlichen Einschätzung</strong>, wie Ihre Website zum verlässlichen Kundenmagneten wird.</p>
+    <div class="chips">
+      <span class="chip">100 % kostenfrei</span>
+      <span class="chip">Unverbindlich</span>
+      <span class="chip">Ø 21 Tage bis Launch</span>
+    </div>
+    <a class="btn" href="#quiz">Jetzt kostenlose Analyse starten<small>Dauert nur ca. 60 Sekunden</small></a>
+  </section>
+
+  <!-- TRUST -->
+  <section class="card">
+    <div class="stats">
+      <div class="stat"><b>120+</b><span>Projekte</span></div>
+      <div class="stat"><b>10+</b><span>Jahre Erfahrung</span></div>
+      <div class="stat"><b>5,0 ★</b><span>13 Google-Bewertungen</span></div>
+    </div>
+    <div class="eyebrow">Das bekommen Sie</div>
+    <ul class="need">
+      <li><b>✓</b><span>Persönlicher Ansprechpartner aus der Region</span></li>
+      <li><b>✓</b><span>Texte, Design und Technik aus einer Hand</span></li>
+      <li><b>✓</b><span>DSGVO-konform: Impressum, Datenschutz und Cookie-Hinweis inklusive</span></li>
+      <li><b>✓</b><span>Mobil optimiert für Smartphone, Tablet und Desktop</span></li>
+    </ul>
+  </section>
+
+  <!-- PAIN -->
+  <section class="card">
+    <div class="eyebrow">Kommt Ihnen das bekannt vor?</div>
+    <h2>Sie machen einen guten Job. Aber Ihre Website zieht nicht mit.</h2>
+    <ul class="pain">
+      <li><span class="x">✕</span><span><strong>Der Alltag geht vor.</strong> Kunden, Angebote, Buchhaltung: die Website rutscht jede Woche ans Ende der Liste.</span></li>
+      <li><span class="x">✕</span><span><strong>Technik ist nicht Ihr Job.</strong> Hosting, Domain, Cookie-Banner, Datenschutz, Ladezeit. Zusammen ein Projekt, für das die Zeit fehlt.</span></li>
+      <li><span class="x">✕</span><span><strong>Das Budget soll passen.</strong> Große Agenturen rechnen schnell fünfstellig ab. Sie brauchen Qualität zu einem fairen Preis.</span></li>
+      <li><span class="x">✕</span><span><strong>Vorlage von der Stange.</strong> Ihre Mitbewerber nutzen vielleicht dieselbe Baukasten-Vorlage.</span></li>
+    </ul>
+  </section>
+
+  <section class="hl">
+    <h2>Das muss nicht so bleiben.</h2>
+    <p>Sie beantworten unsere Fragen, wir kümmern uns um den Rest: planen, schreiben, gestalten und veröffentlichen. Persönlich, mit festem Ansprechpartner.</p>
+    <a class="btn" href="#quiz">Zur kostenlosen Analyse →</a>
+  </section>
+
+  <!-- PROCESS / CONDITIONS -->
+  <section class="card">
+    <div class="eyebrow">So läuft es ab</div>
+    <h2>Drei Schritte zu Ihrer neuen Website.</h2>
+    <div class="cond"><div class="num">1</div><div><h3>Sie füllen den Fragebogen aus</h3><p>Leistungen, Zielgruppe, Wunschstil. Dauert etwa 15 Minuten.</p></div></div>
+    <div class="cond"><div class="num">2</div><div><h3>Wir planen und gestalten</h3><p>Wir analysieren Ihre Mitbewerber vor Ort, schreiben die Texte und entwerfen das Design passend zu Ihrer Marke.</p></div></div>
+    <div class="cond"><div class="num">3</div><div><h3>Sie erhalten Ihren Entwurf</h3><p>Sie prüfen in Ruhe, wir setzen Ihr Feedback um. Mit Ihrer Freigabe geht die Seite live.</p></div></div>
+    <div class="cond"><div class="num">★</div><div><h3>Bonus: Feedback-Runden inklusive</h3><p>Wir passen an, bis Sie zufrieden sind. Ohne kostenpflichtige Korrekturschleifen.</p></div></div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="card">
+    <div class="eyebrow">Der Vergleich</div>
+    <h2>Was wir anders machen.</h2>
+    <table class="cmp">
+      <thead><tr><th></th><th>Baukasten / große Agentur</th><th class="us">Landsberger Medienagentur</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Zeit</strong></td><td class="n">Viele Abende oder mehrere Monate</td><td class="us y">Online in Ø 21 Tagen</td></tr>
+        <tr><td><strong>Kosten</strong></td><td class="n">Abo-Kosten oder fünfstellig</td><td class="us y">Transparenter Festpreis</td></tr>
+        <tr><td><strong>Texte</strong></td><td class="n">Meist bei Ihnen</td><td class="us y">Inklusive</td></tr>
+        <tr><td><strong>Design</strong></td><td class="n">Vorlage oder teuer</td><td class="us y">Individuell, passend zu Ihnen</td></tr>
+        <tr><td><strong>Betreuung</strong></td><td class="n">Support-Ticket</td><td class="us y">Fester Ansprechpartner</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PROMISE + COSTS -->
+  <section class="hl">
+    <div class="eyebrow" style="color:#cfe6fa">Unser Versprechen</div>
+    <h2>Sie geben frei – erst dann geht es live.</h2>
+    <p>Vom ersten Gespräch bis zu dem Moment, in dem Sie sagen „Perfekt, so geht's online", haben Sie die volle Kontrolle. Sie sehen jeden Entwurf und bestimmen, wann Ihre Website veröffentlicht wird.</p>
+    <p><strong style="color:#fff">Freigabe vor dem Livegang.</strong> Nichts geht online, bevor Sie zugestimmt haben.<br><strong style="color:#fff">Verbindlicher Zeitplan.</strong> Wir legen die Termine gemeinsam fest und halten sie ein.<br><strong style="color:#fff">Feedback-Runden inklusive.</strong> Wir passen an, bis es passt. Ohne Aufpreis.</p>
+    <a class="btn" href="#quiz">Jetzt anfragen</a>
+  </section>
+
+  <section class="card">
+    <div class="eyebrow">Kosten</div>
+    <h2>Kommen später noch Kosten dazu? Nur, wenn Sie es möchten.</h2>
+    <p class="sec-sub">Hosting und Pflege bieten wir optional an. Sie entscheiden selbst, ob und wie Sie Ihre Website nach dem Launch betreuen lassen.</p>
+    <div class="pack"><span>HOSTING</span><p>Auf Wunsch übernehmen wir Hosting und SSL. Konditionen stehen transparent im Angebot.</p></div>
+    <div class="pack"><span>DOMAIN</span><p>Ihre bestehende Domain verbinden wir für Sie. Eine neue Domain richten wir auf Wunsch ein.</p></div>
+    <div class="pack"><span>PFLEGE</span><p>Updates, Sicherheit und kleine Änderungen – optional als monatliches Paket.</p></div>
+    <div class="pack"><span>STEUER</span><p>Alle Preise netto, zuzüglich gesetzlicher Umsatzsteuer.</p></div>
+    <p style="font-size:13px;margin:0">Keine Einrichtungsgebühr, kein Abo-Zwang, keine versteckten Kosten.</p>
+  </section>
+
+  <!-- EXAMPLES -->
+  <section class="card">
+    <div class="eyebrow">Beispielseiten</div>
+    <h2>Für jede Branche das passende Design.</h2>
+    <div class="exm">
+      <div class="exh"><b>Studio Lumea</b><span>Kosmetik &amp; Ästhetik · studio-lumea.de</span></div>
+      <div class="exg"><img src="assets/img/ex/beauty1.jpg" alt="Facial-Behandlung" loading="lazy"><img src="assets/img/ex/beauty2.jpg" alt="Behandlung im Studio" loading="lazy"><img src="assets/img/ex/beauty3.jpg" alt="Make-up" loading="lazy"></div>
+      <p><strong>Schönheit, die man spürt.</strong> Hyaluron, Faltenbehandlung und Facials mit Beratung und Anamnese.</p>
+    </div>
+    <div class="exm">
+      <div class="exh"><b>KlarRein</b><span>Gebäudeservice · klarrein-service.de</span></div>
+      <div class="exg"><img src="assets/img/ex/clean1.jpg" alt="Fensterreinigung" loading="lazy"><img src="assets/img/ex/clean2.jpg" alt="Reinigung mit Handschuhen" loading="lazy"><img src="assets/img/ex/clean3.jpg" alt="Saubere Küche" loading="lazy"></div>
+      <p><strong>Saubere Objekte. Zufriedene Mieter.</strong> Reinigung und Hausmeisterservice aus einer Hand.</p>
+    </div>
+    <div class="exm">
+      <div class="exh"><b>Farbton</b><span>Malermeister · farbton-maler.de</span></div>
+      <div class="exg"><img src="assets/img/ex/paint1.jpg" alt="Handwerker auf der Baustelle" loading="lazy"><img src="assets/img/ex/paint2.jpg" alt="Farbroller" loading="lazy"><img src="assets/img/ex/paint3.jpg" alt="Fertig gestrichener Raum" loading="lazy"></div>
+      <p><strong>Malerarbeiten, sauber und pünktlich.</strong> Innenräume, Fassade und Tapezierarbeiten zum Festpreis.</p>
+    </div>
+    <p style="font-size:13px">Weitere Beispiele: Physiotherapie, Elektrobetrieb, Café &amp; Frühstück. Entwürfe von uns, keine Kundenprojekte. Texte, Bilder und Farben entstehen individuell aus Ihren Angaben.</p>
+    <a class="btn ghost" href="leads.html#beispiele">Alle Beispiele ansehen</a>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="card">
+    <div class="eyebrow">Google-Bewertungen</div>
+    <h2>Was Betriebe über uns sagen.</h2>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Wir haben unsere Webseite mittlerweile schon zum zweiten Mal mit der Landsberger Medienagentur umgesetzt und sind wieder sehr zufrieden. Alle Termine wurden eingehalten […] und auf Änderungswünsche wurde schnell reagiert.“</p><div class="who"><span class="av">SF</span><div><b>Sanier Fix</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Eine Website von Grund auf neu konzeptioniert, das Ganze unter relativ hohem Zeitdruck – diese Mammutaufgabe hat Herr Cosneac perfekt angenommen. […] Angenehme Zusammenarbeit – mit perfektem Ergebnis!“</p><div class="who"><span class="av">SW</span><div><b>Sophie Waldbok</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Ioan hat mir eine richtig professionelle und schöne Webseite für meine Dienstleistungen als Hochzeitsvideograf aufgebaut. Er hat mir immer Updates gegeben und ist auf all meine Wünsche eingegangen. Bin super zufrieden, danke!“</p><div class="who"><span class="av">V</span><div><b>Vincent</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Die Zusammenarbeit mit der Landsberger Medienagentur verlief sehr unkompliziert und zu meiner absoluten Zufriedenheit. […] Auf meine Bedürfnisse und Wünsche hinsichtlich meiner Firmenhomepage wurde zu 100% eingegangen.“</p><div class="who"><span class="av">MS</span><div><b>Martina Steinberger</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Vom ersten Gespräch bis zur finalen Umsetzung war alles äußerst professionell, transparent und kreativ. […] Das Ergebnis hat unsere Erwartungen deutlich übertroffen.“</p><div class="who"><span class="av">PM</span><div><b>Patrick Marques</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Die Zusammenarbeit verlief sehr unkompliziert, in enger Absprache und mit viel Offenheit für meine Wünsche. […] Die Qualität der Website ist hervorragend und ich bin einfach happy damit!“</p><div class="who"><span class="av">AP</span><div><b>Aleksandra Proscherin</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Er ist sehr zuverlässig, Experte auf seinem Gebiet und arbeitet gründlich und gleichzeitig schnell. […] Er erklärt die Technik klar und transparent und schickt zusätzlich Erklärvideos.“</p><div class="who"><span class="av">HP</span><div><b>Hella Puls</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Es werden regelmäßig Check-up-Termine vereinbart, damit man die Website nach eigenen Wünschen mitgestalten kann. Die Ergebnisse sind großartig […]“</p><div class="who"><span class="av">PB</span><div><b>Ployphailin Boonmeeprasert</b>Google-Bewertung</div></div></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>„Wir haben insgesamt 3 Websites von Ioan anfertigen lassen, weil er einfach super auf unsere Wünsche eingeht und offen für Vorschläge ist, aber das Ganze auch schnell umsetzt. […] Klare Weiterempfehlung.“</p><div class="who"><span class="av">KO</span><div><b>Konstantin Oestreich</b>Google-Bewertung</div></div></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="card">
+    <div class="eyebrow">Über uns</div>
+    <div class="about">
+      <img src="assets/img/ioan.jpg" alt="Ioan Meyer" width="72" height="72">
+      <div><h3>Ioan Meyer</h3><span style="font-size:13px">Inhaber · Landsberger Medienagentur</span></div>
+    </div>
+    <h2>Agentur-Qualität aus Landsberg – zum fairen Festpreis.</h2>
+    <p>Seit über 10 Jahren entwickeln wir Websites, Online-Shops und Kampagnen für Unternehmen aus der Region – mehr als 120 Projekte vom Handwerksbetrieb bis zur Praxis.</p>
+    <p>Dabei haben wir eines immer wieder erlebt: Viele Betriebe zahlen für Funktionen, die sie nie nutzen, und warten Monate auf den Launch. Was sie eigentlich brauchen, ist eine klare Seite, die zeigt, wofür sie stehen.</p>
+    <p>Unser Ansatz: Wir konzentrieren uns auf das, was Anfragen bringt – verständliche Texte, ein hochwertiges Design und eine saubere Technik. Ohne Umwege und ohne aufgeblähte Angebote.</p>
+    <div class="stats">
+      <div class="stat"><b>120+</b><span>Umgesetzte Projekte</span></div>
+      <div class="stat"><b>10+</b><span>Jahre Erfahrung</span></div>
+      <div class="stat"><b>21 Tage</b><span>Ø bis zum Launch</span></div>
+    </div>
+  </section>
+
+  <!-- EXTRAS -->
+  <section class="card">
+    <div class="eyebrow">Extras</div>
+    <h2>Mehr als eine Website.</h2>
+    <div class="pack"><span>ALLE PAKETE</span><h3>Wettbewerbs-Check</h3><p>Ihre wichtigsten Mitbewerber in der Region im Überblick.</p></div>
+    <div class="pack"><span>ALLE PAKETE</span><h3>Zielgruppen-Profil</h3><p>Wer bei Ihnen kauft und welche Worte Ihre Kunden verwenden.</p></div>
+    <div class="pack"><span>AB WACHSTUM</span><h3>Google-Profil-Optimierung</h3><p>Checkliste für Ihr Unternehmensprofil und Vergleich mit den stärksten Profilen in Ihrer Nähe.</p></div>
+    <div class="pack"><span>AB WACHSTUM</span><h3>SEO-Startcheck</h3><p>Ladezeit, Seitentitel, Meta-Beschreibungen: technischer Check Ihrer fertigen Website.</p></div>
+    <div class="pack"><span>PREMIUM</span><h3>Keyword-Recherche</h3><p>Die wichtigsten Suchbegriffe für Ihre Leistungen in Ihrer Region, mit Suchvolumen.</p></div>
+    <div class="pack"><span>PREMIUM</span><h3>Social-Media-Starttexte</h3><p>Fertige Beiträge zum Launch Ihrer Website, Profiltexte und WhatsApp-Status.</p></div>
+    <p style="font-size:13px;margin:0">Als übersichtliche PDF, erstellt aus Ihren Angaben. Wir betreuen nur wenige Projekte gleichzeitig, damit jede Website die Aufmerksamkeit bekommt, die sie verdient.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="card" id="quiz">
+    <div class="eyebrow">Kostenlose Website-Analyse</div>
+    <h2>Schritt <span id="qn">1</span> von 4</h2>
+    <div class="bar"><i id="qbar"></i></div>
+
+    <form id="leadform" method="post" action="" novalidate data-endpoint="">
+      <input type="hidden" name="paket" value="">
+      <div class="hp" aria-hidden="true"><label>Firma <input type="text" name="firma_hp" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="quiz-step on" data-step="1">
+        <h3 style="margin-bottom:12px">In welcher Branche sind Sie tätig?</h3>
+        <label class="opt"><input type="radio" name="branche" value="Handwerk">Handwerk<small>Bau, Maler, Elektro …</small></label>
+        <label class="opt"><input type="radio" name="branche" value="Dienstleistung">Dienstleistung<small>Reinigung, Beratung</small></label>
+        <label class="opt"><input type="radio" name="branche" value="Gesundheit &amp; Beauty">Gesundheit &amp; Beauty<small>Praxis, Studio, Salon</small></label>
+        <label class="opt"><input type="radio" name="branche" value="Handel / E-Commerce">Handel / Shop<small>Laden, Online-Shop</small></label>
+        <label class="opt"><input type="radio" name="branche" value="Gastronomie &amp; Tourismus">Gastro &amp; Tourismus<small>Restaurant, Hotel</small></label>
+        <label class="opt"><input type="radio" name="branche" value="Sonstiges">Sonstiges<small>Etwas anderes</small></label>
+      </div>
+
+      <div class="quiz-step" data-step="2">
+        <h3 style="margin-bottom:12px">Was ist Ihr wichtigstes Ziel?</h3>
+        <label class="opt"><input type="radio" name="ziel" value="Mehr Kundenanfragen">Mehr Kundenanfragen<small>Das Telefon soll öfter klingeln</small></label>
+        <label class="opt"><input type="radio" name="ziel" value="Neue Website / Relaunch">Neue Website / Relaunch<small>Die aktuelle Seite ist veraltet</small></label>
+        <label class="opt"><input type="radio" name="ziel" value="Mitarbeiter gewinnen">Mitarbeiter gewinnen<small>Recruiting über die Website</small></label>
+        <label class="opt"><input type="radio" name="ziel" value="Online verkaufen">Online verkaufen<small>Shop starten oder ausbauen</small></label>
+      </div>
+
+      <div class="quiz-step" data-step="3">
+        <h3 style="margin-bottom:12px">Wann möchten Sie starten?</h3>
+        <label class="opt"><input type="radio" name="start" value="So schnell wie möglich">So schnell wie möglich<small>Innerhalb der nächsten 4 Wochen</small></label>
+        <label class="opt"><input type="radio" name="start" value="In 1–3 Monaten">In 1–3 Monaten<small>Ich plane schon konkret</small></label>
+        <label class="opt"><input type="radio" name="start" value="Später / informiere mich">Später<small>Ich informiere mich erst einmal</small></label>
+      </div>
+
+      <div class="quiz-step" data-step="4">
+        <h3 style="margin-bottom:12px">Fast geschafft! Wohin dürfen wir Ihre Analyse schicken?</h3>
+        <div class="field"><label for="f-name">Ihr Name *</label><input id="f-name" type="text" name="name" autocomplete="name"></div>
+        <div class="field"><label for="f-mail">E-Mail *</label><input id="f-mail" type="email" name="email" autocomplete="email"></div>
+        <div class="field"><label for="f-tel">Telefon (optional)</label><input id="f-tel" type="tel" name="telefon" autocomplete="tel"></div>
+        <div class="field"><label for="f-web">Ihre aktuelle Website (optional)</label><input id="f-web" type="text" name="website" placeholder="www.ihre-firma.de" inputmode="url"></div>
+        <label class="check"><input type="checkbox" name="datenschutz" value="1"><span>Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage gespeichert werden. Details in der <a href="#" style="text-decoration:underline">Datenschutzerklärung</a>. *</span></label>
+      </div>
+
+      <p class="err" id="qerr" role="alert"></p>
+      <div class="row">
+        <button type="button" class="btn ghost" id="qback" style="display:none">Zurück</button>
+        <button type="button" class="btn blue" id="qnext">Weiter</button>
+      </div>
+      <p style="font-size:12px;text-align:center;margin:12px 0 0">SSL-verschlüsselt · Keine Weitergabe an Dritte</p>
+    </form>
+    <div class="ok" id="qok">
+      <h2>Vielen Dank!</h2>
+      <p>Wir melden uns innerhalb von 24 Stunden mit Ihrer persönlichen Einschätzung.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="card">
+    <div class="eyebrow">Fragen</div>
+    <h2>Fragen vor dem Start.</h2>
+    <details><summary>Ein Baukasten ist doch günstiger.</summary><p>Auf den ersten Blick ja. Rechnen Sie aber Ihre eigene Arbeitszeit, laufende Abo-Kosten und fehlende Texte mit ein, sieht es oft anders aus. Bei uns bekommen Sie eine fertige, individuelle Seite zum Festpreis.</p></details>
+    <details><summary>Wie schnell ist meine Website online?</summary><p>Im Durchschnitt nach rund 21 Tagen – abhängig vom Paket und davon, wie schnell Ihr Feedback bei uns ankommt. Den Zeitplan legen wir gemeinsam fest.</p></details>
+    <details><summary>Ich habe keine Zeit, mich darum zu kümmern.</summary><p>Genau dafür ist unser Ablauf gemacht. Sie beantworten einmal unseren Fragebogen (ca. 15 Minuten) und geben am Ende frei. Alles dazwischen übernehmen wir.</p></details>
+    <details><summary>Und wenn mir der Entwurf nicht gefällt?</summary><p>Dann sagen Sie es uns. Feedback-Runden sind inklusive, und nichts geht online, bevor Sie zufrieden sind und freigegeben haben.</p></details>
+    <details><summary>Kommen später noch Kosten dazu?</summary><p>Nur, wenn Sie Hosting oder Pflege bei uns buchen möchten. Beides ist optional und steht transparent im Angebot.</p></details>
+    <details><summary>Muss ich Texte oder Bilder liefern?</summary><p>Nein. Die Texte schreiben wir auf Basis Ihrer Angaben. Eigene Fotos sind toll, aber kein Muss – wir arbeiten auch mit hochwertigen, lizenzierten Bildern.</p></details>
+    <details><summary>Kann ich nach dem Livegang noch etwas ändern?</summary><p>Natürlich. Kleine Änderungen übernehmen wir schnell und unkompliziert, auf Wunsch auch im Rahmen eines Pflegepakets.</p></details>
+    <details><summary>Wer steckt hinter der Landsberger Medienagentur?</summary><p>Ein lokales Team rund um Inhaber Ioan Meyer mit über 10 Jahren Erfahrung in Webdesign, Marketing und Video – persönlich erreichbar in Landsberg am Lech.</p></details>
+  </section>
+
+  <section class="hl">
+    <h2>Lange genug überlegt?</h2>
+    <p>Festpreis, persönliche Betreuung, Freigabe vor dem Livegang. Ohne Risiko, ohne Kleingedrucktes.</p>
+    <a class="btn" href="#quiz">Jetzt starten</a>
+    <p style="margin:14px 0 0;text-align:center"><a href="tel:+4915234273671" style="text-decoration:underline">Lieber direkt sprechen? Jetzt anrufen</a></p>
+  </section>
+
+  <div class="foot">
+    Landsberger Medienagentur · Landsberg am Lech<br>
+    <a href="index.html">Startseite</a><a href="#">Impressum</a><a href="#">Datenschutz</a>
+  </div>
+</div>
+
+<!-- Sticky CTA (mobil und Desktop) -->
+<div class="sticky"><a class="btn" href="#quiz">Kostenlose Analyse starten →</a></div>
+
+<script>
+(function(){
+  var step=1,total=4;
+  var form=document.getElementById('leadform');
+  var steps=form.querySelectorAll('.quiz-step');
+  var next=document.getElementById('qnext'),back=document.getElementById('qback');
+  var err=document.getElementById('qerr'),qn=document.getElementById('qn'),bar=document.getElementById('qbar');
+  // Wie leads.html: leeres data-endpoint = nur Validierung + Erfolgsmeldung. Endpoint (Formspree/Webhook) hier am Formular eintragen.
+  var ENDPOINT=form.getAttribute('data-endpoint')||'';
+  function show(){
+    for(var i=0;i<steps.length;i++){steps[i].classList.toggle('on',i===step-1)}
+    qn.textContent=step;bar.style.width=(step/total*100)+'%';
+    back.style.display=step>1?'block':'none';
+    next.textContent=step===total?'Analyse anfordern':'Weiter';
+    err.className='err';
+  }
+  function fail(m){err.textContent=m;err.className='err on'}
+  function valid(){
+    var s=steps[step-1];
+    if(step<4){
+      if(!s.querySelector('input[type=radio]:checked')){fail('Bitte wählen Sie eine Antwort aus.');return false}
+      return true;
+    }
+    var n=form.name.value.trim(),m=form.email.value.trim();
+    if(!n){fail('Bitte geben Sie Ihren Namen ein.');return false}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){fail('Bitte geben Sie eine gültige E-Mail-Adresse ein.');return false}
+    if(!form.datenschutz.checked){fail('Bitte stimmen Sie der Datenschutzerklärung zu.');return false}
+    return true;
+  }
+  next.addEventListener('click',function(){
+    if(!valid())return;
+    if(step<total){step++;show();return}
+    if(form.firma_hp.value)return;
+    var data=new FormData(form);data.delete('firma_hp');data.append('quelle','leads-2.html');
+    var done=function(){form.style.display='none';document.getElementById('qok').className='ok on'};
+    if(!ENDPOINT){done();return}
+    next.disabled=true;
+    fetch(ENDPOINT,{method:'POST',body:data}).then(function(r){if(!r.ok)throw 0;done()}).catch(function(){next.disabled=false;fail('Senden fehlgeschlagen. Bitte rufen Sie uns an: 01523 4273671')});
+  });
+  form.addEventListener('change',function(e){if(e.target.type==='radio'&&step<4){setTimeout(function(){if(valid()){step++;show()}},280)}});
+  back.addEventListener('click',function(){if(step>1){step--;show()}});
+  show();
+})();
+</script>
+</body>
+</html>
