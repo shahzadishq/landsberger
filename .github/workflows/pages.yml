@@ -32,7 +32,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir -p _site
-          cp index.html leads.html ai.html _site/
+          cp *.html _site/
           cp -r assets _site/
 
       - name: Upload artifact
