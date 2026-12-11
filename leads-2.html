@@ -75,11 +75,14 @@ strong{color:var(--ink)}
 .who b{display:block;color:var(--ink);font-size:13px}
 .about{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .about img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--blue-l)}
-.exm{border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
-.exh{display:flex;flex-direction:column;margin-bottom:8px}.exh b{color:var(--ink);font-size:16px}.exh span{font-size:12px}
-.exg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:6px;margin-bottom:10px}
-.exg img{width:100%;height:110px;object-fit:cover;border-radius:10px}
-.exg img:first-child{height:110px}
+.exl{display:grid;grid-template-columns:1fr;gap:14px}
+.exm{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.exs{height:380px;overflow-y:auto;overscroll-behavior:contain;outline:none;scrollbar-width:thin}
+.exs img{display:block;width:100%;height:auto}
+.exm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;padding:9px 11px;border-top:1px solid var(--line)}
+.exm figcaption b{color:var(--ink);font-size:14px}.exm figcaption span{font-size:12px;flex:1}
+.exm figcaption a{font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}
+@media(max-width:420px){.exs{height:340px}}
 .exm p{font-size:13.5px;margin:0}
 .sec-sub{font-size:14px}
 .pack{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
@@ -229,24 +232,34 @@ details p{margin:10px 0 0;font-size:14px}
   <!-- EXAMPLES -->
   <section class="card">
     <div class="eyebrow">Beispielseiten</div>
-    <h2>Für jede Branche das passende Design.</h2>
-    <div class="exm">
-      <div class="exh"><b>Studio Lumea</b><span>Kosmetik &amp; Ästhetik · studio-lumea.de</span></div>
-      <div class="exg"><img src="assets/img/ex/beauty1.jpg" alt="Facial-Behandlung" loading="lazy"><img src="assets/img/ex/beauty2.jpg" alt="Behandlung im Studio" loading="lazy"><img src="assets/img/ex/beauty3.jpg" alt="Make-up" loading="lazy"></div>
-      <p><strong>Schönheit, die man spürt.</strong> Hyaluron, Faltenbehandlung und Facials mit Beratung und Anamnese.</p>
+    <h2>So könnte Ihre Website aussehen.</h2>
+    <p style="font-size:14px;margin-bottom:14px">Im Fenster scrollen, um die ganze Seite zu sehen. Entwürfe von uns, keine Kundenprojekte – Texte, Bilder und Farben entstehen individuell aus Ihren Angaben.</p>
+    <div class="exl">
+    <figure class="exm">
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-beauty.jpg" alt="Beispiel-Website Studio Lumea (Kosmetik &amp; Ästhetik)" width="700" loading="lazy"></div>
+      <figcaption><b>Studio Lumea</b><span>Kosmetik &amp; Ästhetik</span><a href="assets/img/ex/web-beauty.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+    </figure>
+    <figure class="exm">
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-clean.jpg" alt="Beispiel-Website KlarRein (Reinigung &amp; Hausmeister)" width="700" loading="lazy"></div>
+      <figcaption><b>KlarRein</b><span>Reinigung &amp; Hausmeister</span><a href="assets/img/ex/web-clean.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+    </figure>
+    <figure class="exm">
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-paint.jpg" alt="Beispiel-Website Farbton (Malerbetrieb)" width="700" loading="lazy"></div>
+      <figcaption><b>Farbton</b><span>Malerbetrieb</span><a href="assets/img/ex/web-paint.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+    </figure>
+    <figure class="exm">
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-physio.jpg" alt="Beispiel-Website Physio am Lech (Physiotherapie)" width="700" loading="lazy"></div>
+      <figcaption><b>Physio am Lech</b><span>Physiotherapie</span><a href="assets/img/ex/web-physio.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+    </figure>
+    <figure class="exm">
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-elektro.jpg" alt="Beispiel-Website Stromwerk (Elektrobetrieb)" width="700" loading="lazy"></div>
+      <figcaption><b>Stromwerk</b><span>Elektrobetrieb</span><a href="assets/img/ex/web-elektro.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+    </figure>
+    <figure class="exm">
+      <div class="exs" tabindex="0"><img src="assets/img/ex/web-cafe.jpg" alt="Beispiel-Website Café Lechblick (Café &amp; Frühstück)" width="700" loading="lazy"></div>
+      <figcaption><b>Café Lechblick</b><span>Café &amp; Frühstück</span><a href="assets/img/ex/web-cafe.jpg" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+    </figure>
     </div>
-    <div class="exm">
-      <div class="exh"><b>KlarRein</b><span>Gebäudeservice · klarrein-service.de</span></div>
-      <div class="exg"><img src="assets/img/ex/clean1.jpg" alt="Fensterreinigung" loading="lazy"><img src="assets/img/ex/clean2.jpg" alt="Reinigung mit Handschuhen" loading="lazy"><img src="assets/img/ex/clean3.jpg" alt="Saubere Küche" loading="lazy"></div>
-      <p><strong>Saubere Objekte. Zufriedene Mieter.</strong> Reinigung und Hausmeisterservice aus einer Hand.</p>
-    </div>
-    <div class="exm">
-      <div class="exh"><b>Farbton</b><span>Malermeister · farbton-maler.de</span></div>
-      <div class="exg"><img src="assets/img/ex/paint1.jpg" alt="Handwerker auf der Baustelle" loading="lazy"><img src="assets/img/ex/paint2.jpg" alt="Farbroller" loading="lazy"><img src="assets/img/ex/paint3.jpg" alt="Fertig gestrichener Raum" loading="lazy"></div>
-      <p><strong>Malerarbeiten, sauber und pünktlich.</strong> Innenräume, Fassade und Tapezierarbeiten zum Festpreis.</p>
-    </div>
-    <p style="font-size:13px">Weitere Beispiele: Physiotherapie, Elektrobetrieb, Café &amp; Frühstück. Entwürfe von uns, keine Kundenprojekte. Texte, Bilder und Farben entstehen individuell aus Ihren Angaben.</p>
-    <a class="btn ghost" href="leads.html#beispiele">Alle Beispiele ansehen</a>
   </section>
 
   <!-- REVIEWS -->
