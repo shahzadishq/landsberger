@@ -75,14 +75,18 @@ strong{color:var(--ink)}
 .who b{display:block;color:var(--ink);font-size:13px}
 .about{display:flex;gap:14px;align-items:center;margin-bottom:12px}
 .about img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--blue-l)}
-.exl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;margin:0 -2px;scrollbar-width:thin}
-.exm{margin:0;flex:0 0 250px;scroll-snap-align:start}
-.exs{height:500px;overflow-y:auto;overscroll-behavior:contain;outline:none;border-radius:34px;scrollbar-width:none;background:#0d1b26}
-.exs::-webkit-scrollbar{display:none}
-.exs img{display:block;width:100%;height:auto}
-.exm figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;padding:9px 4px 0}
-.exm figcaption b{color:var(--ink);font-size:14px}.exm figcaption span{font-size:12px;flex:1}
-.exm figcaption a{font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}
+.exl{display:flex;flex-direction:column;align-items:center;gap:22px;margin-bottom:16px}
+.exm{margin:0;width:270px;max-width:100%}
+.ph{background:#0d1b26;border-radius:38px;padding:9px;box-shadow:0 14px 30px rgba(13,27,38,.18)}
+.ph-top{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:30px 30px 0 0;padding:9px 20px 4px;font:700 11px Montserrat,sans-serif;color:var(--ink)}
+.ph-top i{width:34px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--ink) 0 40%,transparent 40% 52%,var(--ink) 52%)}
+.ph-url{background:#fff;padding:2px 10px 8px;font-size:11px;text-align:center;color:var(--mute);border-bottom:1px solid var(--line)}
+.ph-scr{height:430px;overflow-y:auto;overscroll-behavior:contain;background:#fff;outline:none;scrollbar-width:none}
+.ph-scr::-webkit-scrollbar{display:none}
+.ph-scr img{display:block;width:100%;height:auto}
+.ph-home{background:#fff;border-radius:0 0 30px 30px;height:24px;position:relative}
+.ph-home::after{content:"";position:absolute;left:50%;top:9px;width:90px;height:4px;margin-left:-45px;border-radius:3px;background:var(--ink)}
+.exm figcaption{text-align:center;margin-top:10px;font-size:13px}.exm figcaption b{color:var(--ink)}
 .exm p{font-size:13.5px;margin:0}
 .sec-sub{font-size:14px}
 .pack{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
@@ -233,33 +237,28 @@ details p{margin:10px 0 0;font-size:14px}
   <section class="card">
     <div class="eyebrow">Beispielseiten</div>
     <h2>So könnte Ihre Website aussehen.</h2>
-    <p style="font-size:14px;margin-bottom:14px">Seitlich wischen für weitere Beispiele, im Handy scrollen für die ganze Seite. Entwürfe von uns, keine Kundenprojekte – Texte, Bilder und Farben entstehen individuell aus Ihren Angaben.</p>
+    <p style="font-size:14px;margin-bottom:14px">Im Handy scrollen, um die ganze Seite zu sehen. Entwürfe von uns, keine Kundenprojekte – Texte, Bilder und Farben entstehen individuell aus Ihren Angaben.</p>
     <div class="exl">
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-beauty.jpg?v=m1" alt="Beispiel-Website Studio Lumea (Kosmetik &amp; Ästhetik)" width="786" loading="lazy"></div>
-      <figcaption><b>Studio Lumea</b><span>Kosmetik &amp; Ästhetik</span><a href="assets/img/ex/web-beauty.jpg?v=m1" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+      <div class="ph">
+        <div class="ph-top"><span>9:41</span><i></i></div>
+        <div class="ph-url">studio-lumea.de</div>
+        <div class="ph-scr" tabindex="0"><img src="assets/img/ex/m-beauty.jpg?v=2" alt="Beispiel-Website Studio Lumea (Kosmetik &amp; Ästhetik) in der Handy-Ansicht" width="780" loading="lazy"></div>
+        <div class="ph-home"></div>
+      </div>
+      <figcaption><b>Studio Lumea</b> · Kosmetik &amp; Ästhetik</figcaption>
     </figure>
     <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-clean.jpg?v=m1" alt="Beispiel-Website KlarRein (Reinigung &amp; Hausmeister)" width="786" loading="lazy"></div>
-      <figcaption><b>KlarRein</b><span>Reinigung &amp; Hausmeister</span><a href="assets/img/ex/web-clean.jpg?v=m1" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
-    </figure>
-    <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-paint.jpg?v=m1" alt="Beispiel-Website Farbton (Malerbetrieb)" width="786" loading="lazy"></div>
-      <figcaption><b>Farbton</b><span>Malerbetrieb</span><a href="assets/img/ex/web-paint.jpg?v=m1" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
-    </figure>
-    <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-physio.jpg?v=m1" alt="Beispiel-Website Physio am Lech (Physiotherapie)" width="786" loading="lazy"></div>
-      <figcaption><b>Physio am Lech</b><span>Physiotherapie</span><a href="assets/img/ex/web-physio.jpg?v=m1" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
-    </figure>
-    <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-elektro.jpg?v=m1" alt="Beispiel-Website Stromwerk (Elektrobetrieb)" width="786" loading="lazy"></div>
-      <figcaption><b>Stromwerk</b><span>Elektrobetrieb</span><a href="assets/img/ex/web-elektro.jpg?v=m1" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
-    </figure>
-    <figure class="exm">
-      <div class="exs" tabindex="0"><img src="assets/img/ex/web-cafe.jpg?v=m1" alt="Beispiel-Website Café Lechblick (Café &amp; Frühstück)" width="786" loading="lazy"></div>
-      <figcaption><b>Café Lechblick</b><span>Café &amp; Frühstück</span><a href="assets/img/ex/web-cafe.jpg?v=m1" target="_blank" rel="noopener">Ganze Seite ↗</a></figcaption>
+      <div class="ph">
+        <div class="ph-top"><span>9:41</span><i></i></div>
+        <div class="ph-url">klarrein-service.de</div>
+        <div class="ph-scr" tabindex="0"><img src="assets/img/ex/m-clean.jpg?v=2" alt="Beispiel-Website KlarRein (Reinigung &amp; Hausmeister) in der Handy-Ansicht" width="780" loading="lazy"></div>
+        <div class="ph-home"></div>
+      </div>
+      <figcaption><b>KlarRein</b> · Reinigung &amp; Hausmeister</figcaption>
     </figure>
     </div>
+    <a class="btn ghost" href="leads.html#beispiele">Weitere Beispiele ansehen</a>
   </section>
 
   <!-- REVIEWS -->
