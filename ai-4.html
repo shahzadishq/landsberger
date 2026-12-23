@@ -269,23 +269,34 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .sd-d p{color:var(--text);margin-top:10px}
 
 
-/* ================= CASE STUDIES – Handy-Karussell (Option C) ================= */
-/* ===== C-C phone coverflow ===== */
-.cc-stage{position:relative;height:560px;perspective:1400px;touch-action:pan-y;cursor:grab}
-.cc-ph{position:absolute;left:50%;top:10px;width:250px;margin-left:-125px;border:0;padding:0;border-radius:36px;background:#fff;box-shadow:0 0 0 8px #fff,0 40px 80px -20px rgba(0,0,0,.55);overflow:hidden;cursor:pointer;transition:transform .7s var(--ease),opacity .7s,filter .7s}
-.cc-ph img{aspect-ratio:1/2;object-fit:cover;width:100%;pointer-events:none}
-.cc-ctrl{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:20px}
-.cc-count{font-weight:800;color:#fff;font-size:15px;min-width:70px;text-align:center}
-.cc-info{position:relative;max-width:720px;margin:34px auto 0;min-height:260px;text-align:center}
-.cc-i{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .45s,transform .55s var(--ease),visibility 0s .5s}
-.cc-i.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s,transform .55s var(--ease)}
-.cc-i h3{font-size:30px;margin-top:6px}
-.cc-i p{margin-top:10px}
-.cc-i ul{list-style:none;padding:0;margin:18px 0 0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
-.cc-i li{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#fff;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
-.cc-i li svg{width:14px;height:14px;color:var(--sky)}
-.cc-i .btn{margin-top:22px}
-
+/* ================= PROJEKTE – Portfolio-Raster mit Filter ================= */
+.cb-chips{display:flex;gap:10px;flex-wrap:wrap;margin:-20px 0 30px}
+.cb-chip{border:0;cursor:pointer;padding:11px 18px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line);font:700 14px/1.4 Montserrat,sans-serif;color:var(--ink);transition:.25s}
+.cb-chip:hover{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.cb-chip.on{background:var(--blue);color:#fff;box-shadow:none}
+.cb{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cb-card{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease),opacity .4s,box-shadow .4s}
+.cb-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-6px)}
+.cb-card.hide{opacity:0;transform:scale(.9);pointer-events:none}
+.cb-card.gone{display:none}
+.cb-img{position:relative;aspect-ratio:16/11;overflow:hidden;background:var(--navy)}
+.cb-img>img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1s var(--ease)}
+.cb-card:hover .cb-img>img{transform:scale(1.06)}
+.cb-ph{position:absolute;right:16px;bottom:-30px;width:24%;border-radius:14px;border:4px solid var(--ink);overflow:hidden;transform:translateY(40%);transition:transform .6s var(--ease)}
+.cb-ph img{aspect-ratio:1/2;object-fit:cover}
+.cb-card:hover .cb-ph{transform:translateY(-34px)}
+.cb-tx{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:22px 24px}
+.cb-tx h3{font-size:20px;margin-top:4px}
+.cb-go{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);transition:.3s}
+.cb-go svg{width:17px;height:17px}
+.cb-card:hover .cb-go{background:var(--blue);color:#fff;box-shadow:none;transform:rotate(45deg)}
+.cb-cta{background:var(--navy);box-shadow:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px;color:#fff}
+.cb-cta .serif{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--sky)}
+.cb-cta b{font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.cb-cta .btn{margin-top:24px}
+.cb-card:focus-visible,.cb-chip:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+@media (max-width:1080px){.cb{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.cb{grid-template-columns:1fr}.cb-ph{transform:translateY(-34px)}.cb-chips{margin-top:-10px}}
 
 /* ================= ABLAUF – zig-zag timeline ================= */
 .flow-head{max-width:720px;margin:0 auto 70px;text-align:center}
@@ -667,10 +678,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .sd-det{min-height:520px}
   .sd-d img{height:180px}
   .sd-d>div{padding:24px}
-  .cc-stage{height:470px}
-  .cc-ph{width:210px;margin-left:-105px}
-  .cc-info{min-height:400px}
-  .cc-i h3{font-size:25px}
   .tl{padding-left:56px}
   .tl::before,.tl-fill{left:19px}
   .step{grid-template-columns:1fr}
@@ -873,8 +880,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 </section>
 
 <!-- ================= PROJEKTE ================= -->
-<section class="sec sec--navy sec--deep" id="projekte">
-  <div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">Case Studies</span><h2 class="h2 rv d1">So wirken unsere Websites – <em>auf jedem Gerät.</em></h2></div><p class="lead rv d2">Eine Auswahl echter Kundenprojekte aus Handwerk, Industrie, Immobilien und Service.</p></div><div class="cc rv d1"><div class="cc-stage" id="ccStage"><button class="cc-ph" data-i="0" aria-label="AW Elektrotechnik"><img src="assets/img/refs/wurm-mobile.jpg" alt="Website AW Elektrotechnik auf dem Smartphone" loading="lazy"/></button><button class="cc-ph" data-i="1" aria-label="Archimobil Hannover"><img src="assets/img/refs/archi-mobile.jpg" alt="Website Archimobil Hannover auf dem Smartphone" loading="lazy"/></button><button class="cc-ph" data-i="2" aria-label="Teguma GmbH"><img src="assets/img/refs/teguma-mobile.jpg" alt="Website Teguma GmbH auf dem Smartphone" loading="lazy"/></button><button class="cc-ph" data-i="3" aria-label="Gebäude Service Thiele"><img src="assets/img/refs/thiele-mobile.jpg" alt="Website Gebäude Service Thiele auf dem Smartphone" loading="lazy"/></button><button class="cc-ph" data-i="4" aria-label="Heinrich Kern GmbH"><img src="assets/img/refs/kern-mobile.jpg" alt="Website Heinrich Kern GmbH auf dem Smartphone" loading="lazy"/></button></div><div class="cc-ctrl"><button class="arrow arrow--l" id="ccPrev" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="cc-count" id="ccCount">01 / 05</span><button class="arrow arrow--l" id="ccNext" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div><div class="cc-info"><div class="cc-i on" data-i="0"><span class="cat">Elektrotechnik · München &amp; Miltach</span><h3>AW Elektrotechnik</h3><p>Meisterbetrieb für Elektrotechnik – starker dunkler Auftritt mit Referenz-Galerie und direktem Weg zum Angebot.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Angebot direkt anfordern</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Galerie mit Referenzen</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Ablauf in vier Schritten</li></ul><a href="https://wurmdobler-elektro.de/" target="_blank" rel="noopener" class="btn btn--light">Website ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><div class="cc-i" data-i="1"><span class="cat">Immobilien · Hannover</span><h3>Archimobil Hannover</h3><p>Projektentwicklung und Grundbesitz – Projekte, Leistungen und Terminanfrage klar auf einer Seite.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Projekte im Fokus</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Leistungen auf einen Blick</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Termin online anfragen</li></ul><a href="https://archimobil-hannover.de/" target="_blank" rel="noopener" class="btn btn--light">Website ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><div class="cc-i" data-i="2"><span class="cat">Industrie · Halberstadt</span><h3>Teguma GmbH</h3><p>Hersteller von Gummiformteilen seit dem 19. Jahrhundert – Produktübersicht, FAQ und zweisprachige Website.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Produkte übersichtlich</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Deutsch &amp; Englisch</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Häufige Fragen</li></ul><a href="https://teguma.de/" target="_blank" rel="noopener" class="btn btn--light">Website ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><div class="cc-i" data-i="3"><span class="cat">Gebäudeservice · Halle (Saale)</span><h3>Gebäude Service Thiele</h3><p>Reinigung, Grünpflege und Hausmeisterservice – mit Galerie und Anfrageformular inklusive Leistungsauswahl.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Leistungen mit Unterseiten</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Galerie &amp; Fuhrpark</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Anfrage mit Leistungsauswahl</li></ul><a href="https://thiele-service.de/" target="_blank" rel="noopener" class="btn btn--light">Website ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><div class="cc-i" data-i="4"><span class="cat">Straßen- &amp; Tiefbau · Dieburg</span><h3>Heinrich Kern GmbH</h3><p>Familienunternehmen für Straßen-, Tief- und Gartenbau – mit Projekt-Blog und eingebundenen Google-Bewertungen.</p><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Aktuelle Projekte als Blog</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Google-Bewertungen</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>Kontaktformular</li></ul><a href="https://kern-dieburg.de/" target="_blank" rel="noopener" class="btn btn--light">Website ansehen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div></div></div>
+<section class="sec sec--soft" id="projekte">
+  <div class="wrap"><div class="sec-head"><div><span class="eyebrow rv">Case Studies</span><h2 class="h2 rv d1">So wirken unsere Websites – <em>auf jedem Gerät.</em></h2></div><p class="lead rv d2">Eine Auswahl echter Kundenprojekte aus Handwerk, Industrie, Immobilien und Service.</p></div>
+  <div class="cb-chips rv d1" role="group" aria-label="Nach Branche filtern"><button type="button" aria-pressed="true" class="cb-chip on" data-f="alle">Alle</button><button type="button" aria-pressed="false" class="cb-chip" data-f="handwerk">Handwerk &amp; Bau</button><button type="button" aria-pressed="false" class="cb-chip" data-f="industrie">Industrie</button><button type="button" aria-pressed="false" class="cb-chip" data-f="immobilien">Immobilien</button><button type="button" aria-pressed="false" class="cb-chip" data-f="service">Service</button></div><div class="cb rv d2">
+    <a class="cb-card" data-cat="handwerk" href="https://wurmdobler-elektro.de/" target="_blank" rel="noopener"><div class="cb-img"><img src="assets/img/refs/wurm-desktop.jpg" alt="Website AW Elektrotechnik" loading="lazy"/><span class="cb-ph"><img src="assets/img/refs/wurm-mobile.jpg" alt="" loading="lazy"/></span></div><div class="cb-tx"><div><span class="cat">Elektrotechnik · München &amp; Miltach</span><h3>AW Elektrotechnik</h3></div><span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+    <a class="cb-card" data-cat="immobilien" href="https://archimobil-hannover.de/" target="_blank" rel="noopener"><div class="cb-img"><img src="assets/img/refs/archi-desktop.jpg" alt="Website Archimobil Hannover" loading="lazy"/><span class="cb-ph"><img src="assets/img/refs/archi-mobile.jpg" alt="" loading="lazy"/></span></div><div class="cb-tx"><div><span class="cat">Immobilien · Hannover</span><h3>Archimobil Hannover</h3></div><span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+    <a class="cb-card" data-cat="industrie" href="https://teguma.de/" target="_blank" rel="noopener"><div class="cb-img"><img src="assets/img/refs/teguma-desktop.jpg" alt="Website Teguma GmbH" loading="lazy"/><span class="cb-ph"><img src="assets/img/refs/teguma-mobile.jpg" alt="" loading="lazy"/></span></div><div class="cb-tx"><div><span class="cat">Industrie · Halberstadt</span><h3>Teguma GmbH</h3></div><span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+    <a class="cb-card" data-cat="service" href="https://thiele-service.de/" target="_blank" rel="noopener"><div class="cb-img"><img src="assets/img/refs/thiele-desktop.jpg" alt="Website Gebäude Service Thiele" loading="lazy"/><span class="cb-ph"><img src="assets/img/refs/thiele-mobile.jpg" alt="" loading="lazy"/></span></div><div class="cb-tx"><div><span class="cat">Gebäudeservice · Halle (Saale)</span><h3>Gebäude Service Thiele</h3></div><span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a>
+    <a class="cb-card" data-cat="handwerk" href="https://kern-dieburg.de/" target="_blank" rel="noopener"><div class="cb-img"><img src="assets/img/refs/kern-desktop.jpg" alt="Website Heinrich Kern GmbH" loading="lazy"/><span class="cb-ph"><img src="assets/img/refs/kern-mobile.jpg" alt="" loading="lazy"/></span></div><div class="cb-tx"><div><span class="cat">Straßen- &amp; Tiefbau · Dieburg</span><h3>Heinrich Kern GmbH</h3></div><span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div></a><a class="cb-card cb-cta" data-cat="all" href="#kontakt"><span class="serif">Ihr Projekt</span><b>als nächstes?</b><span class="btn btn--primary">Erstgespräch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+  </div>
 </section>
 
 <!-- ================= BADGES ================= -->
@@ -957,7 +971,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <span class="eyebrow rv">Über uns</span>
       <h2 class="h2 rv d1">Digitale Qualität <em>mit persönlichem Handschlag.</em></h2>
       <p class="quote rv d2">„Statt Agentur-Floskeln bekommen Sie bei uns einen festen Ansprechpartner, ehrliche Beratung und eine Website, die wirklich zu Ihrem Unternehmen passt.“</p>
-      <div class="sign rv d2"><img src="assets/img/ioan.jpg" alt="" /><span><b>Ioan Meyer</b><small>Inhaber, Landsberger Medienagentur</small></span></div>
+      <div class="sign rv d2"><img src="assets/img/ioan-face.jpg" alt="" /><span><b>Ioan Meyer</b><small>Inhaber, Landsberger Medienagentur</small></span></div>
       <div class="values rv d3">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Persönlicher Ansprechpartner</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Transparente Festpreise</div>
@@ -1019,7 +1033,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <span class="eyebrow rv">Häufige Fragen</span>
       <h2 class="h2 rv d1">Gut zu wissen <em>vor dem Start.</em></h2>
       <p class="lead rv d2">Die wichtigsten Antworten auf einen Blick. Ihre Frage ist nicht dabei? Rufen Sie einfach an.</p>
-      <div class="help rv d3"><img src="assets/img/ioan.jpg" alt="" /><div><b>Fragen Sie Ioan direkt</b><a href="tel:+4915234273671">+49 1523 4273671</a></div></div>
+      <div class="help rv d3"><img src="assets/img/ioan-face.jpg" alt="" /><div><b>Fragen Sie Ioan direkt</b><a href="tel:+4915234273671">+49 1523 4273671</a></div></div>
     </div>
     <div class="acc rv d1" id="acc">
       <details open><summary>Was kostet meine Website?<i></i></summary><div class="ans"><p>Nach dem kostenlosen Erstgespräch erhalten Sie ein klares Angebot mit festem Preis – ohne versteckte Kosten.</p></div></details>
@@ -1355,24 +1369,16 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   go(0);
 })();
 
-/* ---------- C-C coverflow ---------- */
+/* ---------- C-B filter ---------- */
 (function(){
-  var stage=$('#ccStage');if(!stage)return;var ph=$$('.cc-ph',stage),inf=$$('.cc-i'),cnt=$('#ccCount'),cur=0,N=ph.length;
-  function lay(){
-    var w=stage.clientWidth,gap=Math.min(230,w*.27);
-    ph.forEach(function(p,i){var o=i-cur;if(o>N/2)o-=N;if(o<-N/2)o+=N;var a=Math.abs(o);
-      p.style.transform='translateX('+(o*gap)+'px) translateZ('+(-a*160)+'px) rotateY('+(o*-18)+'deg) scale('+(1-a*.04)+')';
-      p.style.zIndex=10-a;p.style.opacity=a>2?0:(1-a*.22);p.style.filter='brightness('+(1-a*.25)+')';p.tabIndex=a===0?0:-1;p.setAttribute('aria-current',a===0)});
-    inf.forEach(function(x,i){x.classList.toggle('on',i===cur)});cnt.textContent='0'+(cur+1)+' / 0'+N;
-  }
-  function go(i){cur=(i+N)%N;lay()}
-  ph.forEach(function(p,i){p.addEventListener('click',function(){if(moved)return;go(i)})});
-  $('#ccPrev').addEventListener('click',function(){go(cur-1)});$('#ccNext').addEventListener('click',function(){go(cur+1)});
-  var sx=null,moved=false;
-  stage.addEventListener('pointerdown',function(e){sx=e.clientX;moved=false});
-  window.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;if(Math.abs(dx)>40){moved=true;go(cur+(dx<0?1:-1));setTimeout(function(){moved=false},50)}sx=null});
-  stage.addEventListener('dragstart',function(e){e.preventDefault()});
-  addEventListener('resize',lay);lay();
+  var chips=$$('.cb-chip'),cards=$$('.cb-card');if(!chips.length)return;
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.dataset.f;chips.forEach(function(x){x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c)});
+    cards.forEach(function(k){var show=f==='alle'||k.dataset.cat===f||k.dataset.cat==='all';
+      if(show){k.classList.remove('gone');requestAnimationFrame(function(){requestAnimationFrame(function(){k.classList.remove('hide')})})}
+      else{k.classList.add('hide');setTimeout(function(){if(k.classList.contains('hide'))k.classList.add('gone')},380)}
+    });
+  })});
 })();
 
   /* timeline line draws with scroll; steps light up */
