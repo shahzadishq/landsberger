@@ -148,7 +148,7 @@ p{margin:0}
 .feed-item b{display:block;color:var(--ink);font-size:13px;line-height:1.25}
 .feed-item>span:last-child{min-width:0}
 .feed-item small{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.days{right:0;top:96px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.days{right:-30px;top:206px;padding:14px 16px;display:flex;align-items:center;gap:12px}
 .days svg.prog{width:46px;height:46px;transform:rotate(-90deg)}
 .days svg.prog circle{fill:none;stroke-width:5}
 .days .bg{stroke:var(--blue-l)}
@@ -159,7 +159,7 @@ p{margin:0}
 .gcard{right:10px;bottom:46px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-size:12px;color:var(--muted);line-height:1.3}
 .gcard .g{font-size:22px;font-weight:800;color:var(--ink)}
 .gcard .stars{font-size:13px}
-.name-tag{position:absolute;z-index:3;left:84px;top:66px;color:#fff;font-size:12px;line-height:1.35;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
+.name-tag{position:absolute;z-index:3;left:84px;bottom:24px;color:#fff;font-size:12px;line-height:1.35;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px)}
 .name-tag b{font-size:13px}
 
 /* clients marquee */
@@ -327,7 +327,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* ================= ÜBER UNS ================= */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:stretch}
 .about-img{position:relative;border-radius:28px;overflow:hidden;min-height:560px}
-.about-img img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:50% 20%;will-change:transform}
+.about-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .about-badge{position:absolute;left:22px;bottom:22px;right:22px;display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
 .about-badge b{font-size:38px;font-weight:800;color:var(--blue);letter-spacing:-.04em;line-height:1}
 .about-badge span{font-size:14px;color:var(--ink);font-weight:600;line-height:1.4}
@@ -464,6 +464,10 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .ft h4{color:#fff;font-size:15px;margin-bottom:16px}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .ft a:hover{color:#fff}
+.ft-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ft-badges>*{display:grid;place-items:center;height:76px;padding:9px 14px;background:#fff;border-radius:12px;transition:transform .3s var(--ease)}
+.ft-badges>*:hover{transform:translateY(-4px)}
+.ft-badges img{height:58px;width:auto}
 .ft-bot{display:flex;justify-content:space-between;gap:20px;margin-top:60px;padding-top:26px;border-top:1px solid rgba(255,255,255,.08);font-size:13px}
 .ft-bot nav{display:flex;gap:22px}
 .ft-brand{text-align:center;margin-top:70px;user-select:none}
@@ -510,6 +514,9 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 }
 
 /* ================= RESPONSIVE ================= */
+@media (max-width:1280px){
+  .days{right:0}
+}
 @media (max-width:1180px){
   .nav{gap:22px}
 }
@@ -543,12 +550,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   .hero{padding-top:34px}
   .hero-vis{height:470px}
   .hero-panel{inset:30px 10px 0 30px}
-  .feed{width:224px;bottom:118px;left:-6px}
+  .feed{width:224px;bottom:88px;left:-6px}
   .feed-list{height:122px}
-  .days{top:60px;right:-6px;padding:10px 12px}
+  .days{top:140px;right:-6px;padding:10px 12px}
   .days svg.prog{width:38px;height:38px}
-  .gcard{right:-4px;bottom:22px}
-  .name-tag{left:44px;top:46px}
+  .gcard{right:-4px;bottom:14px}
+  .name-tag{display:none}
   .strip{flex-direction:column;align-items:stretch;gap:16px;margin-top:50px}
   .strip p{padding:0 20px;max-width:none}
   .marq-track li{font-size:17px}
@@ -961,6 +968,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
       <div>
         <span class="ft-logo"><img src="assets/img/logo-blue.png" alt="Landsberger Medienagentur" /></span>
         <p>Ihre Medienagentur für ganz Deutschland. Websites, Shops, Videos & Marketing – alles aus einer Hand.</p>
+        <div class="ft-badges"><a href="https://share.google/voMG3reCvXqQPFjkj" target="_blank" rel="noopener"><img src="assets/img/badge-google.png" alt="Google Bewertungen: 5,0 von 5 Sternen" loading="lazy" /></a></div>
       </div>
       <div><h4>Seite</h4><ul><li><a href="#leistungen">Leistungen</a></li><li><a href="#projekte">Projekte</a></li><li><a href="#ablauf">Ablauf</a></li><li><a href="#ueber">Über uns</a></li><li><a href="#kontakt">Kontakt</a></li></ul></div>
       <div><h4>Leistungen</h4><ul><li><a href="#leistungen">Webdesign</a></li><li><a href="#leistungen">Online-Shops</a></li><li><a href="#leistungen">Werbevideos</a></li><li><a href="#leistungen">SEO & Marketing</a></li></ul></div>
@@ -1209,13 +1217,6 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
   if(red){fill.style.height='100%';steps.forEach(function(s){s.classList.add('on')})}
   else{window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(tlFx)}},{passive:true});window.addEventListener('resize',tlFx);tlFx()}
 
-  /* about image parallax */
-  var ai=$('#aboutImg'),aimg=ai&&ai.querySelector('img');
-  if(aimg&&!red){
-    var pk=false;
-    function para(){pk=false;var r=ai.getBoundingClientRect(),vh=window.innerHeight;if(r.bottom<0||r.top>vh)return;var p=(r.top+r.height/2-vh/2)/(vh/2+r.height/2);aimg.style.transform='translate3d(0,'+(p*-34).toFixed(1)+'px,0)'}
-    window.addEventListener('scroll',function(){if(!pk){pk=true;requestAnimationFrame(para)}},{passive:true});para();
-  }
 
   /* FAQ: smooth open/close, one at a time */
   var dets=$$('#acc details');
