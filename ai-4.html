@@ -518,18 +518,18 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .fo-c--navy li{background:rgba(255,255,255,.1);color:#fff}.fo-c--navy li svg{color:var(--sky)}
 .fo-v{position:relative;align-self:stretch;height:290px;border-radius:20px;background:#fff;margin-bottom:28px;overflow:hidden}
 .fo-c--navy .fo-v{background:var(--navy-2)}
-.mk-b{position:absolute;left:8%;right:8%;top:34px;bottom:-14px;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
-.mk-bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
-.mk-bar i{width:9px;height:9px;border-radius:50%;background:#cfdbe6}
-.mk-bar span{margin-left:10px;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--soft);padding:3px 14px;border-radius:99px}
+.mk-b{position:absolute;left:8%;right:8%;top:34px;bottom:-14px;background:#d3eaf7;border-radius:16px 16px 0 0;box-shadow:0 24px 50px -20px rgba(0,0,0,.5)}
+.mk-bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid #b9dcef}
+.mk-bar i{width:9px;height:9px;border-radius:50%;background:#94c6e2}
+.mk-bar span{margin-left:10px;font-size:11.5px;font-weight:600;color:var(--text);background:#eef7fc;padding:3px 14px;border-radius:99px}
 .mk-body{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;padding:24px 22px}
-.mk-body u{display:block;height:9px;border-radius:9px;background:var(--line);margin-bottom:10px;transform-origin:0 50%;animation:mkw 9s var(--ease) infinite both}
+.mk-body u{display:block;height:9px;border-radius:9px;background:#a9d2e9;margin-bottom:10px;transform-origin:0 50%;animation:mkw 9s var(--ease) infinite both}
 .mk-body .m1,.mk-body .m2{height:16px;background:var(--ink)}.mk-body .m2{width:70%;background:var(--blue);animation-delay:.15s;margin-bottom:18px}
 .mk-body .m3{animation-delay:.3s}.mk-body .m4{width:82%;animation-delay:.4s}
 @keyframes mkw{0%{transform:scaleX(0)}10%,94%{transform:none;opacity:1}100%{transform:none;opacity:0}}
 .mk-btn{display:inline-block;margin-top:8px;font-size:12px;color:#fff;background:var(--blue);padding:9px 16px;border-radius:99px;animation:mkp 9s infinite both}
 @keyframes mkp{0%,10%{opacity:0;transform:scale(.8)}16%,42%{opacity:1;transform:none}45%{transform:scale(.9)}48%,94%{opacity:1;transform:none}100%{opacity:0}}
-.mk-img{border-radius:14px;background:var(--blue-l);color:var(--blue);display:grid;place-items:center;min-height:140px}
+.mk-img{border-radius:14px;background:#eef7fc;color:var(--blue);display:grid;place-items:center;min-height:140px}
 .mk-img svg{width:44px;height:44px}
 .mk-cur{position:absolute;width:24px;height:24px;left:104px;top:186px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25));animation:mkc 9s var(--ease) infinite both}
 @keyframes mkc{0%,20%{transform:translate(210px,50px);opacity:0}25%{opacity:1}42%,60%{transform:none;opacity:1}70%,100%{transform:translate(60px,60px);opacity:0}}
@@ -552,13 +552,15 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 /* ================= V4 – Badges ================= */
 .trust{padding:46px 0;border-bottom:1px solid var(--line)}
 .trust-in{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
-.trust-t{max-width:430px}
+.trust-t{flex:1 1 260px;max-width:430px}
 .trust-t b{display:block;color:var(--ink);font-size:21px;line-height:1.25;letter-spacing:-.02em}
 .trust-t span{display:block;margin-top:6px;font-size:15px}
 .bdgs{display:flex;flex-wrap:wrap;gap:14px}
 .bdg{display:grid;place-items:center;height:104px;padding:12px 20px;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .3s var(--ease),box-shadow .3s}
 .bdg:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
 .bdg img{height:80px;width:auto}
+.bdg--m{position:relative}.bdg--m img{max-width:200px;object-fit:contain}
+.bdg--m i{position:absolute;top:-9px;right:12px;font-style:normal;font-size:11px;font-weight:700;line-height:1;color:var(--text);background:var(--soft);box-shadow:0 0 0 1px var(--line);padding:4px 9px;border-radius:99px}
 
 /* testimonials: round client photo (initials until a photo is there) */
 .rev footer>span{width:54px;height:54px;font-size:16px;overflow:hidden;flex:none}
@@ -848,7 +850,12 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 <section class="trust" aria-label="Bewertungen und Siegel">
   <div class="wrap trust-in rv">
     <div class="trust-t"><b>Vertrauen, das Sie nachprüfen können.</b><span>Echte Bewertungen von echten Kunden – öffentlich bei Google.</span></div>
-    <div class="bdgs"><a class="bdg" href="https://share.google/voMG3reCvXqQPFjkj" target="_blank" rel="noopener"><img src="assets/img/badge-google.png" alt="Google Bewertungen: 5,0 von 5 Sternen" loading="lazy" /></a></div>
+    <div class="bdgs"><a class="bdg" href="https://share.google/voMG3reCvXqQPFjkj" target="_blank" rel="noopener"><img src="assets/img/badge-google.png" alt="Google Bewertungen: 5,0 von 5 Sternen" loading="lazy" /></a>
+      <!-- MUSTER: vor dem Livegang von Ioan bestätigen lassen, dann class="bdg bdg--m" -> "bdg" und <i>Muster</i> entfernen -->
+      <span class="bdg bdg--m"><img src="assets/img/badge-bafa.png" alt="Muster: BAFA Beratungsförderung" loading="lazy" /><i>Muster</i></span>
+      <span class="bdg bdg--m"><img src="assets/img/badge-marktplatz.png" alt="Muster: Marktplatz Mittelstand" loading="lazy" /><i>Muster</i></span>
+      <span class="bdg bdg--m"><img src="assets/img/badge-kompetenznetz.png" alt="Muster: Kompetenznetz Mittelstand" loading="lazy" /><i>Muster</i></span>
+    </div>
   </div>
 </section>
 
